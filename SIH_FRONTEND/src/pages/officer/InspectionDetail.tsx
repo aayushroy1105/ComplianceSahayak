@@ -1,6 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import SecureImage from "../../components/ui/SecureImage";
+import BoundingBoxOverlay from '../../components/ui/BoundingBoxOverlay';
+import {
+  getOverlaysForActiveImage,
+  type ImageRenderMetrics,
+} from '../../components/ui/boundingBoxGeometry';
 import Icon from '../../components/ui/Icon';
 import { inspectionsApi } from '../../api/inspections';
 import type { InspectionDetailResponse, ApiError } from '../../api/types';
@@ -66,6 +71,10 @@ const InspectionDetail: React.FC = () => {
   const [zoomLevel, setZoomLevel] = useState(1);
   const [highContrast, setHighContrast] = useState(false);
   const [showBoxes, setShowBoxes] = useState(true);
+  const [metricsEntry, setMetricsEntry] = useState<{
+    imageId: string | undefined;
+    metrics: ImageRenderMetrics | null;
+  }>({ imageId: undefined, metrics: null });
   const [matrixFilter, setMatrixFilter] = useState('');
   const [isUpdatingStatus, setIsUpdatingStatus] = useState(false);
 
@@ -75,6 +84,20 @@ const InspectionDetail: React.FC = () => {
   const activeImageUrl = activeImage 
     ? `http://localhost:8000/api/v1/inspections/${inspection?.id}/images/${activeImage.id}/file` 
     : null;
+
+  const activeOverlays = useMemo(() => {
+    if (!inspection || !activeImage) {
+      return [];
+    }
+    return getOverlaysForActiveImage(
+      inspection.declarations,
+      inspection.evidence,
+      activeImage.id,
+      inspection.images.length,
+    );
+  }, [inspection, activeImage]);
+
+  const imageMetrics = metricsEntry.imageId === activeImage?.id ? metricsEntry.metrics : null;
 
   const handleExportReport = async () => {
     if (!id || !inspection) return;
@@ -328,21 +351,36 @@ const InspectionDetail: React.FC = () => {
             <div className="absolute inset-0 opacity-10 pointer-events-none" style={{ backgroundImage: 'radial-gradient(#94a3b8 1px, transparent 1px)', backgroundSize: '20px 20px' }}></div>
             {activeImageUrl ? (
               <div className="relative max-w-full flex flex-col items-center justify-center">
-                <SecureImage 
-                  src={activeImageUrl} 
-                  alt="Packaging Evidence Capture" 
-                  className="max-h-[440px] max-w-full object-contain rounded-xl shadow-2xl border border-slate-700/80 transition-all duration-200"
-                  style={{ 
+                <div
+                  className="relative inline-block max-w-full rounded-xl overflow-hidden shadow-2xl border border-slate-700/80 transition-transform duration-200 ease-out"
+                  style={{
                     transform: `scale(${zoomLevel})`,
-                    filter: highContrast ? 'contrast(1.6) brightness(1.1)' : 'none'
+                    transformOrigin: 'center center',
                   }}
-                />
-                {showBoxes && inspection.evidence.length > 0 && (
+                >
+                  <SecureImage
+                    src={activeImageUrl}
+                    alt="Packaging Evidence Capture"
+                    className="block max-h-[440px] max-w-full object-contain transition-all duration-200"
+                    style={{
+                      filter: highContrast ? 'contrast(1.6) brightness(1.1)' : 'none',
+                    }}
+                    onImageMetricsChange={(metrics) =>
+                      setMetricsEntry({ imageId: activeImage?.id, metrics })
+                    }
+                  />
+                  <BoundingBoxOverlay
+                    visible={showBoxes}
+                    overlays={activeOverlays}
+                    metrics={imageMetrics}
+                  />
+                </div>
+                {showBoxes && activeOverlays.length > 0 && (
                   <div className="flex flex-wrap gap-2 mt-4 max-w-md justify-center">
-                    {inspection.evidence.slice(0, 3).map((ev) => (
-                      <div key={ev.id} className="bg-slate-800/90 border border-slate-700 text-slate-200 text-[10px] font-mono px-2 py-1 rounded shadow flex items-center gap-1">
+                    {activeOverlays.slice(0, 4).map((ov) => (
+                      <div key={ov.id} className="bg-slate-800/90 border border-slate-700 text-slate-200 text-[10px] font-mono px-2 py-1 rounded shadow flex items-center gap-1">
                         <Icon name="verified" className="text-[12px] text-emerald-400" />
-                        <span>{ev.rule_id || ev.evidence_type}: {ev.description}</span>
+                        <span>{ov.label}{ov.sublabel ? `: ${ov.sublabel}` : ''}</span>
                       </div>
                     ))}
                   </div>

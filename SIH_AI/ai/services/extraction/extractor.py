@@ -23,6 +23,15 @@ def is_spatially_close(bbox1, bbox2):
     
     return is_same_line or is_next_line_aligned
 
+
+def _blocks_can_pair(block1: Dict[str, Any], block2: Dict[str, Any]) -> bool:
+    """Only allow spatial pairing between blocks from the same source image."""
+    img1 = block1.get("source_image_id")
+    img2 = block2.get("source_image_id")
+    if (img1 is not None or img2 is not None) and img1 != img2:
+        return False
+    return is_spatially_close(block1.get("bbox"), block2.get("bbox"))
+
 class DeclarationExtractor:
     def __init__(self):
         self.fields = [
@@ -39,54 +48,57 @@ class DeclarationExtractor:
             raw_text = block['text']
             conf = block['confidence']
             bbox = block.get('bbox', None)
+            block_img_id = block.get('source_image_id') or image_id
             
             norm_text = normalize_ocr_text(raw_text)
             
             # MRP
             status, n_val, n_unit, exact_raw = parse_mrp(raw_text, norm_text)
             if status != "MISSING":
-                results["MRP"].append((status, n_val, n_unit, exact_raw or raw_text, conf, bbox))
+                results["MRP"].append((status, n_val, n_unit, exact_raw or raw_text, conf, bbox, block_img_id))
             else:
                 if "mrp" in norm_text or "price" in norm_text or "rs" in norm_text:
                     for j in range(len(blocks)):
                         if i == j: continue
-                        if is_spatially_close(bbox, blocks[j].get('bbox', None)):
+                        if _blocks_can_pair(block, blocks[j]):
                             combined = raw_text + " " + blocks[j]['text']
                             s, nv, nu, ex = parse_mrp(combined, normalize_ocr_text(combined))
                             if s != "MISSING":
-                                results["MRP"].append((s, nv, nu, ex or combined, conf, blocks[j].get('bbox', None)))
+                                pair_img_id = blocks[j].get('source_image_id') or block_img_id
+                                results["MRP"].append((s, nv, nu, ex or combined, conf, blocks[j].get('bbox', None), pair_img_id))
                                 
             # Quantity
             status, n_val, n_unit, exact_raw = parse_quantity(raw_text, norm_text)
             if status != "MISSING":
-                results["NET_QUANTITY"].append((status, n_val, n_unit, exact_raw or raw_text, conf, bbox))
+                results["NET_QUANTITY"].append((status, n_val, n_unit, exact_raw or raw_text, conf, bbox, block_img_id))
                 
             # Date
             for date_field in ["MANUFACTURING_DATE", "EXPIRY_DATE"]:
                 status, n_val, n_unit, exact_raw = parse_date(raw_text, norm_text, date_field)
                 if status != "MISSING":
-                    results[date_field].append((status, n_val, n_unit, exact_raw or raw_text, conf, bbox))
+                    results[date_field].append((status, n_val, n_unit, exact_raw or raw_text, conf, bbox, block_img_id))
                 else:
                     date_aliases = ["mfg", "pkd", "packed", "mf", "mfd", "exp", "expiry", "use before", "best before"]
                     if any(a in norm_text for a in date_aliases):
                         for j in range(len(blocks)):
                             if i == j: continue
-                            if is_spatially_close(bbox, blocks[j].get('bbox', None)):
+                            if _blocks_can_pair(block, blocks[j]):
                                 combined = raw_text + " " + blocks[j]['text']
                                 s, nv, nu, ex = parse_date(combined, normalize_ocr_text(combined), date_field)
                                 if s != "MISSING":
-                                    results[date_field].append((s, nv, nu, ex or combined, conf, blocks[j].get('bbox', None)))
+                                    pair_img_id = blocks[j].get('source_image_id') or block_img_id
+                                    results[date_field].append((s, nv, nu, ex or combined, conf, blocks[j].get('bbox', None), pair_img_id))
                 
             # Entities
             for ent in ["MANUFACTURER", "PACKER", "IMPORTER"]:
                 status, n_val, n_unit, exact_raw = parse_entity(raw_text, norm_text, ent)
                 if status == "FOUND":
-                    results[ent].append((status, n_val, n_unit, exact_raw or raw_text, conf, bbox))
+                    results[ent].append((status, n_val, n_unit, exact_raw or raw_text, conf, bbox, block_img_id))
                 else:
                     next_block = None
                     for j in range(len(blocks)):
                         if i == j: continue
-                        if is_spatially_close(bbox, blocks[j].get('bbox', None)):
+                        if _blocks_can_pair(block, blocks[j]):
                             next_block = blocks[j]
                             break
                             
@@ -96,11 +108,11 @@ class DeclarationExtractor:
                         combined_norm = normalize_ocr_text(combined_raw)
                         status_m, n_val_m, n_unit_m, exact_raw_m = parse_entity(combined_raw, combined_norm, ent)
                         if status_m != "MISSING":
-                            results[ent].append((status_m, n_val_m, n_unit_m, exact_raw_m or combined_raw, conf, bbox))
+                            results[ent].append((status_m, n_val_m, n_unit_m, exact_raw_m or combined_raw, conf, bbox, block_img_id))
                         elif status != "MISSING":
-                            results[ent].append((status, n_val, n_unit, exact_raw or raw_text, conf, bbox))
+                            results[ent].append((status, n_val, n_unit, exact_raw or raw_text, conf, bbox, block_img_id))
                     elif status != "MISSING":
-                        results[ent].append((status, n_val, n_unit, exact_raw or raw_text, conf, bbox))
+                        results[ent].append((status, n_val, n_unit, exact_raw or raw_text, conf, bbox, block_img_id))
                     
             # General
             for gen in ["COUNTRY_OF_ORIGIN", "CONSUMER_CARE"]:
@@ -109,25 +121,27 @@ class DeclarationExtractor:
                     if gen == "CONSUMER_CARE" and len(str(n_val)) < 15:
                         for j in range(len(blocks)):
                             if i == j: continue
-                            if is_spatially_close(bbox, blocks[j].get('bbox', None)):
+                            if _blocks_can_pair(block, blocks[j]):
                                 combined = raw_text + " " + blocks[j]['text']
                                 s, nv, nu, ex = parse_general(combined, normalize_ocr_text(combined), gen)
                                 if s != "MISSING":
-                                    results[gen].append((s, nv, nu, ex or combined, conf, blocks[j].get('bbox', None)))
+                                    pair_img_id = blocks[j].get('source_image_id') or block_img_id
+                                    results[gen].append((s, nv, nu, ex or combined, conf, blocks[j].get('bbox', None), pair_img_id))
                                     break
                     else:
-                        results[gen].append((status, n_val, n_unit, exact_raw or raw_text, conf, bbox))
+                        results[gen].append((status, n_val, n_unit, exact_raw or raw_text, conf, bbox, block_img_id))
                 else:
                     if gen == "CONSUMER_CARE":
                         care_aliases = ["consumer care", "customer care", "feedback", "consumer complaints", "complaints", "complaints / queries", "customer complaints", "queries", "consumer queries"]
                         if any(a in norm_text for a in care_aliases):
                             for j in range(len(blocks)):
                                 if i == j: continue
-                                if is_spatially_close(bbox, blocks[j].get('bbox', None)):
+                                if _blocks_can_pair(block, blocks[j]):
                                     combined = raw_text + " " + blocks[j]['text']
                                     s, nv, nu, ex = parse_general(combined, normalize_ocr_text(combined), gen)
                                     if s != "MISSING":
-                                        results[gen].append((s, nv, nu, ex or combined, conf, blocks[j].get('bbox', None)))
+                                        pair_img_id = blocks[j].get('source_image_id') or block_img_id
+                                        results[gen].append((s, nv, nu, ex or combined, conf, blocks[j].get('bbox', None), pair_img_id))
                                         break
             
             # PRODUCT NAME - volume/quantity exclusion fix
@@ -139,7 +153,7 @@ class DeclarationExtractor:
                     cleaned = re.sub(r'[\d\s./\-]', '', cleaned)
                     if len(cleaned.strip()) > 0:
                         if any(x in norm_text for x in ['ip', 'bp', 'usp', 'mg', 'ml', 'capsules', 'tablets']):
-                            product_name_candidates.append((raw_text, conf, bbox))
+                            product_name_candidates.append((raw_text, conf, bbox, block_img_id))
 
         if product_name_candidates:
             def score_pn(text):
@@ -153,7 +167,7 @@ class DeclarationExtractor:
             product_name_candidates.sort(key=lambda x: score_pn(x[0]), reverse=True)
             best_pn = product_name_candidates[0]
             pn_text = best_pn[0].lstrip('* ')
-            results["PRODUCT_NAME"].append(("FOUND", pn_text, None, pn_text, best_pn[1], best_pn[2]))
+            results["PRODUCT_NAME"].append(("FOUND", pn_text, None, pn_text, best_pn[1], best_pn[2], best_pn[3]))
             
         declarations = []
         for field in self.fields:
@@ -174,16 +188,19 @@ class DeclarationExtractor:
                     raw_value=c[3],
                     confidence=c[4],
                     bounding_box=c[5],
-                    source_image_id=image_id
+                    source_image_id=c[6]
                 ))
             else:
                 valid_candidates = [c for c in candidates if c[0] == "FOUND"]
                 if not valid_candidates:
+                    cand_img_ids = {x[6] for x in candidates if x[6] is not None}
+                    uncertain_img_id = next(iter(cand_img_ids)) if len(cand_img_ids) == 1 else None
                     declarations.append(Declaration(
                         field_name=field,
                         extraction_status="UNCERTAIN",
                         raw_value=" | ".join([str(x[3]) for x in candidates]),
-                        confidence=min([x[4] for x in candidates])
+                        confidence=min([x[4] for x in candidates]),
+                        source_image_id=uncertain_img_id
                     ))
                     continue
                     
@@ -215,12 +232,14 @@ class DeclarationExtractor:
                     first_val = valid_candidates[0][1]
                     conflict = any(c[1] != first_val for c in valid_candidates)
                     if conflict:
+                        conflict_img_ids = {c[6] for c in valid_candidates if c[6] is not None}
+                        conflict_img_id = next(iter(conflict_img_ids)) if len(conflict_img_ids) == 1 else None
                         declarations.append(Declaration(
                             field_name=field,
                             extraction_status="CONFLICTING",
                             raw_value=" | ".join([str(c[3]) for c in valid_candidates]),
                             confidence=min([c[4] for c in valid_candidates]),
-                            source_image_id=image_id
+                            source_image_id=conflict_img_id
                         ))
                         continue
 
@@ -233,7 +252,7 @@ class DeclarationExtractor:
                     raw_value=c[3],
                     confidence=c[4],
                     bounding_box=c[5],
-                    source_image_id=image_id
+                    source_image_id=c[6]
                 ))
                     
         return declarations

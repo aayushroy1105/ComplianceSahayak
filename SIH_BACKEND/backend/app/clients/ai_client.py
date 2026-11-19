@@ -72,6 +72,8 @@ class AIServiceClient:
         data = {"scan_id": scan_id}
         if metadata:
             data["metadata"] = json.dumps(metadata)
+            if isinstance(metadata.get("image_ids"), list):
+                data["image_ids"] = [str(img_id) for img_id in metadata["image_ids"]]
 
         url = f"{self.base_url}/ai/analyze"
         backoff_seconds = [1, 2, 4]

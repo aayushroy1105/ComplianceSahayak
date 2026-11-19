@@ -90,6 +90,7 @@ class DeclarationResponse(BaseModel):
     confidence: float
     extraction_status: str
     bounding_box: Optional[List[float]] = None
+    source_image_id: Optional[UUID] = None
     
     model_config = ConfigDict(from_attributes=True)
 
@@ -121,6 +122,7 @@ class EvidenceResponse(BaseModel):
     evidence_type: str
     ocr_text: Optional[str]
     bounding_box: Optional[List[float]] = None
+    image_id: Optional[UUID] = None
     declaration_reference: Optional[str]
     rule_id: Optional[str]
     description: Optional[str]

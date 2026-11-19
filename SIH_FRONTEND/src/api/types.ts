@@ -54,6 +54,7 @@ export interface DeclarationResponse {
   confidence: number;
   extraction_status: string;
   bounding_box: number[] | null;
+  source_image_id?: string | null;
 }
 
 export interface CorrectiveActionResponse {
@@ -82,6 +83,7 @@ export interface EvidenceResponse {
   evidence_type: string;
   ocr_text: string | null;
   bounding_box: number[] | null;
+  image_id?: string | null;
   declaration_reference: string | null;
   rule_id: string | null;
   description: string | null;

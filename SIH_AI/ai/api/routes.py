@@ -1,8 +1,12 @@
 import tempfile
 import os
+import re
+import json
+import math
 import shutil
 from fastapi import APIRouter, Depends, Form, UploadFile, File, Request
-from typing import Optional, List
+from typing import Optional, List, Sequence
+from PIL import Image, ImageEnhance, ImageOps
 from schemas.base import AnalyzeResponse, ModelInfo, Product, PackageContext, Applicability, Compliance, Violation, Evidence
 from core.config import settings
 from core.logging import log_event
@@ -15,6 +19,194 @@ from api.dependencies import (
 )
 
 router = APIRouter()
+
+
+def _clamp_and_round_outward(
+    x1: float,
+    y1: float,
+    x2: float,
+    y2: float,
+    width: int,
+    height: int,
+) -> Optional[List[int]]:
+    """Clamp continuous XYXY coordinates to [0, width] x [0, height] and round outward."""
+    if width <= 0 or height <= 0:
+        return None
+    vals = (x1, y1, x2, y2)
+    if not all(isinstance(v, (int, float)) and math.isfinite(v) for v in vals):
+        return None
+
+    x_min, x_max = min(float(x1), float(x2)), max(float(x1), float(x2))
+    y_min, y_max = min(float(y1), float(y2)), max(float(y1), float(y2))
+
+    cx1 = max(0.0, min(float(width), x_min))
+    cy1 = max(0.0, min(float(height), y_min))
+    cx2 = max(0.0, min(float(width), x_max))
+    cy2 = max(0.0, min(float(height), y_max))
+
+    if cx1 >= cx2 or cy1 >= cy2:
+        return None
+
+    ix1 = max(0, min(width, math.floor(cx1)))
+    iy1 = max(0, min(height, math.floor(cy1)))
+    ix2 = max(0, min(width, math.ceil(cx2)))
+    iy2 = max(0, min(height, math.ceil(cy2)))
+
+    if ix1 >= ix2 or iy1 >= iy2:
+        return None
+    return [ix1, iy1, ix2, iy2]
+
+
+def _is_valid_bbox(bbox: object) -> bool:
+    if not isinstance(bbox, (list, tuple)) or len(bbox) != 4:
+        return False
+    return all(isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) for v in bbox)
+
+
+def restore_fallback_crop_bbox(
+    bbox: Sequence[float],
+    *,
+    side: str,
+    proc_w: int,
+    proc_h: int,
+) -> Optional[List[int]]:
+    """Restore a bbox from a rotated, 2x-scaled edge crop into [0, proc_w] x [0, proc_h]."""
+    if proc_w <= 0 or proc_h <= 0 or not _is_valid_bbox(bbox):
+        return None
+
+    x1, y1, x2, y2 = float(bbox[0]), float(bbox[1]), float(bbox[2]), float(bbox[3])
+    bx1, by1, bx2, by2 = min(x1, x2), min(y1, y2), max(x1, x2), max(y1, y2)
+    if bx1 >= bx2 or by1 >= by2:
+        return None
+
+    if side == "right":
+        crop_x = int(proc_w * 0.75)
+        crop_w = proc_w - crop_x
+        if crop_w <= 0:
+            return None
+        scaled_h = float(proc_h * 2)
+        # Forward was crop -> 2x scale -> ROTATE_270 (90 deg CW: (x, y) -> (H - y, x)).
+        # Inverse rotation: (sx, sy) = (y', scaled_h - x')
+        sx1, sy1 = by1, scaled_h - bx2
+        sx2, sy2 = by2, scaled_h - bx1
+        offset_x = float(crop_x)
+    elif side == "left":
+        crop_w = int(proc_w * 0.25)
+        if crop_w <= 0:
+            return None
+        scaled_w = float(crop_w * 2)
+        # Forward was crop -> 2x scale -> ROTATE_90 (90 deg CCW: (x, y) -> (y, W - x)).
+        # Inverse rotation: (sx, sy) = (scaled_w - y', x')
+        sx1, sy1 = scaled_w - by2, bx1
+        sx2, sy2 = scaled_w - by1, bx2
+        offset_x = 0.0
+    else:
+        raise ValueError(f"Unsupported fallback crop side: {side!r}")
+
+    # Undo 2x Lanczos scaling, then add crop offset in the processed frame.
+    px1 = (sx1 / 2.0) + offset_x
+    py1 = sy1 / 2.0
+    px2 = (sx2 / 2.0) + offset_x
+    py2 = sy2 / 2.0
+    return _clamp_and_round_outward(px1, py1, px2, py2, proc_w, proc_h)
+
+
+def scale_bbox_to_original_frame(
+    bbox: Sequence[float],
+    *,
+    proc_w: int,
+    proc_h: int,
+    orig_w: int,
+    orig_h: int,
+) -> Optional[List[int]]:
+    """Map a bbox from [0, proc_w] x [0, proc_h] to [0, orig_w] x [0, orig_h]."""
+    if proc_w <= 0 or proc_h <= 0 or orig_w <= 0 or orig_h <= 0 or not _is_valid_bbox(bbox):
+        return None
+
+    x1, y1, x2, y2 = float(bbox[0]), float(bbox[1]), float(bbox[2]), float(bbox[3])
+    cx1 = max(0.0, min(float(proc_w), min(x1, x2)))
+    cy1 = max(0.0, min(float(proc_h), min(y1, y2)))
+    cx2 = max(0.0, min(float(proc_w), max(x1, x2)))
+    cy2 = max(0.0, min(float(proc_h), max(y1, y2)))
+    if cx1 >= cx2 or cy1 >= cy2:
+        return None
+
+    if proc_w == orig_w and proc_h == orig_h:
+        return _clamp_and_round_outward(cx1, cy1, cx2, cy2, orig_w, orig_h)
+
+    scale_x = float(orig_w) / float(proc_w)
+    scale_y = float(orig_h) / float(proc_h)
+    return _clamp_and_round_outward(
+        cx1 * scale_x,
+        cy1 * scale_y,
+        cx2 * scale_x,
+        cy2 * scale_y,
+        orig_w,
+        orig_h,
+    )
+
+
+def _normalize_id_slots(raw_items: List[object], image_count: int) -> List[str]:
+    """Strip entries, drop empty-only lists, and preserve positional mapping."""
+    stripped = [str(item).strip() if item is not None else "" for item in raw_items]
+    non_blank = [s for s in stripped if s]
+    if not non_blank:
+        return []
+    if len(non_blank) == image_count:
+        return non_blank
+    return stripped
+
+
+def _resolve_request_image_ids(
+    image_count: int,
+    scan_id: str,
+    metadata: Optional[str],
+    image_ids_form: Optional[List[str]],
+) -> List[str]:
+    """Resolve per-image source identifiers preserving input image order."""
+    form_slots: List[str] = []
+    if image_ids_form:
+        raw_form_items: List[object] = list(image_ids_form)
+        if len(image_ids_form) == 1 and image_ids_form[0].strip().startswith("["):
+            try:
+                parsed = json.loads(image_ids_form[0])
+                if isinstance(parsed, list):
+                    raw_form_items = parsed
+            except (ValueError, TypeError):
+                pass
+        form_slots = _normalize_id_slots(raw_form_items, image_count)
+
+    meta_slots: List[str] = []
+    if metadata:
+        try:
+            meta_dict = json.loads(metadata)
+            if isinstance(meta_dict, dict) and isinstance(meta_dict.get("image_ids"), list):
+                meta_slots = _normalize_id_slots(meta_dict["image_ids"], image_count)
+        except (ValueError, TypeError):
+            pass
+
+    resolved: List[str] = []
+    for idx in range(image_count):
+        form_val = form_slots[idx] if idx < len(form_slots) else ""
+        meta_val = meta_slots[idx] if idx < len(meta_slots) else ""
+        if form_val:
+            resolved.append(form_val)
+        elif meta_val:
+            resolved.append(meta_val)
+        elif image_count == 1:
+            resolved.append(scan_id)
+        else:
+            resolved.append(f"{scan_id}_img_{idx}")
+    return resolved
+
+
+def _get_display_oriented_size(image_path: str) -> tuple[int, int]:
+    with Image.open(image_path) as im:
+        try:
+            im = ImageOps.exif_transpose(im)
+        except Exception:
+            pass
+        return im.size
 
 @router.get("/health")
 async def health_check(request: Request):
@@ -42,6 +234,7 @@ async def analyze_package(
     scan_id: str = Form(...),
     images: List[UploadFile] = File(None),
     metadata: Optional[str] = Form(None),
+    image_ids: Optional[List[str]] = Form(None),
     ocr_client = Depends(get_ocr_client),
     extractor = Depends(get_extractor),
     product_classifier = Depends(get_product_classifier),
@@ -138,10 +331,12 @@ async def analyze_package(
     temp_paths = []
     processed_paths = []
     all_ocr_blocks = []
+    resolved_image_ids = _resolve_request_image_ids(len(images), scan_id, metadata, image_ids)
     
     try:
         # Loop through all provided images
         for img_idx, img in enumerate(images):
+            current_image_id = resolved_image_ids[img_idx]
             fd, temp_path = tempfile.mkstemp(suffix=".jpg")
             temp_paths.append(temp_path)
             
@@ -165,14 +360,19 @@ async def analyze_package(
             prep_res = preprocess_image(temp_path, processed_path, prep_config)
             
             target_image_path = processed_path if prep_res.success else temp_path
+            if prep_res.success and prep_res.original_dimensions and prep_res.processed_dimensions:
+                orig_w, orig_h = prep_res.original_dimensions
+                proc_w, proc_h = prep_res.processed_dimensions
+            else:
+                orig_w, orig_h = _get_display_oriented_size(target_image_path)
+                proc_w, proc_h = orig_w, orig_h
 
             # B. OCR (Phase 3)
             try:
-                ocr_result = await ocr_client.extract_text(target_image_path, scan_id)
-                blocks = ocr_result.get("text_blocks", [])
+                ocr_result = await ocr_client.extract_text(target_image_path, current_image_id)
+                blocks = [dict(b) for b in ocr_result.get("text_blocks", [])]
                 
                 # Vertical Text Fallback: If OCR is nearly empty OR missing critical tokens (MRP, Date)
-                import re
                 horizontal_text = " ".join([b.get("text", "") for b in blocks])
                 needs_rotation = False
                 
@@ -185,11 +385,11 @@ async def analyze_package(
                     
                 if len(blocks) < 3 or needs_rotation:
                     try:
-                        from PIL import Image, ImageEnhance
                         with Image.open(target_image_path) as im:
+                            im = ImageOps.exif_transpose(im)
                             w, h = im.size
                             
-                            # RIGHT EDGE CROP (25%) -> Rotate 270
+                            # RIGHT EDGE CROP (25%) -> Rotate 270 (90 deg CW)
                             right_box = (int(w * 0.75), 0, w, h)
                             right_edge = im.crop(right_box)
                             right_edge = right_edge.resize((right_edge.width * 2, right_edge.height * 2), Image.Resampling.LANCZOS)
@@ -200,7 +400,7 @@ async def analyze_package(
                             right_rot.save(right_path)
                             temp_paths.append(right_path)
                             
-                            # LEFT EDGE CROP (25%) -> Rotate 90
+                            # LEFT EDGE CROP (25%) -> Rotate 90 (90 deg CCW)
                             left_box = (0, 0, int(w * 0.25), h)
                             left_edge = im.crop(left_box)
                             left_edge = left_edge.resize((left_edge.width * 2, left_edge.height * 2), Image.Resampling.LANCZOS)
@@ -211,19 +411,38 @@ async def analyze_package(
                             left_rot.save(left_path)
                             temp_paths.append(left_path)
                             
-                        ocr_right = await ocr_client.extract_text(right_path, scan_id)
-                        ocr_left = await ocr_client.extract_text(left_path, scan_id)
-                        
-                        fallback_blocks = ocr_right.get("text_blocks", []) + ocr_left.get("text_blocks", [])
+                        ocr_right = await ocr_client.extract_text(right_path, current_image_id)
+                        ocr_left = await ocr_client.extract_text(left_path, current_image_id)
                         
                         existing_texts = set([re.sub(r'[^a-z0-9]', '', b.get("text", "").lower()) for b in blocks])
-                        for fb in fallback_blocks:
-                            norm_fb = re.sub(r'[^a-z0-9]', '', fb.get("text", "").lower())
-                            if len(norm_fb) > 2 and norm_fb not in existing_texts:
-                                blocks.append(fb)
+                        for side, crop_ocr in (("right", ocr_right), ("left", ocr_left)):
+                            for fb in crop_ocr.get("text_blocks", []):
+                                norm_fb = re.sub(r'[^a-z0-9]', '', fb.get("text", "").lower())
+                                if len(norm_fb) > 2 and norm_fb not in existing_texts:
+                                    fb_copy = dict(fb)
+                                    if fb_copy.get("bbox") is not None:
+                                        fb_copy["bbox"] = restore_fallback_crop_bbox(
+                                            fb_copy["bbox"],
+                                            side=side,
+                                            proc_w=w,
+                                            proc_h=h,
+                                        )
+                                    blocks.append(fb_copy)
+                                    existing_texts.add(norm_fb)
                                 
                     except Exception as fallback_e:
                         log_event("ocr_fallback_rotation_error", detail=str(fallback_e))
+
+                for b in blocks:
+                    if b.get("bbox") is not None:
+                        b["bbox"] = scale_bbox_to_original_frame(
+                            b["bbox"],
+                            proc_w=proc_w,
+                            proc_h=proc_h,
+                            orig_w=orig_w,
+                            orig_h=orig_h,
+                        )
+                    b["source_image_id"] = current_image_id
 
                 all_ocr_blocks.extend(blocks)
             except AIAPIException as e:

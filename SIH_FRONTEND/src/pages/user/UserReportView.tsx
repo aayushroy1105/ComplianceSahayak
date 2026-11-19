@@ -1,6 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import SecureImage from "../../components/ui/SecureImage";
+import BoundingBoxOverlay from '../../components/ui/BoundingBoxOverlay';
+import {
+  getOverlaysForActiveImage,
+  type ImageRenderMetrics,
+} from '../../components/ui/boundingBoxGeometry';
 import Icon from '../../components/ui/Icon';
 import { inspectionsApi } from '../../api/inspections';
 import type { InspectionDetailResponse } from '../../api/types';
@@ -27,6 +32,11 @@ const UserReportView: React.FC = () => {
     fetchReport();
   }, [id]);
   const [zoomLevel, setZoomLevel] = useState(1);
+  const [showBoxes, setShowBoxes] = useState(true);
+  const [metricsEntry, setMetricsEntry] = useState<{
+    imageId: string | undefined;
+    metrics: ImageRenderMetrics | null;
+  }>({ imageId: undefined, metrics: null });
   const [isDownloading, setIsDownloading] = useState(false);
   const [isSharing, setIsSharing] = useState(false);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
@@ -88,6 +98,20 @@ const UserReportView: React.FC = () => {
   const mappedViolations = report?.violations || [];
   const primaryImage = report?.images && report.images.length > activeImageIndex ? report.images[activeImageIndex] : (report?.images && report.images.length > 0 ? report.images[0] : null);
   const imageUrl = primaryImage ? `http://localhost:8000/api/v1/inspections/${id}/images/${primaryImage.id}/file` : null;
+
+  const activeOverlays = useMemo(() => {
+    if (!report || !primaryImage) {
+      return [];
+    }
+    return getOverlaysForActiveImage(
+      report.declarations,
+      report.evidence,
+      primaryImage.id,
+      report.images.length,
+    );
+  }, [report, primaryImage]);
+
+  const imageMetrics = metricsEntry.imageId === primaryImage?.id ? metricsEntry.metrics : null;
 
   if (isLoading) {
     return (
@@ -254,6 +278,15 @@ const UserReportView: React.FC = () => {
               <span className="text-sm font-bold text-slate-900">Calibrated Packaging Scan</span>
             </div>
             <div className="flex items-center gap-1">
+              <button
+                className={`px-2 h-8 rounded-lg border text-xs font-semibold flex items-center gap-1 focus:outline-none transition-colors ${showBoxes ? 'bg-blue-50 border-blue-200 text-blue-700' : 'bg-white border-slate-200 text-slate-500 hover:bg-slate-50'}`}
+                onClick={() => setShowBoxes(prev => !prev)}
+                title="Toggle Bounding Boxes"
+                type="button"
+              >
+                <Icon name="layers" className="text-[16px]" />
+                <span>Boxes: {showBoxes ? 'ON' : 'OFF'}</span>
+              </button>
               <button 
                 className="w-8 h-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-500 hover:bg-slate-50 hover:text-slate-900 focus:outline-none transition-colors" 
                 onClick={handleZoomIn}
@@ -289,11 +322,21 @@ const UserReportView: React.FC = () => {
             >
               {/* Packaging Visual Preview */}
               {imageUrl ? (
-                <SecureImage 
-                  src={imageUrl} 
-                  alt="Scanned Package" 
-                  className="w-full h-[400px] object-contain bg-slate-900" 
-                />
+                <div className="relative w-full h-[400px]">
+                  <SecureImage
+                    src={imageUrl}
+                    alt="Scanned Package"
+                    className="block w-full h-[400px] object-contain bg-slate-900"
+                    onImageMetricsChange={(metrics) =>
+                      setMetricsEntry({ imageId: primaryImage?.id, metrics })
+                    }
+                  />
+                  <BoundingBoxOverlay
+                    visible={showBoxes}
+                    overlays={activeOverlays}
+                    metrics={imageMetrics}
+                  />
+                </div>
               ) : (
                 <div className="w-full h-[400px] bg-slate-200 flex flex-col items-center justify-center text-slate-400">
                   <Icon name="image_not_supported" className="text-[48px] mb-2" />

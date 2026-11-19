@@ -4,6 +4,9 @@ from sqlalchemy import delete
 from typing import Optional, List, Union
 from fastapi import HTTPException
 from uuid import UUID
+import logging
+
+logger = logging.getLogger(__name__)
 
 from app.models.inspection import Inspection
 from app.models.inspection_image import InspectionImage
@@ -62,6 +65,7 @@ async def process_inspection_analysis(
         from app.core.config import settings
         
         images_data = []
+        image_ids = []
         for img in images:
             file_path = img.storage_path
             if not os.path.isabs(file_path):
@@ -75,6 +79,7 @@ async def process_inspection_analysis(
                 image_bytes,
                 img.mime_type or "image/jpeg"
             ))
+            image_ids.append(str(img.id))
             
         # 4. Check RAG/AI readiness
         is_healthy = await ai_client.check_health()
@@ -82,7 +87,7 @@ async def process_inspection_analysis(
             raise Exception("AI/RAG service is currently unavailable. Failing closed.")
             
         # 5. Call AI Client
-        metadata = {}
+        metadata = {"image_ids": image_ids}
         if inspection.location_text:
             metadata["location"] = inspection.location_text
             
@@ -121,7 +126,10 @@ async def process_inspection_analysis(
             return None
 
         # Save Declarations
+        decl_by_field = {}
         for d in ai_response.declarations:
+            resolved_decl_img_id = _resolve_source_image_id(d.source_image_id)
+            decl_by_field[d.field_name] = (d, resolved_decl_img_id)
             db.add(Declaration(
                 inspection_id=inspection.id,
                 field_name=d.field_name,
@@ -131,7 +139,7 @@ async def process_inspection_analysis(
                 confidence=d.confidence,
                 bounding_box=d.bounding_box,
                 extraction_status=d.extraction_status,
-                source_image_id=_resolve_source_image_id(d.source_image_id)
+                source_image_id=resolved_decl_img_id
             ))
             
         # Save Legal References
@@ -146,36 +154,102 @@ async def process_inspection_analysis(
                 legal_version=lr.legal_version,
                 rule_version=lr.rule_version
             ))
+
+        # Resolve Evidence provenance before OCRResult fallback so evidence text
+        # grouping uses the same verified image attributions.
+        resolved_evidence_items = []
+        for e in ai_response.evidence:
+            has_explicit_ev_img = e.image_id is not None and str(e.image_id).strip() != ""
+            resolved_ev_img_id = _resolve_source_image_id(e.image_id) if has_explicit_ev_img else None
+            resolved_ev_bbox = e.bounding_box
+            if e.declaration_reference and e.declaration_reference in decl_by_field:
+                matched_decl, matched_decl_img_id = decl_by_field[e.declaration_reference]
+                if not has_explicit_ev_img and matched_decl_img_id is not None:
+                    resolved_ev_img_id = matched_decl_img_id
+                if (
+                    resolved_ev_bbox is None
+                    and resolved_ev_img_id is not None
+                    and resolved_ev_img_id == matched_decl_img_id
+                ):
+                    resolved_ev_bbox = matched_decl.bounding_box
+            resolved_evidence_items.append((e, has_explicit_ev_img, resolved_ev_img_id, resolved_ev_bbox))
             
-        # Ensure OCR traceability
+        # Ensure OCR traceability per verified image UUID (never leak unattributed
+        # blocks or texts to images[0].id in multi-image inspections).
         import json
-        ocr_text_content = ""
-        if hasattr(ai_response, 'raw_ocr_blocks') and ai_response.raw_ocr_blocks:
-            ocr_text_content = json.dumps(ai_response.raw_ocr_blocks)
+        from app.models.ocr_result import OCRResult
+
+        raw_blocks = list(getattr(ai_response, "raw_ocr_blocks", None) or [])
+        ocr_conf = ai_response.package_context.context_confidence if ai_response.package_context else 1.0
+        if raw_blocks:
+            blocks_by_image = {}
+            unassigned_blocks = []
+            for blk in raw_blocks:
+                blk_src = blk.get("source_image_id") if isinstance(blk, dict) else None
+                resolved_blk_img_id = _resolve_source_image_id(blk_src)
+                if resolved_blk_img_id is not None:
+                    blocks_by_image.setdefault(resolved_blk_img_id, []).append(blk)
+                else:
+                    unassigned_blocks.append(blk)
+
+            if unassigned_blocks:
+                if len(images) == 1:
+                    blocks_by_image.setdefault(images[0].id, []).extend(unassigned_blocks)
+                else:
+                    logger.warning(
+                        "Skipping %d OCR blocks without verified source_image_id in multi-image inspection %s",
+                        len(unassigned_blocks),
+                        inspection.id,
+                    )
+
+            for img_uuid, img_blocks in blocks_by_image.items():
+                db.add(OCRResult(
+                    inspection_id=inspection.id,
+                    image_id=img_uuid,
+                    full_text=json.dumps(img_blocks),
+                    confidence=ocr_conf,
+                    ocr_model_version=ai_response.model_info.ocr_version
+                ))
         else:
-            ocr_text_content = " ".join([e.ocr_text for e in ai_response.evidence if e.ocr_text])
-            
-        if ocr_text_content:
-            from app.models.ocr_result import OCRResult
-            ocr_record = OCRResult(
-                inspection_id=inspection.id,
-                image_id=images[0].id if images else None,
-                full_text=ocr_text_content,
-                confidence=ai_response.package_context.context_confidence if ai_response.package_context else 1.0,
-                ocr_model_version=ai_response.model_info.ocr_version
-            )
-            db.add(ocr_record)
+            texts_by_image = {}
+            unassigned_texts = []
+            for e, has_explicit_ev_img, resolved_ev_img_id, _ in resolved_evidence_items:
+                if not e.ocr_text:
+                    continue
+                if resolved_ev_img_id is not None:
+                    texts_by_image.setdefault(resolved_ev_img_id, []).append(e.ocr_text)
+                elif not has_explicit_ev_img:
+                    unassigned_texts.append(e.ocr_text)
+
+            if unassigned_texts:
+                if len(images) == 1:
+                    texts_by_image.setdefault(images[0].id, []).extend(unassigned_texts)
+                else:
+                    logger.warning(
+                        "Skipping %d unattributed evidence OCR texts in multi-image inspection %s",
+                        len(unassigned_texts),
+                        inspection.id,
+                    )
+
+            for img_uuid, img_texts in texts_by_image.items():
+                db.add(OCRResult(
+                    inspection_id=inspection.id,
+                    image_id=img_uuid,
+                    full_text=" ".join(img_texts),
+                    confidence=ocr_conf,
+                    ocr_model_version=ai_response.model_info.ocr_version
+                ))
             
         # Evidence Mapping to keep track of generated UUIDs
         evidence_id_map = {}
-        for e in ai_response.evidence:
+        for e, _has_explicit_ev_img, resolved_ev_img_id, resolved_ev_bbox in resolved_evidence_items:
             evidence_record = Evidence(
                 inspection_id=inspection.id,
-                image_id=images[0].id if images else None,
+                image_id=resolved_ev_img_id,
                 evidence_id_ai=e.evidence_id,
                 evidence_type=e.evidence_type,
                 ocr_text=e.ocr_text,
-                bounding_box=e.bounding_box,
+                bounding_box=resolved_ev_bbox,
                 description=e.description,
                 declaration_reference=e.declaration_reference,
                 rule_id=e.rule_id

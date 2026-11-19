@@ -57,6 +57,10 @@ def validate_image(file_path: str) -> ImageValidationResult:
             
         # We must reopen to get actual dimensions cleanly if verify was used
         with Image.open(file_path) as img:
+            try:
+                img = ImageOps.exif_transpose(img)
+            except Exception:
+                pass
             width, height = img.size
             
             if width < MIN_IMAGE_DIMENSION or height < MIN_IMAGE_DIMENSION:
@@ -149,17 +153,21 @@ def preprocess_image(original_path: str, output_path: str, config: Preprocessing
         
     try:
         with Image.open(original_path) as img:
+            raw_dim = list(img.size)
+
+            # 1. EXIF Orientation first (before mode conversion can strip EXIF info)
+            if config.correct_orientation:
+                exif_orientation = img.getexif().get(0x0112, 1) if hasattr(img, "getexif") else 1
+                img = ImageOps.exif_transpose(img)
+                if list(img.size) != raw_dim or exif_orientation not in (1, None):
+                    operations.append("exif_transpose")
+
+            # Record display-oriented (post-EXIF) original dimensions prior to resizing
             orig_dim = list(img.size)
-            
-            # Ensure we're in RGB mode to save nicely as jpeg/png later
+
+            # Ensure we're in RGB/L mode to save nicely as jpeg/png later
             if img.mode not in ('RGB', 'L'):
                 img = img.convert('RGB')
-            
-            # 1. Orientation
-            if config.correct_orientation:
-                img = ImageOps.exif_transpose(img)
-                if list(img.size) != orig_dim:
-                    operations.append("exif_transpose")
                     
             # 2. Upscale
             if config.upscale_factor > 1.0:

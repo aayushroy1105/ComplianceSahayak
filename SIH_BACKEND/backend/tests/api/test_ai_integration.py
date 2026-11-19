@@ -518,3 +518,363 @@ async def test_analyze_reanalysis_returns_updated_declarations(
         assert data2["compliance_status"] == "COMPLIANT"
         assert data2["violations"] == []
         assert [d["raw_value"] for d in data2["declarations"]] == ["Rs 99"]
+
+
+@pytest.mark.asyncio
+async def test_multi_image_provenance_propagation_and_serialization(
+    client: AsyncClient, setup_test_users, db: AsyncSession, mock_ai_client
+):
+    from app.models.ocr_result import OCRResult
+    from app.schemas.ai_result import AIDeclaration, AIEvidence
+
+    token = setup_test_users["user_token"]
+    create_res = await client.post(
+        f"{settings.API_V1_STR}/inspections",
+        cookies={"access_token": token},
+        json={"latitude": 12.0, "longitude": 77.0, "location_text": "Retail Store"},
+    )
+    assert create_res.status_code == 201
+    inspection_id = create_res.json()["id"]
+
+    img1_res = await client.post(
+        f"{settings.API_V1_STR}/inspections/{inspection_id}/images",
+        cookies={"access_token": token},
+        data={"image_type": "FRONT"},
+        files={"image": ("front.jpg", create_dummy_image(), "image/jpeg")},
+    )
+    assert img1_res.status_code == 201
+    img1_id = img1_res.json()["id"]
+
+    img2_res = await client.post(
+        f"{settings.API_V1_STR}/inspections/{inspection_id}/images",
+        cookies={"access_token": token},
+        data={"image_type": "BACK"},
+        files={"image": ("back.jpg", create_dummy_image(), "image/jpeg")},
+    )
+    assert img2_res.status_code == 201
+    img2_id = img2_res.json()["id"]
+
+    mock_response = mock_ai_client._generate_mock_response("SCAN-MULTI-BE")
+    mock_response.declarations = [
+        AIDeclaration(
+            field_name="MRP",
+            raw_value="Rs. 120",
+            normalized_value=120.0,
+            normalized_unit="INR",
+            confidence=0.98,
+            source_image_id=img1_id,
+            bounding_box=[10.0, 20.0, 120.0, 50.0],
+            extraction_status="FOUND",
+        ),
+        AIDeclaration(
+            field_name="MANUFACTURER",
+            raw_value="Acme Foods India",
+            normalized_value="Acme Foods India",
+            normalized_unit=None,
+            confidence=0.95,
+            source_image_id=img2_id,
+            bounding_box=[40.0, 80.0, 320.0, 140.0],
+            extraction_status="FOUND",
+        ),
+    ]
+    mock_response.evidence = [
+        AIEvidence(
+            evidence_id="EV-BACK-MFG",
+            image_id=img2_id,
+            evidence_type="DECLARATION_EVIDENCE",
+            ocr_text="Acme Foods India",
+            bounding_box=[40.0, 80.0, 320.0, 140.0],
+            declaration_reference="MANUFACTURER",
+            rule_id="LM-005",
+            description="Manufacturer block on second image",
+        ),
+        AIEvidence(
+            evidence_id="EV-INFERRED-MFG",
+            image_id=None,
+            evidence_type="DECLARATION_EVIDENCE",
+            ocr_text="Acme Foods India",
+            bounding_box=None,
+            declaration_reference="MANUFACTURER",
+            rule_id="LM-005",
+            description="Evidence resolved via declaration source_image_id",
+        ),
+        AIEvidence(
+            evidence_id="EV-MISSING-EXP",
+            image_id=None,
+            evidence_type="MISSING_FIELD",
+            ocr_text=None,
+            bounding_box=None,
+            declaration_reference="EXPIRY_DATE",
+            rule_id="LM-005",
+            description="Expiry missing across images",
+        ),
+    ]
+    mock_response.raw_ocr_blocks = [
+        {"text": "MRP Rs. 120", "bbox": [10, 20, 120, 50], "confidence": 0.98, "source_image_id": img1_id},
+        {"text": "Acme Foods India", "bbox": [40, 80, 320, 140], "confidence": 0.95, "source_image_id": img2_id},
+    ]
+
+    with patch.object(mock_ai_client, "analyze", new_callable=AsyncMock, return_value=mock_response) as mock_analyze:
+        res = await client.post(
+            f"{settings.API_V1_STR}/inspections/{inspection_id}/analyze",
+            cookies={"access_token": token},
+        )
+        assert res.status_code == 200
+        mock_analyze.assert_awaited_once()
+        sent_metadata = mock_analyze.call_args.kwargs["metadata"]
+        assert set(sent_metadata["image_ids"]) == {img1_id, img2_id}
+        assert len(sent_metadata["image_ids"]) == 2
+
+    # Verify DB persistence preserves actual image provenance without hardcoding images[0].id
+    d_res = await db.execute(select(Declaration).where(Declaration.inspection_id == inspection_id))
+    decls_db = {d.field_name: d for d in d_res.scalars().all()}
+    assert str(decls_db["MRP"].source_image_id) == img1_id
+    assert str(decls_db["MANUFACTURER"].source_image_id) == img2_id
+
+    e_res = await db.execute(select(Evidence).where(Evidence.inspection_id == inspection_id))
+    ev_db = {e.evidence_id_ai: e for e in e_res.scalars().all()}
+    assert str(ev_db["EV-BACK-MFG"].image_id) == img2_id
+    assert str(ev_db["EV-INFERRED-MFG"].image_id) == img2_id
+    assert ev_db["EV-INFERRED-MFG"].bounding_box == [40.0, 80.0, 320.0, 140.0]
+    assert ev_db["EV-MISSING-EXP"].image_id is None
+
+    ocr_res = await db.execute(select(OCRResult).where(OCRResult.inspection_id == inspection_id))
+    ocr_by_img = {str(o.image_id): o.full_text for o in ocr_res.scalars().all()}
+    assert set(ocr_by_img.keys()) == {img1_id, img2_id}
+    assert "MRP Rs. 120" in ocr_by_img[img1_id]
+    assert "Acme Foods India" in ocr_by_img[img2_id]
+
+    # Verify GET inspection detail response serializes source_image_id and image_id
+    detail_res = await client.get(
+        f"{settings.API_V1_STR}/inspections/{inspection_id}",
+        cookies={"access_token": token},
+    )
+    assert detail_res.status_code == 200
+    detail = detail_res.json()
+    decls_api = {d["field_name"]: d for d in detail["declarations"]}
+    assert decls_api["MRP"]["source_image_id"] == img1_id
+    assert decls_api["MANUFACTURER"]["source_image_id"] == img2_id
+
+    ev_api = {e["evidence_id_ai"]: e for e in detail["evidence"]}
+    assert ev_api["EV-BACK-MFG"]["image_id"] == img2_id
+    assert ev_api["EV-INFERRED-MFG"]["image_id"] == img2_id
+    assert ev_api["EV-MISSING-EXP"]["image_id"] is None
+
+
+@pytest.mark.asyncio
+async def test_ai_client_analyze_transmits_image_ids():
+    import json
+    import httpx
+    from unittest.mock import MagicMock
+
+    client = AIServiceClient(base_url="http://ai.local", mock_mode=False)
+    sample_resp = client._generate_mock_response("SCAN-CLIENT").model_dump()
+    captured = {}
+
+    async def fake_post(self, url, files=None, data=None, **kwargs):
+        captured["url"] = url
+        captured["data"] = data
+        captured["files_count"] = len(files or [])
+        resp = MagicMock(spec=httpx.Response)
+        resp.status_code = 200
+        resp.json.return_value = sample_resp
+        return resp
+
+    with patch("httpx.AsyncClient.post", new=fake_post):
+        result = await client.analyze(
+            images_data=[
+                ("front.jpg", b"abc", "image/jpeg"),
+                ("back.jpg", b"def", "image/jpeg"),
+            ],
+            scan_id="SCAN-CLIENT",
+            metadata={"image_ids": ["uuid-1", "uuid-2"], "location": "Mumbai"},
+        )
+
+    assert result.scan_id == "SCAN-CLIENT"
+    assert captured["files_count"] == 2
+    assert captured["data"]["scan_id"] == "SCAN-CLIENT"
+    assert captured["data"]["image_ids"] == ["uuid-1", "uuid-2"]
+    assert json.loads(captured["data"]["metadata"]) == {
+        "image_ids": ["uuid-1", "uuid-2"],
+        "location": "Mumbai",
+    }
+
+
+@pytest.mark.asyncio
+async def test_multi_image_ocr_result_and_evidence_consistency_fail_closed(
+    client: AsyncClient, setup_test_users, db: AsyncSession, mock_ai_client
+):
+    from app.models.ocr_result import OCRResult
+    from app.schemas.ai_result import AIDeclaration, AIEvidence
+
+    token = setup_test_users["user_token"]
+    create_res = await client.post(
+        f"{settings.API_V1_STR}/inspections",
+        cookies={"access_token": token},
+        json={"latitude": 12.0, "longitude": 77.0},
+    )
+    assert create_res.status_code == 201
+    inspection_id = create_res.json()["id"]
+
+    img1_res = await client.post(
+        f"{settings.API_V1_STR}/inspections/{inspection_id}/images",
+        cookies={"access_token": token},
+        data={"image_type": "FRONT"},
+        files={"image": ("front.jpg", create_dummy_image(), "image/jpeg")},
+    )
+    assert img1_res.status_code == 201
+    img1_id = img1_res.json()["id"]
+
+    img2_res = await client.post(
+        f"{settings.API_V1_STR}/inspections/{inspection_id}/images",
+        cookies={"access_token": token},
+        data={"image_type": "BACK"},
+        files={"image": ("back.jpg", create_dummy_image(), "image/jpeg")},
+    )
+    assert img2_res.status_code == 201
+    img2_id = img2_res.json()["id"]
+
+    # Case 1: raw_ocr_blocks has invalid/missing/foreign source_image_ids alongside img2_id;
+    # plus Evidence with invalid explicit image_id and valid cross-image image_id.
+    resp1 = mock_ai_client._generate_mock_response("SCAN-FAIL-CLOSED-1")
+    resp1.declarations = [
+        AIDeclaration(
+            field_name="MANUFACTURER",
+            raw_value="Acme Foods",
+            normalized_value="Acme Foods",
+            confidence=0.95,
+            source_image_id=img2_id,
+            bounding_box=[40.0, 80.0, 320.0, 140.0],
+            extraction_status="FOUND",
+        ),
+    ]
+    resp1.evidence = [
+        AIEvidence(
+            evidence_id="EV-INVALID-EXPLICIT",
+            image_id="not-a-valid-uuid",
+            evidence_type="TEXT_EVIDENCE",
+            ocr_text="Invalid id evidence",
+            bounding_box=None,
+            declaration_reference="MANUFACTURER",
+            rule_id="LM-005",
+            description="Must stay unattributed instead of switching to decl image",
+        ),
+        AIEvidence(
+            evidence_id="EV-DIFF-IMAGE",
+            image_id=img1_id,
+            evidence_type="TEXT_EVIDENCE",
+            ocr_text="Front evidence without bbox",
+            bounding_box=None,
+            declaration_reference="MANUFACTURER",
+            rule_id="LM-005",
+            description="Must keep img1_id and NOT copy img2 declaration bbox",
+        ),
+    ]
+    resp1.raw_ocr_blocks = [
+        {"text": "Missing img id", "bbox": [1, 1, 10, 10], "confidence": 0.9},
+        {"text": "Malformed img id", "bbox": [1, 1, 10, 10], "confidence": 0.9, "source_image_id": "bad-id"},
+        {
+            "text": "Foreign img id",
+            "bbox": [1, 1, 10, 10],
+            "confidence": 0.9,
+            "source_image_id": "99999999-9999-9999-9999-999999999999",
+        },
+        {"text": "Verified img2 block", "bbox": [40, 80, 320, 140], "confidence": 0.96, "source_image_id": img2_id},
+    ]
+
+    with patch.object(mock_ai_client, "analyze", new_callable=AsyncMock, return_value=resp1):
+        res1 = await client.post(
+            f"{settings.API_V1_STR}/inspections/{inspection_id}/analyze",
+            cookies={"access_token": token},
+        )
+        assert res1.status_code == 200
+
+    ocr_res1 = await db.execute(select(OCRResult).where(OCRResult.inspection_id == inspection_id))
+    ocr_rows1 = ocr_res1.scalars().all()
+    assert len(ocr_rows1) == 1
+    assert str(ocr_rows1[0].image_id) == img2_id
+    assert "Verified img2 block" in ocr_rows1[0].full_text
+    for forbidden in ("Missing img id", "Malformed img id", "Foreign img id"):
+        assert forbidden not in ocr_rows1[0].full_text
+
+    ev_res1 = await db.execute(select(Evidence).where(Evidence.inspection_id == inspection_id))
+    ev_by_ai1 = {e.evidence_id_ai: e for e in ev_res1.scalars().all()}
+    assert ev_by_ai1["EV-INVALID-EXPLICIT"].image_id is None
+    assert ev_by_ai1["EV-INVALID-EXPLICIT"].bounding_box is None
+    assert str(ev_by_ai1["EV-DIFF-IMAGE"].image_id) == img1_id
+    assert ev_by_ai1["EV-DIFF-IMAGE"].bounding_box is None
+
+    # Case 2: raw_ocr_blocks absent -> evidence OCR text grouped by verified image_ids only
+    resp2 = mock_ai_client._generate_mock_response("SCAN-FAIL-CLOSED-2")
+    resp2.declarations = []
+    resp2.raw_ocr_blocks = []
+    resp2.evidence = [
+        AIEvidence(
+            evidence_id="EV-T1",
+            image_id=img1_id,
+            evidence_type="TEXT_EVIDENCE",
+            ocr_text="Front panel text",
+            rule_id="LM-005",
+        ),
+        AIEvidence(
+            evidence_id="EV-T2",
+            image_id=img2_id,
+            evidence_type="TEXT_EVIDENCE",
+            ocr_text="Back panel text",
+            rule_id="LM-005",
+        ),
+        AIEvidence(
+            evidence_id="EV-T-NONE",
+            image_id=None,
+            evidence_type="TEXT_EVIDENCE",
+            ocr_text="Unattributed text",
+            rule_id="LM-005",
+        ),
+    ]
+
+    with patch.object(mock_ai_client, "analyze", new_callable=AsyncMock, return_value=resp2):
+        res2 = await client.post(
+            f"{settings.API_V1_STR}/inspections/{inspection_id}/analyze",
+            cookies={"access_token": token},
+        )
+        assert res2.status_code == 200
+
+    ocr_res2 = await db.execute(
+        select(OCRResult)
+        .where(OCRResult.inspection_id == inspection_id)
+        .execution_options(populate_existing=True)
+    )
+    ocr_by_img2 = {str(o.image_id): o.full_text for o in ocr_res2.scalars().all()}
+    assert ocr_by_img2 == {
+        img1_id: "Front panel text",
+        img2_id: "Back panel text",
+    }
+
+
+@pytest.mark.asyncio
+async def test_single_image_ocr_result_backward_compatibility(
+    client: AsyncClient, setup_test_users, sample_inspection_with_image, db: AsyncSession, mock_ai_client
+):
+    from app.models.ocr_result import OCRResult
+
+    token = setup_test_users["user_token"]
+    img_res = await db.execute(select(InspectionImage).where(InspectionImage.inspection_id == sample_inspection_with_image))
+    sole_img = img_res.scalars().first()
+
+    mock_response = mock_ai_client._generate_mock_response("SCAN-SINGLE-LEGACY")
+    mock_response.raw_ocr_blocks = [
+        {"text": "Legacy single-image block", "bbox": [10, 10, 100, 30], "confidence": 0.95}
+    ]
+
+    with patch.object(mock_ai_client, "analyze", new_callable=AsyncMock, return_value=mock_response):
+        res = await client.post(
+            f"{settings.API_V1_STR}/inspections/{sample_inspection_with_image}/analyze",
+            cookies={"access_token": token},
+        )
+        assert res.status_code == 200
+
+    ocr_res = await db.execute(select(OCRResult).where(OCRResult.inspection_id == sample_inspection_with_image))
+    rows = ocr_res.scalars().all()
+    assert len(rows) == 1
+    assert rows[0].image_id == sole_img.id
+    assert "Legacy single-image block" in rows[0].full_text
