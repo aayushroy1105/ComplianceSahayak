@@ -75,7 +75,6 @@ class Demo:
                 AI_SERVICE_URL=self.url(3), OCR_SERVICE_URL=self.url(2), MAX_IMAGE_SIZE_MB="5",
                 BACKEND_CORS_ORIGINS=json.dumps([self.origin]),
                 UPLOAD_DIR=os.path.relpath(self.evidence, BACKEND),
-                LEGAL_RULES_PATH=str(ROOT / "services/ai-ocr/legal_metrology_rules.md"),
                 CHROMADB_DIR=str(self.state / "chroma"), PADDLE_PDX_CACHE_HOME=str(self.models),
                 PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK="True", VITE_API_BASE_URL="/api/v1",
             )

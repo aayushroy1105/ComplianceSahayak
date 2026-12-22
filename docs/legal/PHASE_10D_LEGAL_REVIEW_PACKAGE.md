@@ -16,7 +16,7 @@ provisional legal status and open question. For full context use the
 | cosmetic-ingredient-small | Apply the ingredient-statement threshold only, after confirming operative Rule 34. | Review 30 g and 60 ml boundaries and the scope of solid, semi-solid and liquid forms. Keep quantity, licence and safety requirements separate. |
 | food-infant-rda-and-servings | Apply the second proviso from 1 July 2027 for a documented qualifying Infant Nutrition product. | Confirm lot/event interpretation and category definition. Only per-serve RDA contribution and servings count are addressed. |
 
-The [test matrix](../project/PHASE_10D_TEST_MATRIX.md) records boundary and
+The [test matrix](https://github.com/aayushroy1105/ComplianceSahayak/blob/a68e1e68a7febec44adf20224cc97e94d8afa458/docs/project/PHASE_10D_TEST_MATRIX.md) records boundary and
 conflict fixtures. Source-only entries need their own date and scope review
 before implementation. Assign central, food, cosmetics, drug/device and
 State/UT matters to qualified reviewers with appropriate expertise. Ask for

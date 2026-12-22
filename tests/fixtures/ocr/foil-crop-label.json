@@ -1,5 +1,5 @@
 {
-  "image": "scripts/legacy/ai-ocr/temp_crop.jpg",
+  "image": "tests/fixtures/ocr/foil-blister-crop.jpg",
   "provenance": "Existing photographed blister-pack crop. Model-independent visual transcription, single reviewer. Known prior regression, not held out.",
   "transcript": "B NO.6KM0039 MFD.JAN.26 EXP.DEC.27 M.R.P. RS.117.95 FOR 15 CAPS.(INCL. OF ALL TAXES)",
   "fields": {

@@ -19,7 +19,7 @@ effective dates before approving an interpretation.
    wording, event date basis, earlier and later amendments, scope,
    exception, parallel law and expected evidence.
 3. Test positive and negative cases including boundaries and incomplete
-   evidence. Link to a reproducible fixture. The [test matrix](../project/PHASE_10C_TEST_MATRIX.md)
+   evidence. Link to a reproducible fixture. The [test matrix](https://github.com/aayushroy1105/ComplianceSahayak/blob/a68e1e68a7febec44adf20224cc97e94d8afa458/docs/project/PHASE_10C_TEST_MATRIX.md)
    marks what the current fixtures cannot assert.
 4. Record reviewer identity, role, date, reviewed provision IDs,
    approved interpretation or requested change, scope limits and unresolved

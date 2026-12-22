@@ -1,6 +1,6 @@
 # Development checks
 
-Install the service environments in the [local demo runbook](../deployment/LOCAL_DEMO_RUNBOOK.md#components-and-prerequisites). Run the Python suites in separate processes. Backend and PaddleOCR both import packages named `app`, and the AI suite has its own import root.
+Install the service environments in the [local demo runbook](../deployment/LOCAL_DEMO_RUNBOOK.md#components-and-prerequisites). Run each Python suite in its own virtual environment and from its service directory. The backend imports `app`, OCR imports `ocr_api`, and the extraction service has its own import root.
 
 ## Backend and database
 
@@ -45,15 +45,18 @@ AI tests include extraction, provenance, service clients, and legacy rule handli
 ```sh
 cd apps/frontend
 npm ci
+npm run lint
 npm run typecheck
 VITE_API_BASE_URL=/api/v1 npm run build
 node --experimental-strip-types --test tests/*.test.ts
-PLAYWRIGHT_CHANNEL=chrome node --test tests/officerWorkflow.test.mjs
+PLAYWRIGHT_CHANNEL=chrome node --test tests/cssBuild.test.mjs tests/officerWorkflow.test.mjs
 ```
 
 The browser suite requires Playwright and installed Chrome. If Playwright is
 missing, install it in a separate development directory with
 `npm install --prefix "$playwright_tools" playwright`, where
 `playwright_tools` is a directory you choose for local test tooling. Set `PLAYWRIGHT_MODULE` to the absolute path of an externally installed Playwright `index.mjs` if it is outside the frontend package. The suite runs mock workflows by default. For real tablet and authorization coverage, set `PHASE3_BROWSER_BACKEND` to a disposable backend configured for the Vite preview origin `http://127.0.0.1:4173`. Provide two synthetic officers via `PHASE3_BROWSER_OFFICER` and `PHASE3_BROWSER_OTHER`, a shared test password via `PHASE3_BROWSER_PASSWORD`, and an optional synthetic admin via `PHASE4_BROWSER_ADMIN`.
+
+For the candidate review browser checks, rebuild with `VITE_REMEDIATION_REVIEW=true` and run the browser suite with `FRONTEND_TEST_RESEARCH=true`. The separate live candidate review test also needs `REMEDIATION_REVIEW_ENABLED=true` on the disposable backend.
 
 For a same-origin deployment check with real OCR and isolated recovery, run the [demo smoke procedure](../deployment/LOCAL_DEMO_RUNBOOK.md#start-inspect-demonstrate-and-stop).

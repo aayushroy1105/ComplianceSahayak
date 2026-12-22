@@ -44,11 +44,12 @@ operator. Use generated package fixtures and dedicated test accounts. Review the
    request-driven extraction within web processes and has no deployed job queue
    or scheduler. Stop any deployment-specific retry worker or scheduler too.
 2. Create and verify the coordinated backup below. Run
-   `python -m alembic current`, `python -m alembic upgrade head`, and
-   `python -m alembic current` from `apps/backend`. The expected head in
-   this release is `b4f2e10284dd`. Confirm the bundled ruleset with
-   `python -m app.services.legal_ruleset --activate`. Activation invalidates
-   earlier assessments while preserving history and physical lock state.
+   `python -m alembic heads`, `python -m alembic upgrade head`, and
+   `python -m alembic current` from `apps/backend`. Verify the database is at
+   the checkout's head, currently `f4d821a934b0`. Verify the intended active
+   ruleset separately. If the release requires a ruleset change, activate only
+   the version approved for that deployment. Activation marks earlier
+   assessments stale while preserving history and physical lock state.
 3. Start OCR with `python -m uvicorn ocr_api.server:app --host HOST --port 8001` in
    `services/ai-ocr/ocr_service`. Start AI with
    `PYTHONPATH=.. python -m uvicorn extraction_api:app --host HOST --port 8002` in
@@ -57,11 +58,9 @@ operator. Use generated package fixtures and dedicated test accounts. Review the
    `apps/backend`. Replace HOST with the approved service binding.
    Verify model initialization, then readiness and the end-to-end smoke.
 4. Publish the matching frontend build and invalidate cached app entry points.
-   Older frontend builds have mismatched workflow and role expectations. Older
-   backend binaries do not enforce the active-ruleset lock invariant and can
-   write rows without the new version binding. Do not run mixed backend writers.
-   The current backend filters a retired field from older OCR responses, but
-   staging should use the matched AI/OCR contract and verify it live.
+   Deploy the frontend and backend together. Users upgrading from JWT-based
+   login must sign in again. Use matched extraction and OCR builds, drain older
+   backend writers, and verify the [session and origin checks](../operations/PASS6_OFFICER_SESSIONS.md).
 
 ## Reopen checks
 

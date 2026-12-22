@@ -26,4 +26,4 @@ exemption. All interpretations remain pending qualified review.
 
 No exemption is configured to suppress a finding or yield a definitive
 assessment in the offline candidate. The legal fixtures needed for release
-are tracked in the [test matrix](../project/PHASE_10C_TEST_MATRIX.md).
+are tracked in the [test matrix](https://github.com/aayushroy1105/ComplianceSahayak/blob/a68e1e68a7febec44adf20224cc97e94d8afa458/docs/project/PHASE_10C_TEST_MATRIX.md).

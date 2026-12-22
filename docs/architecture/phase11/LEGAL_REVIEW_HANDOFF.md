@@ -16,7 +16,7 @@ The coordinated UQ-001–006 review records verified source facts, dependency-sp
 
 ## Offline AI-provisional ruleset
 
-The cutoff-dated draft reviews all 43 obligations, 12 exemption families and nine amendment operations separately. It runs two narrow synthetic checks in an isolated directory. The remaining candidates carry review or quarantine dispositions. It grants no legal approval and has no application integration. Use its decision and evidence registers alongside the original review packets for any later scoped review. [AI research and draft report](../../legal/uq-001-uq-002/LEGAL_METROLOGY_AI_RESEARCH_AND_RULESET_COMPLETION_REPORT.md) · [Isolated draft](../../legal/uq-001-uq-002/draft-ruleset-v1/README.md)
+The cutoff-dated draft reviews all 43 obligations, 12 exemption families and nine amendment operations separately. It runs two narrow synthetic checks in an isolated directory. The remaining candidates carry review or quarantine dispositions. It grants no legal approval. The loopback demo can load its catalogue for manual review and returns `INCONCLUSIVE`. The application does not run the synthetic predicates on live dossiers. Use its decision and evidence registers alongside the original review packets for any later scoped review. [AI research and draft report](../../legal/uq-001-uq-002/LEGAL_METROLOGY_AI_RESEARCH_AND_RULESET_COMPLETION_REPORT.md) · [Isolated draft](../../legal/uq-001-uq-002/draft-ruleset-v1/README.md)
 
 ### Final isolated verification
 

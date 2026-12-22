@@ -12,7 +12,7 @@
   },
   "excluded_prior_diagnostics": [
     {
-      "path": "scripts/legacy/ai-ocr/temp_crop.jpg",
+      "path": "tests/fixtures/ocr/foil-blister-crop.jpg",
       "sha256": "f929155134079654e4e15836a18859c4b8483dea77e0b59a28bfa57af1005d8c",
       "kind": "PREVIOUSLY_USED_PHOTOGRAPHED_CROP",
       "annotation_manifest_sha256": "d4f228277e143f8d9e961f9fafe730b1bd89783bccf1d9854da159bc0d0736a7",

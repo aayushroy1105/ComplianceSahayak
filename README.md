@@ -72,4 +72,4 @@ The OCR API returns text and its location on each photo. The extraction API turn
 | Declaration extraction | [`extraction_api.py`](services/ai-ocr/ai/extraction_api.py) |
 | PaddleOCR | [`ocr_api/server.py`](services/ai-ocr/ocr_service/ocr_api/server.py) |
 
-[System architecture](docs/architecture/SYSTEM_ARCHITECTURE.md) · [Developer tests](docs/development/TESTING.md) · [Staging runbook](docs/deployment/STAGING_RUNBOOK.md)
+[Documentation index](docs/README.md) · [System architecture](docs/architecture/SYSTEM_ARCHITECTURE.md) · [Developer tests](docs/development/TESTING.md) · [Staging runbook](docs/deployment/STAGING_RUNBOOK.md)

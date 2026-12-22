@@ -16,7 +16,7 @@ blinded annotation package for this evaluation.
 
 Historical blobs at `SIH_AI/ai/temp_crop.jpg` and
 `SIH_AI/sample_package.jpg` exactly duplicate current
-`scripts/legacy/ai-ocr/temp_crop.jpg` and `tests/fixtures/sample_package.jpg`
+`tests/fixtures/ocr/foil-blister-crop.jpg` and `tests/fixtures/sample_package.jpg`
 respectively by SHA-256. The current files are distinct. Frontend branding
 and browser-upload dummies are outside the OCR benchmark. Augmented
 conditions and multiple photos of the same pack do not increase the

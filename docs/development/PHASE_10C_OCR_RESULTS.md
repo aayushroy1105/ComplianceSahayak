@@ -34,5 +34,5 @@ Reproduce scoring with the AI environment and
 [price benchmark](../../scripts/verification/benchmark_mixed_prices.py)
 `--ocr-input CAPTURE.json`. Capture JSON and current scores are in the
 ignored local Phase 10B and Phase 10C verification directories. Follow the
-[collection plan](PHASE_10C_OCR_DATA_COLLECTION_PLAN.md) before evaluating
+[collection plan](https://github.com/aayushroy1105/ComplianceSahayak/blob/a68e1e68a7febec44adf20224cc97e94d8afa458/docs/development/PHASE_10C_OCR_DATA_COLLECTION_PLAN.md) before evaluating
 new models or changes on independent evidence.

@@ -70,6 +70,8 @@ starting if external downloads are approved.
 For an already initialized demo, retain its state, model cache, and port.
 Use `start` and the existing login file.
 
+Fresh demos load the [provisional Legal Metrology catalogue](../legal/uq-001-uq-002/draft-ruleset-v1/README.md) for manual review. It returns `INCONCLUSIVE`. The officer records a separate decision. To select this catalogue for a previously initialized demo, stop it and run `adopt-provisional-ruleset` with the same state directory and port. Current assessments become stale when the version changes. Historical assessments and officer decisions remain available.
+
 The state contains PostgreSQL in `pg/`, all uploaded and archived images plus
 stored report files in `evidence/`, model files in `models/`, the AI index in
 `chroma/`, temporary request files in `tmp/`, generated frontend in `site/`,

@@ -35,7 +35,7 @@ scores. The real Paddle smoke and 185 OCR and 196 AI suite executions
 verify regression behaviour. They do not expand the real validation sample.
 
 Collect permitted original images across the
-[Phase 10C strata](PHASE_10C_OCR_DATA_COLLECTION_PLAN.md). Keep physical
+[Phase 10C strata](https://github.com/aayushroy1105/ComplianceSahayak/blob/a68e1e68a7febec44adf20224cc97e94d8afa458/docs/development/PHASE_10C_OCR_DATA_COLLECTION_PLAN.md). Keep physical
 products and near-identical designs together across splits. Have two blind
 annotators and a separate adjudicator record all nine values, visibility and
 bounding regions before exposing predictions. Distinguish unreadable from
