@@ -1,0 +1,5 @@
+# Keep binary test and UI assets out of text diffs.
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.webp binary

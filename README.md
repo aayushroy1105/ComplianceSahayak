@@ -1,204 +1,75 @@
 # ComplianceSahayak
 
-## AI-Assisted Legal Metrology Compliance Platform
+**Legal Metrology Officer Portal for packaged-commodity inspections in India.**
 
-ComplianceSahayak is an AI-assisted inspection and compliance platform designed to help analyze packaged commodities against applicable Legal Metrology requirements.
+Upload a package label and review the extracted price, net quantity, and manufacturer alongside the original photo. The inspection dossier keeps that evidence, the system assessment, and the officer's decision together.
 
-The platform combines computer vision/OCR, AI-assisted field extraction, deterministic compliance evaluation, inspection workflows, analytics, and geospatial inspection tracking into a unified system.
+[Run locally](#run-locally) · [Portal screenshots](#portal-screenshots) · [Architecture](#architecture)
 
----
+[![Officer dashboard showing recent inspections and separate counts for officer decisions and system assessments](docs/images/portal/dashboard.png)](docs/images/portal/dashboard.png)
 
-## 🚀 Overview
+## How an inspection works
 
-ComplianceSahayak provides two primary interfaces:
+1. **Capture.** Add front, back, or side photos and record the inspection location.
+2. **Review.** Check declarations against the photos. OCR highlights the source text where coordinates are available. Correct any extraction errors before running the assessment.
+3. **Decide.** Record the officer's decision and lock the dossier. The record retains earlier assessments and evidence revisions.
 
-### 👤 User Portal
+The demo's provisional ruleset returns `INCONCLUSIVE` and links findings to their sources. The officer records a separate decision. [Legal coverage and sources](docs/legal/legal_review_2026.md)
 
-The User Portal allows users to:
+## Run locally
 
-- Upload package images for inspection
-- Capture multiple package angles
-- Run automated OCR and AI-assisted analysis
-- Extract packaging declarations
-- View compliance results
-- Review generated inspection reports
-- Access previous scan history
+Follow the [setup guide](docs/deployment/LOCAL_DEMO_RUNBOOK.md) to install dependencies and prepare the PaddleOCR model cache. The verified setup uses Apple Silicon macOS, PostgreSQL 14, Node 26, Python 3.14 for the backend and extraction API, and Python 3.11 for OCR.
 
-### 🛡️ Officer Portal
+From the repository root, initialize a fresh demo and seed two test officers.
 
-The Officer Portal allows compliance officers to:
+```sh
+demo_python=apps/backend/venv/bin/python
+demo_state="$HOME/.local/share/compliancesahayak-demo"
 
-- Create new package inspections
-- Upload multiple package images/angles
-- Review extracted package evidence
-- Inspect declaration-level OCR results
-- Review compliance findings
-- Issue inspection notices
-- Lock finalized inspection dossiers
-- View operational analytics
-- View geo-tagged inspections on an interactive map
-- Export inspection summaries
+demo_control() {
+  "$demo_python" scripts/deployment/local_demo.py --state "$demo_state" "$@"
+}
 
----
+demo_control init
+demo_control start
+demo_control seed
+```
 
-# ✨ Key Features
+Open the [local portal](http://127.0.0.1:8780). Sign in with an account from `$demo_state/demo-logins.json`, select **New Inspection**, and upload the [sample package image](tests/fixtures/sample_package.jpg). Review the extracted declarations and record a decision.
 
-## 📸 Multi-Angle Package Inspection
+Run `demo_control stop` when finished. For a seeded demo, resume with `demo_control start` using its original state directory and port.
 
-A single inspection can contain multiple package images representing different physical sides or viewing angles.
+## Portal screenshots
 
-This allows the system to analyze packaging evidence beyond a single photograph.
+| Sign in | New inspection |
+| --- | --- |
+| [![Officer Portal sign-in form](docs/images/portal/sign-in.png)](docs/images/portal/sign-in.png) | [![New inspection form with photo upload controls and location notes](docs/images/portal/new-inspection.png)](docs/images/portal/new-inspection.png) |
+| **Inspection dossiers** | **Analytics** |
+| [![Dossier list with search, outcome filters, and CSV export](docs/images/portal/dossiers.png)](docs/images/portal/dossiers.png) | [![Analytics showing officer decisions, system assessments, and product categories](docs/images/portal/analytics.png)](docs/images/portal/analytics.png) |
 
----
+[![Inspection map with grouped markers and links to recorded dossiers](docs/images/portal/inspection-map.png)](docs/images/portal/inspection-map.png)
 
-## 🔍 OCR & AI-Assisted Extraction
+*Map View with online tiles enabled. © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The default local demo runs without street tiles.*
 
-The OCR pipeline uses **PaddleOCR** with additional preprocessing and orientation handling for difficult package text.
+## Architecture
 
-The system is designed to improve extraction of:
+```mermaid
+flowchart LR
+    Portal["React Officer Portal"] --> Proxy["Local demo proxy"]
+    Proxy --> API["FastAPI backend"]
+    API --> DB[("PostgreSQL")]
+    API --> Files[("Private photos and reports")]
+    API --> Extraction["Declaration extraction API"]
+    Extraction --> OCR["PaddleOCR API"]
+```
 
-- Small packaging text
-- Rotated text
-- Edge-region text
-- MRP declarations
-- Manufacturing / packing dates
-- Expiry / best-before information
-- Manufacturer information
-- Quantity declarations
-- Country-of-origin information
-- Consumer-care information
+The OCR API returns text and its location on each photo. The extraction API turns that text into proposed declarations. The backend checks dossier access and records each assessment against the evidence, declarations, and ruleset version used.
 
-OCR results can include:
+| Component | Entry point |
+| --- | --- |
+| Officer Portal · React, TypeScript, Vite | [`apps/frontend/`](apps/frontend/) |
+| Backend · FastAPI, SQLAlchemy, Alembic | [`backend_api.py`](apps/backend/app/backend_api.py) |
+| Declaration extraction | [`extraction_api.py`](services/ai-ocr/ai/extraction_api.py) |
+| PaddleOCR | [`ocr_api/server.py`](services/ai-ocr/ocr_service/ocr_api/server.py) |
 
-- Detected text
-- Confidence
-- Bounding-box coordinates
-
-These results are passed to the AI extraction layer for field-specific interpretation.
-
----
-
-## 📋 Packaging Declaration Extraction
-
-The platform evaluates common packaging declarations including:
-
-- Manufacturer
-- Packer
-- Importer
-- Product Name
-- Net Quantity
-- MRP
-- Manufacturing / Packing Date
-- Expiry / Best Before
-- Country of Origin
-- Consumer Care
-
-The extraction layer also performs normalization and field-specific candidate selection.
-
----
-
-## ⚖️ Deterministic Compliance Evaluation
-
-Extracted evidence is evaluated using deterministic compliance rules.
-
-The system is designed to separate:
-
-**OCR evidence → field extraction → rule evaluation → review**
-
-rather than relying only on free-form AI output.
-
----
-
-## 📁 Inspection Dossiers
-
-Each inspection can be reviewed through a detailed dossier containing:
-
-- Inspection metadata
-- Package evidence
-- OCR evidence
-- Extracted declarations
-- OCR confidence
-- Rule evaluation
-- Compliance status
-- Review state
-- Officer adjudication actions
-
----
-
-## 📊 Officer Analytics
-
-The Officer Portal provides operational analytics derived from available inspection data.
-
-Current analytics include:
-
-- Total inspections
-- Compliance distribution
-- Review-required inspections
-- Flagged deficiencies
-- Category breakdown
-- Date filtering
-- Inspection cohort information
-- CSV export
-
----
-
-## 🗺️ Geospatial Inspection Map
-
-Geo-tagged inspections can be displayed on an interactive map.
-
-The Map View supports:
-
-- Inspection markers
-- Status filtering
-- Inspection information popups
-- Dossier navigation
-- Audit records associated with mapped inspections
-- Focusing the map on a selected inspection
-
-Inspections without valid geographic coordinates are not displayed as map points.
-
----
-
-## 🔒 Inspection Locking
-
-Officers can lock an inspection dossier after the review process.
-
-A locked inspection is intended to prevent further modification through the normal application workflow.
-
----
-
-# 🏗️ System Architecture
-
-```text
-                         ┌──────────────────────┐
-                         │    User / Officer    │
-                         │      Web Portal      │
-                         └──────────┬───────────┘
-                                    │
-                                    ▼
-                         ┌──────────────────────┐
-                         │   React Frontend     │
-                         │ TypeScript + Vite    │
-                         └──────────┬───────────┘
-                                    │
-                                    ▼
-                         ┌──────────────────────┐
-                         │    FastAPI Backend   │
-                         │ Auth / Inspections   │
-                         │ Rules / Data APIs    │
-                         └───────┬───────┬──────┘
-                                 │       │
-                    ┌────────────┘       └──────────────┐
-                    ▼                                   ▼
-          ┌────────────────────┐              ┌────────────────────┐
-          │     OCR Service    │              │      AI Service    │
-          │     PaddleOCR      │              │ Extraction / AI    │
-          │      Port 8001     │              │      Port 8002     │
-          └────────────────────┘              └────────────────────┘
-                                 │
-                                 ▼
-                         ┌──────────────────────┐
-                         │       Database       │
-                         │ Inspections / OCR    │
-                         │ Results / Evidence   │
-                         └──────────────────────┘
+[System architecture](docs/architecture/SYSTEM_ARCHITECTURE.md) · [Developer tests](docs/development/TESTING.md) · [Staging runbook](docs/deployment/STAGING_RUNBOOK.md)

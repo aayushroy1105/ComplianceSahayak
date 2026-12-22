@@ -1,0 +1,1 @@
+../../docs/legal/legal_review_2026.md

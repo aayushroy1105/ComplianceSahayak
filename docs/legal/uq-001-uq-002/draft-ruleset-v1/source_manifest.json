@@ -1,0 +1,246 @@
+{
+  "cutoff": "2026-12-21",
+  "archive_sha256": "93968367225d4e5a61fd11f4eed473b6867782097b26dd782642858693162b74",
+  "records": [
+    {
+      "source_id": "CENT-015",
+      "sha256": "0894cf5e8c9f37d8ed16ae5c048b6658c33d5caf3199781518024c6c4903fed8",
+      "jurisdiction": "IN",
+      "physical_page_count": 2,
+      "handoff_relative_artifact": "sources/0894cf5e8c9f37d8ed16ae5c048b6658c33d5caf3199781518024c6c4903fed8.pdf",
+      "official_or_archived_locator": "https://egazette.gov.in/WriteReadData/2026/270123.pdf",
+      "verification": "Verified bytes and page bounds; consult existing verified chronology and source register for exact metadata",
+      "locator_note": ""
+    },
+    {
+      "source_id": "CENT-016",
+      "sha256": "33f197c759a5a57a071262db62214a2c11d5fce070b74708a79d36056b625e46",
+      "jurisdiction": "IN",
+      "physical_page_count": 2,
+      "handoff_relative_artifact": "sources/33f197c759a5a57a071262db62214a2c11d5fce070b74708a79d36056b625e46.pdf",
+      "official_or_archived_locator": "https://egazette.gov.in/WriteReadData/2026/272105.pdf",
+      "verification": "Verified bytes and page bounds; consult existing verified chronology and source register for exact metadata",
+      "locator_note": ""
+    },
+    {
+      "source_id": "CENT-017",
+      "sha256": "c33f4376781809167ec7e623e7254dbd8888d05480e67791bd0f0cf4c95f0b64",
+      "jurisdiction": "IN",
+      "physical_page_count": 2,
+      "handoff_relative_artifact": "sources/c33f4376781809167ec7e623e7254dbd8888d05480e67791bd0f0cf4c95f0b64.pdf",
+      "official_or_archived_locator": "https://egazette.gov.in/WriteReadData/2022/241508.pdf",
+      "verification": "Verified bytes and page bounds; consult existing verified chronology and source register for exact metadata",
+      "locator_note": ""
+    },
+    {
+      "source_id": "OILS-2026",
+      "sha256": "416b84767db52019122ea6adc1399dc8dd61ee5db13df21c5b4fb62a384205fa",
+      "jurisdiction": "IN",
+      "physical_page_count": 2,
+      "handoff_relative_artifact": "sources/416b84767db52019122ea6adc1399dc8dd61ee5db13df21c5b4fb62a384205fa.pdf",
+      "official_or_archived_locator": "https://consumeraffairs.gov.in/public/upload/admin/cmsfiles/whatsnews/Advisory_regarding_amendment_in_the_Standard_Operating_Procedure_SoP_dated_29122023_for_determination_of_net_quantity_and_standard_pack_sizes_for_Edible_OilsFats_under_the_Legal_Metrology_framework__reg_whatsnews.pdf",
+      "verification": "Verified bytes and page bounds; consult existing verified chronology and source register for exact metadata",
+      "locator_note": ""
+    },
+    {
+      "source_id": "PCR-418",
+      "sha256": "02ba045260878470c267c988a0443e74956d9d4a8590fc0164d2f4298d7d575c",
+      "jurisdiction": "IN",
+      "physical_page_count": 3,
+      "handoff_relative_artifact": "sources/02ba045260878470c267c988a0443e74956d9d4a8590fc0164d2f4298d7d575c.pdf",
+      "official_or_archived_locator": "https://egazette.gov.in/WriteReadData/2026/273053.pdf",
+      "verification": "Verified bytes and page bounds; consult existing verified chronology and source register for exact metadata",
+      "locator_note": ""
+    },
+    {
+      "source_id": "SRC-001",
+      "sha256": "15fc08f3139087a0a1e493a2ace5f1c640e132317363ef58591622ea26ddb50a",
+      "jurisdiction": "IN",
+      "physical_page_count": 2,
+      "handoff_relative_artifact": "sources/15fc08f3139087a0a1e493a2ace5f1c640e132317363ef58591622ea26ddb50a.pdf",
+      "official_or_archived_locator": "https://consumeraffairs.gov.in/public/upload/files/2022%203rd%20amendment%20in%20PCR%20Garments_1733228786.pdf",
+      "verification": "Verified bytes and page bounds; consult existing verified chronology and source register for exact metadata",
+      "locator_note": ""
+    },
+    {
+      "source_id": "SRC-004",
+      "sha256": "c879c63b5b51e349c36a4e2a21837d0d7e5dfba11705256b83bcafd3c81325f5",
+      "jurisdiction": "IN",
+      "physical_page_count": 5,
+      "handoff_relative_artifact": "sources/c879c63b5b51e349c36a4e2a21837d0d7e5dfba11705256b83bcafd3c81325f5.pdf",
+      "official_or_archived_locator": "https://consumeraffairs.gov.in/public/upload/files/2023.10.6%20amendment%20in%20PCR_1732871982.pdf",
+      "verification": "Verified bytes and page bounds; consult existing verified chronology and source register for exact metadata",
+      "locator_note": ""
+    },
+    {
+      "source_id": "SRC-005",
+      "sha256": "c1aeded56ff35bde5c2d44cfbde3f5c5a86f1905870a70e4ded4345438e048c0",
+      "jurisdiction": "IN",
+      "physical_page_count": 5,
+      "handoff_relative_artifact": "sources/c1aeded56ff35bde5c2d44cfbde3f5c5a86f1905870a70e4ded4345438e048c0.pdf",
+      "official_or_archived_locator": "https://consumeraffairs.gov.in/pages/latest-news",
+      "verification": "Verified bytes and page bounds; consult existing verified chronology and source register for exact metadata",
+      "locator_note": ""
+    },
+    {
+      "source_id": "SRC-007",
+      "sha256": "79ecb512744d059406e415c901115c8dfac629c46920012a4b578262e4957ed2",
+      "jurisdiction": "IN",
+      "physical_page_count": 1,
+      "handoff_relative_artifact": "sources/79ecb512744d059406e415c901115c8dfac629c46920012a4b578262e4957ed2.pdf",
+      "official_or_archived_locator": "https://consumeraffairs.gov.in/public/upload/files/2023.3.6%20farm%20produce%20upto%2050%20kg%20as%20per%20PCR_1732871747.pdf",
+      "verification": "Verified bytes and page bounds; consult existing verified chronology and source register for exact metadata",
+      "locator_note": ""
+    },
+    {
+      "source_id": "SRC-010",
+      "sha256": "51cf787d3e2d4b9949a3161ef11a6e62d961714ac258e964a175f6302b3ce1a2",
+      "jurisdiction": "IN",
+      "physical_page_count": 1,
+      "handoff_relative_artifact": "sources/51cf787d3e2d4b9949a3161ef11a6e62d961714ac258e964a175f6302b3ce1a2.pdf",
+      "official_or_archived_locator": "https://consumeraffairs.gov.in/public/upload/files/2023.7.10%20Medical%20Devices%20revision%20of%20prices_1733228304.pdf",
+      "verification": "Verified bytes and page bounds; consult existing verified chronology and source register for exact metadata",
+      "locator_note": ""
+    },
+    {
+      "source_id": "SRC-011",
+      "sha256": "f33b364a475165c4cb6705333405b507fa6eac2b9c78ad5f14ad3d90617ee660",
+      "jurisdiction": "IN",
+      "physical_page_count": 2,
+      "handoff_relative_artifact": "sources/f33b364a475165c4cb6705333405b507fa6eac2b9c78ad5f14ad3d90617ee660.pdf",
+      "official_or_archived_locator": "https://egazette.gov.in/WriteReadData/2026/270123.pdf",
+      "verification": "Verified bytes and page bounds; consult existing verified chronology and source register for exact metadata",
+      "locator_note": "Archived copy identity. For SRC-011 DoCA copy hash differs from Gazette CENT-015; same operative text. Prefer CENT-015 Gazette link for new retrieval."
+    },
+    {
+      "source_id": "SRC-012",
+      "sha256": "33f197c759a5a57a071262db62214a2c11d5fce070b74708a79d36056b625e46",
+      "jurisdiction": "IN",
+      "physical_page_count": 2,
+      "handoff_relative_artifact": "sources/33f197c759a5a57a071262db62214a2c11d5fce070b74708a79d36056b625e46.pdf",
+      "official_or_archived_locator": "https://consumeraffairs.gov.in/public/upload/files/2026.4.27%20PCR%202nd%20COO%20from%201.7.2027_1777348681.pdf",
+      "verification": "Verified bytes and page bounds; consult existing verified chronology and source register for exact metadata",
+      "locator_note": ""
+    },
+    {
+      "source_id": "SRC-013",
+      "sha256": "2c4438340d2455a4fc7462ebe0d1dee8071073af5d77de0212bb090905be17d9",
+      "jurisdiction": "IN",
+      "physical_page_count": 4,
+      "handoff_relative_artifact": "sources/2c4438340d2455a4fc7462ebe0d1dee8071073af5d77de0212bb090905be17d9.pdf",
+      "official_or_archived_locator": "https://consumeraffairs.gov.in/public/upload/files/230946_1732871433.pdf",
+      "verification": "Verified bytes and page bounds; consult existing verified chronology and source register for exact metadata",
+      "locator_note": ""
+    },
+    {
+      "source_id": "SRC-015",
+      "sha256": "39753ec4c00f95c35083453b16f2d2beb14a0ca04da68437aae30bedcfa1107c",
+      "jurisdiction": "IN",
+      "physical_page_count": 3,
+      "handoff_relative_artifact": "sources/39753ec4c00f95c35083453b16f2d2beb14a0ca04da68437aae30bedcfa1107c.pdf",
+      "official_or_archived_locator": "https://consumeraffairs.gov.in/public/upload/files/267107_1761404707.pdf",
+      "verification": "Verified bytes and page bounds; consult existing verified chronology and source register for exact metadata",
+      "locator_note": ""
+    },
+    {
+      "source_id": "SRC-016",
+      "sha256": "167895c9fce5472ecfa843e93fac4a7dfd8b715f9f9a9c31c788bdd8df3ebc6e",
+      "jurisdiction": "IN",
+      "physical_page_count": 2,
+      "handoff_relative_artifact": "sources/167895c9fce5472ecfa843e93fac4a7dfd8b715f9f9a9c31c788bdd8df3ebc6e.pdf",
+      "official_or_archived_locator": "https://consumeraffairs.gov.in/public/upload/files/2nd%20PCR%20Pan%20Masala_1764736734.pdf",
+      "verification": "Verified bytes and page bounds; consult existing verified chronology and source register for exact metadata",
+      "locator_note": ""
+    },
+    {
+      "source_id": "SRC-020",
+      "sha256": "15cc007fcff301672e34cbb809fac2c96a24861fe86347ade38b13b76cf65db2",
+      "jurisdiction": "IN",
+      "physical_page_count": 2,
+      "handoff_relative_artifact": "sources/15cc007fcff301672e34cbb809fac2c96a24861fe86347ade38b13b76cf65db2.pdf",
+      "official_or_archived_locator": "https://consumeraffairs.gov.in/public/upload/files/8(ix)_0_1732870718.pdf",
+      "verification": "Verified bytes and page bounds; consult existing verified chronology and source register for exact metadata",
+      "locator_note": ""
+    },
+    {
+      "source_id": "SRC-021",
+      "sha256": "9af8f544d361f1c59986170656d8c68ef07c1e49b46d3bb6cbb35d705ba212dd",
+      "jurisdiction": "IN",
+      "physical_page_count": 9,
+      "handoff_relative_artifact": "sources/9af8f544d361f1c59986170656d8c68ef07c1e49b46d3bb6cbb35d705ba212dd.pdf",
+      "official_or_archived_locator": "https://consumeraffairs.gov.in/public/upload/files/8(v)_0_1732861119.pdf",
+      "verification": "Verified bytes and page bounds; consult existing verified chronology and source register for exact metadata",
+      "locator_note": ""
+    },
+    {
+      "source_id": "SRC-023",
+      "sha256": "ab747b02a8f9984bd7103ac9978793ef948997a4b24ef010bae020f25cb73002",
+      "jurisdiction": "IN",
+      "physical_page_count": 5,
+      "handoff_relative_artifact": "sources/ab747b02a8f9984bd7103ac9978793ef948997a4b24ef010bae020f25cb73002.pdf",
+      "official_or_archived_locator": "https://consumeraffairs.gov.in/public/upload/files/8(vii)_0_1732861181.pdf",
+      "verification": "Verified bytes and page bounds; consult existing verified chronology and source register for exact metadata",
+      "locator_note": ""
+    },
+    {
+      "source_id": "SRC-025",
+      "sha256": "cd660e683148458112b782b284982ae181acadce3c6732d1c72a36f281c287fc",
+      "jurisdiction": "IN",
+      "physical_page_count": 6,
+      "handoff_relative_artifact": "sources/cd660e683148458112b782b284982ae181acadce3c6732d1c72a36f281c287fc.pdf",
+      "official_or_archived_locator": "https://consumeraffairs.gov.in/public/upload/files/8(x)_0_1732870750.pdf",
+      "verification": "Verified bytes and page bounds; consult existing verified chronology and source register for exact metadata",
+      "locator_note": ""
+    },
+    {
+      "source_id": "SRC-027",
+      "sha256": "eabd56ec42d156f9ad3f9e246dbf154a15e03320b29f4755fc9215d6e1137d28",
+      "jurisdiction": "IN",
+      "physical_page_count": 14,
+      "handoff_relative_artifact": "sources/eabd56ec42d156f9ad3f9e246dbf154a15e03320b29f4755fc9215d6e1137d28.pdf",
+      "official_or_archived_locator": "https://consumeraffairs.gov.in/public/upload/files/8(xii)_0_1732871346.pdf",
+      "verification": "Verified bytes and page bounds; consult existing verified chronology and source register for exact metadata",
+      "locator_note": ""
+    },
+    {
+      "source_id": "SRC-029",
+      "sha256": "48cd6acdb5475709631b741d71b2948d45713e7e8758ce531c19948a7e31f890",
+      "jurisdiction": "IN",
+      "physical_page_count": 83,
+      "handoff_relative_artifact": "sources/48cd6acdb5475709631b741d71b2948d45713e7e8758ce531c19948a7e31f890.pdf",
+      "official_or_archived_locator": "https://consumeraffairs.gov.in/public/upload/files/8_1732871406.pdf",
+      "verification": "Verified bytes and page bounds; consult existing verified chronology and source register for exact metadata",
+      "locator_note": ""
+    },
+    {
+      "source_id": "SRC-031",
+      "sha256": "4d54d8e59d5e23c7133be0896f1fd7b01825e8df840e39156cf422dcec04f636",
+      "jurisdiction": "IN",
+      "physical_page_count": 3,
+      "handoff_relative_artifact": "sources/4d54d8e59d5e23c7133be0896f1fd7b01825e8df840e39156cf422dcec04f636.pdf",
+      "official_or_archived_locator": "https://consumeraffairs.gov.in/public/upload/files/GSR226_1732871458.pdf",
+      "verification": "Verified bytes and page bounds; consult existing verified chronology and source register for exact metadata",
+      "locator_note": ""
+    },
+    {
+      "source_id": "SRC-035",
+      "sha256": "643230e3b84eae6a3dfdd0417873ab9ba5687228cc724b08ac7d61a4b77dbefa",
+      "jurisdiction": "IN",
+      "physical_page_count": 3,
+      "handoff_relative_artifact": "sources/643230e3b84eae6a3dfdd0417873ab9ba5687228cc724b08ac7d61a4b77dbefa.pdf",
+      "official_or_archived_locator": "https://consumeraffairs.gov.in/public/upload/files/PCR_3rd_29May2026_1780376045.pdf",
+      "verification": "Verified bytes and page bounds; consult existing verified chronology and source register for exact metadata",
+      "locator_note": ""
+    },
+    {
+      "source_id": "SRC-036",
+      "sha256": "800c73d7a07ee10d4dd85796773eedba59a1b94009bbcee2d950575139adf7fd",
+      "jurisdiction": "IN",
+      "physical_page_count": 2,
+      "handoff_relative_artifact": "sources/800c73d7a07ee10d4dd85796773eedba59a1b94009bbcee2d950575139adf7fd.pdf",
+      "official_or_archived_locator": "https://consumeraffairs.gov.in/public/upload/files/PCR_4th_Amendment_Red_Green_dot_1790049731.pdf",
+      "verification": "Verified bytes and page bounds; consult existing verified chronology and source register for exact metadata",
+      "locator_note": ""
+    }
+  ]
+}

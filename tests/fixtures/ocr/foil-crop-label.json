@@ -1,0 +1,41 @@
+{
+  "image": "scripts/legacy/ai-ocr/temp_crop.jpg",
+  "provenance": "Existing photographed blister-pack crop. Model-independent visual transcription, single reviewer. Known prior regression, not held out.",
+  "transcript": "B NO.6KM0039 MFD.JAN.26 EXP.DEC.27 M.R.P. RS.117.95 FOR 15 CAPS.(INCL. OF ALL TAXES)",
+  "fields": {
+    "MANUFACTURER": {
+      "visibility": "outside_crop"
+    },
+    "IMPORTER": {
+      "visibility": "outside_crop"
+    },
+    "PRODUCT_NAME": {
+      "visibility": "outside_crop"
+    },
+    "NET_QUANTITY": {
+      "visibility": "visible",
+      "value": "15",
+      "unit": "capsule"
+    },
+    "MRP": {
+      "visibility": "visible",
+      "value": "117.95",
+      "unit": "INR"
+    },
+    "MANUFACTURING_DATE": {
+      "visibility": "visible",
+      "value": "2026-01"
+    },
+    "EXPIRY_DATE": {
+      "visibility": "visible",
+      "value": "2027-12"
+    },
+    "COUNTRY_OF_ORIGIN": {
+      "visibility": "outside_crop"
+    },
+    "CONSUMER_CARE": {
+      "visibility": "outside_crop"
+    }
+  },
+  "sha256": "f929155134079654e4e15836a18859c4b8483dea77e0b59a28bfa57af1005d8c"
+}

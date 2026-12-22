@@ -1,0 +1,2737 @@
+{
+  "additional_pdfs": [],
+  "sources": [
+    {
+      "id": 1,
+      "file": "2022 3rd amendment in PCR Garments_1733228786.pdf",
+      "sha256": "15fc08f3139087a0a1e493a2ace5f1c640e132317363ef58591622ea26ddb50a",
+      "pages": 2,
+      "ocr_pages": [],
+      "unverified_pages": [],
+      "status": "processed",
+      "gazette_numbers_detected": [
+        "G.S.R. 648(E)",
+        "G.S.R. 202(E)",
+        "G.S.R. 577(E)"
+      ],
+      "date_line_detected": "NEW DELHI, MONDAY, AUGUST 22, 2022/SHRAVANA 31, 1944",
+      "authority_detected": "Department of Consumer Affairs",
+      "review_scope": "provisions transcribed and tested",
+      "bytes": 1054148,
+      "extraction_verified_against_original_hash": true,
+      "pages_review": [
+        {
+          "page": 1,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 2,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [
+            "legal change",
+            "commencement",
+            "exemption"
+          ],
+          "candidate_citations": [
+            "garment-scope"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "file": "2023.01.27 amendment in amendment of 2023 PCR_1732871665.pdf",
+      "sha256": "a87c85772867760310ad169de804820ec058f3087dfdc681b79976e3103fd597",
+      "pages": 2,
+      "ocr_pages": [],
+      "unverified_pages": [],
+      "status": "processed",
+      "gazette_numbers_detected": [
+        "G.S.R. 60(E)",
+        "G.S.R. 226 (E)",
+        "G.S.R. 910 (E)"
+      ],
+      "date_line_detected": "NEW DELHI, FRIDAY, JANUARY 27, 2023/MAGHA 7, 1944",
+      "authority_detected": "Department of Consumer Affairs",
+      "review_scope": "inventory and text capture only",
+      "bytes": 782794,
+      "extraction_verified_against_original_hash": true,
+      "pages_review": [
+        {
+          "page": 1,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 2,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [
+            "legal change",
+            "commencement"
+          ],
+          "candidate_citations": []
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "file": "2023.06.5 amendment in amendment of PCR ext till 30.6.2023_1732871791.pdf",
+      "sha256": "397c4ddb1b228e4b6547b8f53c229ca4c3785bcf324ffe4222f54dc115f5fb70",
+      "pages": 2,
+      "ocr_pages": [],
+      "unverified_pages": [],
+      "status": "processed",
+      "gazette_numbers_detected": [
+        "G.S.R. 412(E)",
+        "G.S.R. 226(E)",
+        "G.S.R. 214(E)"
+      ],
+      "date_line_detected": "NEW DELHI, MONDAY, JUNE 5, 2023/JYAISHTHA 15, 1945",
+      "authority_detected": "Department of Consumer Affairs",
+      "review_scope": "inventory and text capture only",
+      "bytes": 883557,
+      "extraction_verified_against_original_hash": true,
+      "pages_review": [
+        {
+          "page": 1,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 2,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [
+            "legal change",
+            "commencement"
+          ],
+          "candidate_citations": []
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "file": "2023.10.6 amendment in PCR_1732871982.pdf",
+      "sha256": "c879c63b5b51e349c36a4e2a21837d0d7e5dfba11705256b83bcafd3c81325f5",
+      "pages": 5,
+      "ocr_pages": [],
+      "unverified_pages": [],
+      "status": "processed",
+      "gazette_numbers_detected": [
+        "G.S.R. 722(E)",
+        "G.S.R. 714 (E)"
+      ],
+      "date_line_detected": "NEW DELHI, FRIDAY, OCTOBER 6, 2023/ASVINA 14, 1945",
+      "authority_detected": "Department of Consumer Affairs",
+      "review_scope": "inventory and text capture only",
+      "bytes": 1203549,
+      "extraction_verified_against_original_hash": true,
+      "pages_review": [
+        {
+          "page": 1,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 2,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 3,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [
+            "legal change",
+            "commencement"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 4,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [
+            "scope",
+            "legal change",
+            "commencement",
+            "declarations",
+            "exemption"
+          ],
+          "candidate_citations": [
+            "warranty-spares",
+            "electronics-manufacture-date",
+            "grouped-package-unit-price"
+          ]
+        },
+        {
+          "page": 5,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [
+            "scope",
+            "legal change",
+            "declarations",
+            "appendices"
+          ],
+          "candidate_citations": []
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "file": "2023.12.29 Standard Operating Procedure for Edible oil & Fats Net Quantity Measurement signed copy_1732872010.pdf",
+      "sha256": "c1aeded56ff35bde5c2d44cfbde3f5c5a86f1905870a70e4ded4345438e048c0",
+      "pages": 5,
+      "ocr_pages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "unverified_pages": [],
+      "status": "processed",
+      "gazette_numbers_detected": [],
+      "authority_detected": "Department of Consumer Affairs",
+      "review_scope": "inventory and text capture only",
+      "bytes": 2348207,
+      "extraction_verified_against_original_hash": true,
+      "pages_review": [
+        {
+          "page": 1,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "declarations",
+            "exemption"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 2,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "declarations"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 3,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "declarations",
+            "appendices"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 4,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "declarations",
+            "appendices"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 5,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "declarations"
+          ],
+          "candidate_citations": []
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "file": "2023.3.6 Fuel capacity vehicle tank_1732871722.pdf",
+      "sha256": "8f26fc1e6b509aacef2ad6757545265bbd66ff0050af29cbc3e3234b08ee2e5e",
+      "pages": 1,
+      "ocr_pages": [
+        1
+      ],
+      "unverified_pages": [],
+      "status": "processed",
+      "gazette_numbers_detected": [],
+      "authority_detected": "Department of Consumer Affairs",
+      "review_scope": "inventory and text capture only",
+      "bytes": 370560,
+      "extraction_verified_against_original_hash": true,
+      "pages_review": [
+        {
+          "page": 1,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "file": "2023.3.6 farm produce upto 50 kg as per PCR_1732871747.pdf",
+      "sha256": "79ecb512744d059406e415c901115c8dfac629c46920012a4b578262e4957ed2",
+      "pages": 1,
+      "ocr_pages": [
+        1
+      ],
+      "unverified_pages": [],
+      "status": "processed",
+      "gazette_numbers_detected": [],
+      "authority_detected": "Department of Consumer Affairs",
+      "review_scope": "inventory and text capture only",
+      "bytes": 347344,
+      "extraction_verified_against_original_hash": true,
+      "pages_review": [
+        {
+          "page": 1,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "scope"
+          ],
+          "candidate_citations": []
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "file": "2023.6.23 QR Code PCR amendment_1732871827.pdf",
+      "sha256": "9907a586752b31fc374b4ebd6c30fe3c3cd38c313367adec7dc96b0548a5e6b6",
+      "pages": 3,
+      "ocr_pages": [],
+      "unverified_pages": [],
+      "status": "processed",
+      "gazette_numbers_detected": [
+        "G.S.R. 456(E)",
+        "G.S.R. 412 (E)"
+      ],
+      "date_line_detected": "NEW DELHI, FRIDAY, JUNE 23, 2023/ASHADHA 2, 1945",
+      "authority_detected": "Department of Consumer Affairs",
+      "review_scope": "provisions transcribed and tested",
+      "bytes": 1091815,
+      "extraction_verified_against_original_hash": true,
+      "pages_review": [
+        {
+          "page": 1,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 2,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [
+            "legal change",
+            "commencement",
+            "declarations",
+            "exemption"
+          ],
+          "candidate_citations": [
+            "electronics-party",
+            "electronics-name"
+          ]
+        },
+        {
+          "page": 3,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [
+            "legal change",
+            "declarations",
+            "exemption"
+          ],
+          "candidate_citations": [
+            "electronics-contact"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "file": "2023.6.28 amendment in amendment of PCR ext till 31.8.2023_1733228263.pdf",
+      "sha256": "8c3e04f8698509270bfecac47ebfbc20388e20eacb6e044a22ba9e96df18a37d",
+      "pages": 2,
+      "ocr_pages": [],
+      "unverified_pages": [],
+      "status": "processed",
+      "gazette_numbers_detected": [
+        "G.S.R. 463(E)",
+        "G.S.R. 226 (E)",
+        "G.S.R. 412 (E)"
+      ],
+      "date_line_detected": "NEW DELHI, WEDNESDAY, JUNE 28, 2023/ASHADHA 7, 1945",
+      "authority_detected": "Department of Consumer Affairs",
+      "review_scope": "inventory and text capture only",
+      "bytes": 550122,
+      "extraction_verified_against_original_hash": true,
+      "pages_review": [
+        {
+          "page": 1,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 2,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [
+            "legal change",
+            "commencement"
+          ],
+          "candidate_citations": []
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "file": "2023.7.10 Medical Devices revision of prices_1733228304.pdf",
+      "sha256": "51cf787d3e2d4b9949a3161ef11a6e62d961714ac258e964a175f6302b3ce1a2",
+      "pages": 1,
+      "ocr_pages": [
+        1
+      ],
+      "unverified_pages": [],
+      "status": "processed",
+      "gazette_numbers_detected": [],
+      "authority_detected": "Department of Consumer Affairs",
+      "review_scope": "inventory and text capture only",
+      "bytes": 411936,
+      "extraction_verified_against_original_hash": true,
+      "pages_review": [
+        {
+          "page": 1,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "scope",
+            "declarations",
+            "exemption",
+            "appendices"
+          ],
+          "candidate_citations": []
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "file": "2026.02.13 PCR 1st COO Filter on e-commerce websites_1771231030.pdf",
+      "sha256": "f33b364a475165c4cb6705333405b507fa6eac2b9c78ad5f14ad3d90617ee660",
+      "pages": 2,
+      "ocr_pages": [],
+      "unverified_pages": [],
+      "status": "processed",
+      "gazette_numbers_detected": [
+        "G.S.R. 128(E)",
+        "G.S.R. 202 (E)",
+        "G.S.R. 881(E)"
+      ],
+      "date_line_detected": "NEW DELHI, FRIDAY, FEBRUARY 13, 2026/MAGHA 24, 1947",
+      "authority_detected": "Department of Consumer Affairs",
+      "review_scope": "provisions transcribed and tested",
+      "bytes": 656329,
+      "extraction_verified_against_original_hash": true,
+      "pages_review": [
+        {
+          "page": 1,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 2,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [
+            "legal change",
+            "commencement",
+            "declarations"
+          ],
+          "candidate_citations": [
+            "ecommerce-filter-initial"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "file": "2026.4.27 PCR 2nd COO from 1.7.2027_1777348487.pdf",
+      "sha256": "33f197c759a5a57a071262db62214a2c11d5fce070b74708a79d36056b625e46",
+      "pages": 2,
+      "ocr_pages": [],
+      "unverified_pages": [],
+      "status": "processed",
+      "gazette_numbers_detected": [
+        "G.S.R. 312(E)",
+        "G.S.R. 202 (E)",
+        "G.S.R. 128(E)"
+      ],
+      "date_line_detected": "NEW DELHI, MONDAY, APRIL 27, 2026/VAISAKHA 7, 1948",
+      "authority_detected": "Department of Consumer Affairs",
+      "review_scope": "provisions transcribed and tested",
+      "bytes": 629077,
+      "extraction_verified_against_original_hash": true,
+      "pages_review": [
+        {
+          "page": 1,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 2,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [
+            "legal change",
+            "commencement",
+            "declarations"
+          ],
+          "candidate_citations": [
+            "ecommerce-filter-substituted"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "file": "230946_1732871433.pdf",
+      "sha256": "2c4438340d2455a4fc7462ebe0d1dee8071073af5d77de0212bb090905be17d9",
+      "pages": 4,
+      "ocr_pages": [],
+      "unverified_pages": [],
+      "status": "processed",
+      "gazette_numbers_detected": [
+        "G.S.R. 779(E)",
+        "G.S.R. 629 (E)"
+      ],
+      "date_line_detected": "NEW DELHI, WEDNESDAY, NOVEMBER 3, 2021/KARTIKA 12, 1943",
+      "authority_detected": "Department of Consumer Affairs",
+      "review_scope": "inventory and text capture only",
+      "bytes": 1421939,
+      "extraction_verified_against_original_hash": true,
+      "pages_review": [
+        {
+          "page": 1,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 2,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 3,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [
+            "scope",
+            "legal change",
+            "commencement",
+            "declarations"
+          ],
+          "candidate_citations": [
+            "retail-manufacture-amendment"
+          ]
+        },
+        {
+          "page": 4,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [
+            "legal change"
+          ],
+          "candidate_citations": []
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "file": "248432_1732871904.pdf",
+      "sha256": "d297b06f02ac0a3f608757a7932987e85960dbdf7722b399ae2b070bd969c5d3",
+      "pages": 2,
+      "ocr_pages": [],
+      "unverified_pages": [],
+      "status": "processed",
+      "gazette_numbers_detected": [
+        "G.S.R. 640(E)",
+        "G.S.R. 226 (E)",
+        "G.S.R. 463 (E)"
+      ],
+      "date_line_detected": "NEW DELHI, THURSDAY, AUGUST, 31, 2023/BHADRA 9, 1945",
+      "authority_detected": "Department of Consumer Affairs",
+      "review_scope": "inventory and text capture only",
+      "bytes": 472307,
+      "extraction_verified_against_original_hash": true,
+      "pages_review": [
+        {
+          "page": 1,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 2,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [
+            "legal change",
+            "commencement"
+          ],
+          "candidate_citations": []
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "file": "267107_1761404707.pdf",
+      "sha256": "39753ec4c00f95c35083453b16f2d2beb14a0ca04da68437aae30bedcfa1107c",
+      "pages": 3,
+      "ocr_pages": [],
+      "unverified_pages": [],
+      "status": "processed",
+      "gazette_numbers_detected": [
+        "G.S.R. 202(E)",
+        "G.S.R. 722(E)"
+      ],
+      "date_line_detected": "NEW DELHI, FRIDAY, OCTOBER 24, 2025/KARTIKA 2, 1947",
+      "authority_detected": "Department of Consumer Affairs",
+      "review_scope": "inventory and text capture only",
+      "bytes": 1251662,
+      "extraction_verified_against_original_hash": true,
+      "pages_review": [
+        {
+          "page": 1,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 2,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [
+            "legal change",
+            "commencement",
+            "declarations",
+            "exemption"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 3,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [
+            "legal change"
+          ],
+          "candidate_citations": []
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "file": "2nd PCR Pan Masala_1764736734.pdf",
+      "sha256": "167895c9fce5472ecfa843e93fac4a7dfd8b715f9f9a9c31c788bdd8df3ebc6e",
+      "pages": 2,
+      "ocr_pages": [],
+      "unverified_pages": [],
+      "status": "processed",
+      "gazette_numbers_detected": [
+        "G.S.R. 881(E)",
+        "G.S.R. 202 (E)",
+        "G.S.R. 778 (E)"
+      ],
+      "date_line_detected": "NEW DELHI, TUESDAY, DECEMBER 2, 2025/AGRAHAYANA 11, 1947",
+      "authority_detected": "Department of Consumer Affairs",
+      "review_scope": "inventory and text capture only",
+      "bytes": 549458,
+      "extraction_verified_against_original_hash": true,
+      "pages_review": [
+        {
+          "page": 1,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 2,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [
+            "scope",
+            "legal change",
+            "commencement",
+            "exemption"
+          ],
+          "candidate_citations": []
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "file": "8(i)_0_1732860957.pdf",
+      "sha256": "c7323a274b07fb765580b212676a26db87460328a2b17a81042ea89064dd0383",
+      "pages": 1,
+      "ocr_pages": [
+        1
+      ],
+      "unverified_pages": [],
+      "status": "processed",
+      "gazette_numbers_detected": [
+        "G.S.R. 318(E)",
+        "G.S.R. 202 (E)"
+      ],
+      "date_line_detected": "NEW DELHI, WEDNESDAY, APRIL 13, 2011/CHAITRA 23, 1933",
+      "authority_detected": "Department of Consumer Affairs",
+      "review_scope": "inventory and text capture only",
+      "bytes": 509666,
+      "extraction_verified_against_original_hash": true,
+      "pages_review": [
+        {
+          "page": 1,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "legal change",
+            "commencement"
+          ],
+          "candidate_citations": []
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "file": "8(ii)_0_1732860982.pdf",
+      "sha256": "6d18fe4066e71338f03d2bb9ed2a3faaf8f72de5be1cc41472039c93012bee16",
+      "pages": 1,
+      "ocr_pages": [
+        1
+      ],
+      "unverified_pages": [],
+      "status": "processed",
+      "gazette_numbers_detected": [
+        "G.S.R. 734(E)",
+        "G.S.R. 202(E)",
+        "G.S.R. 318(E)"
+      ],
+      "date_line_detected": "NEW DELHI, FRIDAY, SEPTEMBER 30, 2011/ASVINA 8, 1933",
+      "authority_detected": "Department of Consumer Affairs",
+      "review_scope": "inventory and text capture only",
+      "bytes": 397975,
+      "extraction_verified_against_original_hash": true,
+      "pages_review": [
+        {
+          "page": 1,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "legal change",
+            "commencement"
+          ],
+          "candidate_citations": []
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "file": "8(iii)_0_1732861046.pdf",
+      "sha256": "f3c7fb83b908062b15fad732fa8ec111fdb2a4cf675a24f6a5e3049218666f2a",
+      "pages": 2,
+      "ocr_pages": [],
+      "unverified_pages": [],
+      "status": "processed",
+      "gazette_numbers_detected": [
+        "G.S.R. 784(E)",
+        "G.S.R. 202(E)",
+        "G.S.R. 734(E)"
+      ],
+      "authority_detected": null,
+      "review_scope": "inventory and text capture only",
+      "bytes": 2343190,
+      "extraction_verified_against_original_hash": true,
+      "pages_review": [
+        {
+          "page": 1,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 2,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [
+            "legal change",
+            "commencement",
+            "declarations",
+            "exemption",
+            "appendices"
+          ],
+          "candidate_citations": []
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "file": "8(ix)_0_1732870718.pdf",
+      "sha256": "15cc007fcff301672e34cbb809fac2c96a24861fe86347ade38b13b76cf65db2",
+      "pages": 2,
+      "ocr_pages": [
+        1,
+        2
+      ],
+      "unverified_pages": [],
+      "status": "processed",
+      "gazette_numbers_detected": [
+        "G.S.R. 870(E)",
+        "G.S.R. 202(E)"
+      ],
+      "date_line_detected": "NEW DELHI, THURSDAY, DECEMBER 4, 2014/AGRAHAYANA 13, 1936",
+      "authority_detected": "Department of Consumer Affairs",
+      "review_scope": "inventory and text capture only",
+      "bytes": 254797,
+      "extraction_verified_against_original_hash": true,
+      "pages_review": [
+        {
+          "page": 1,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 2,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "legal change",
+            "commencement"
+          ],
+          "candidate_citations": []
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "file": "8(v)_0_1732861119.pdf",
+      "sha256": "9af8f544d361f1c59986170656d8c68ef07c1e49b46d3bb6cbb35d705ba212dd",
+      "pages": 9,
+      "ocr_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "unverified_pages": [],
+      "status": "processed",
+      "gazette_numbers_detected": [
+        "G.S.R. 427(E)",
+        "G.S.R.202(E)",
+        "G.S.R. 784 (E)"
+      ],
+      "date_line_detected": "NEW DELHI, TUESDAY, JUNE 5, 2012/JYAISTHA 15, 1934",
+      "authority_detected": "Department of Consumer Affairs",
+      "review_scope": "inventory and text capture only",
+      "bytes": 9128436,
+      "extraction_verified_against_original_hash": true,
+      "pages_review": [
+        {
+          "page": 1,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 2,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 3,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 4,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 5,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "legal change",
+            "commencement"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 6,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "scope",
+            "legal change",
+            "declarations",
+            "appendices"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 7,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "declarations"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 8,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 9,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "legal change",
+            "appendices"
+          ],
+          "candidate_citations": []
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "file": "8(vi)_0_1732861153.pdf",
+      "sha256": "b40b37bb99c46f4594c65e81416aa4e3f9c020283549a4bc3f7d73ce2cb020fb",
+      "pages": 2,
+      "ocr_pages": [
+        1,
+        2
+      ],
+      "unverified_pages": [],
+      "status": "processed",
+      "gazette_numbers_detected": [
+        "G.S.R. 426(E)",
+        "G.S.R. 202(E)",
+        "G.S.R. 784(E)"
+      ],
+      "date_line_detected": "NEW DELHI, TUESDAY, JUNE 5, 2012/JYAISTHA 15, 1934",
+      "authority_detected": "Department of Consumer Affairs",
+      "review_scope": "inventory and text capture only",
+      "bytes": 1789338,
+      "extraction_verified_against_original_hash": true,
+      "pages_review": [
+        {
+          "page": 1,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 2,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "legal change",
+            "commencement",
+            "exemption"
+          ],
+          "candidate_citations": []
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "file": "8(vii)_0_1732861181.pdf",
+      "sha256": "ab747b02a8f9984bd7103ac9978793ef948997a4b24ef010bae020f25cb73002",
+      "pages": 5,
+      "ocr_pages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "unverified_pages": [],
+      "status": "processed",
+      "gazette_numbers_detected": [
+        "G.S.R. 359(E)",
+        "G.S.R. 202(E)",
+        "G.S.R. 426(E)"
+      ],
+      "date_line_detected": "New Delhi, the 6th June, 2013",
+      "authority_detected": "Department of Consumer Affairs",
+      "review_scope": "inventory and text capture only",
+      "bytes": 648352,
+      "extraction_verified_against_original_hash": true,
+      "pages_review": [
+        {
+          "page": 1,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 2,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 3,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "legal change",
+            "commencement"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 4,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "legal change",
+            "commencement",
+            "exemption",
+            "appendices"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 5,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "legal change"
+          ],
+          "candidate_citations": []
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "file": "8(viii)_0 (1)_1732870622.pdf",
+      "sha256": "ac5a84eddcc8a2c44a691cbfb4b704d8452ad6e3860f82dfbc5cddf9eb62cdc3",
+      "pages": 2,
+      "ocr_pages": [
+        1,
+        2
+      ],
+      "unverified_pages": [],
+      "status": "processed",
+      "gazette_numbers_detected": [
+        "G.S.R. 202(E)",
+        "G.S.R. 359(E)"
+      ],
+      "date_line_detected": "New Delhi, the 16th June, 2014",
+      "authority_detected": "Department of Consumer Affairs",
+      "review_scope": "inventory and text capture only",
+      "bytes": 382469,
+      "extraction_verified_against_original_hash": true,
+      "pages_review": [
+        {
+          "page": 1,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "legal change",
+            "commencement"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 2,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "file": "8(x)_0_1732870750.pdf",
+      "sha256": "cd660e683148458112b782b284982ae181acadce3c6732d1c72a36f281c287fc",
+      "pages": 6,
+      "ocr_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "unverified_pages": [],
+      "status": "processed",
+      "gazette_numbers_detected": [
+        "G.S.R. 385(E)",
+        "G.S.R. 202(E)",
+        "G.S.R. 870(E)"
+      ],
+      "date_line_detected": "NEW DELHI, THURSDAY, MAY 14, 2015/VAISAKHA 24, 1937",
+      "authority_detected": "Department of Consumer Affairs",
+      "review_scope": "inventory and text capture only",
+      "bytes": 757439,
+      "extraction_verified_against_original_hash": true,
+      "pages_review": [
+        {
+          "page": 1,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 2,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 3,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 4,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "scope",
+            "legal change",
+            "commencement",
+            "declarations",
+            "exemption"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 5,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "legal change",
+            "declarations",
+            "exemption",
+            "appendices"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 6,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "legal change",
+            "appendices"
+          ],
+          "candidate_citations": []
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "file": "8(xi)_0_1732871315.pdf",
+      "sha256": "f821dbe55907387c23a9bdedd20b64edec3c5c49a3f23ac41b86cb03b35c62ed",
+      "pages": 2,
+      "ocr_pages": [],
+      "unverified_pages": [],
+      "status": "processed",
+      "gazette_numbers_detected": [
+        "G.S.R. 858(E)",
+        "G.S.R.202(E)",
+        "G.S.R. 385 (E)"
+      ],
+      "date_line_detected": "NEW DELHI, WEDNESDAY, SEPTEMBER 7, 2016/BHADRA 16, 1938",
+      "authority_detected": "Department of Consumer Affairs",
+      "review_scope": "inventory and text capture only",
+      "bytes": 906960,
+      "extraction_verified_against_original_hash": true,
+      "pages_review": [
+        {
+          "page": 1,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 2,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [
+            "scope",
+            "legal change",
+            "commencement",
+            "exemption"
+          ],
+          "candidate_citations": []
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "file": "8(xii)_0_1732871346.pdf",
+      "sha256": "eabd56ec42d156f9ad3f9e246dbf154a15e03320b29f4755fc9215d6e1137d28",
+      "pages": 14,
+      "ocr_pages": [],
+      "unverified_pages": [],
+      "status": "processed",
+      "gazette_numbers_detected": [
+        "G.S.R. 629(E)",
+        "G.S.R.202(E)",
+        "G.S.R. 858 (E)"
+      ],
+      "date_line_detected": "NEW DELHI, FRIDAY, JUNE 23, 2017/ASADHA 2, 1939",
+      "authority_detected": "Department of Consumer Affairs",
+      "review_scope": "inventory and text capture only",
+      "bytes": 1359398,
+      "extraction_verified_against_original_hash": true,
+      "pages_review": [
+        {
+          "page": 1,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 2,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 3,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 4,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 5,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 6,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 7,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 8,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 9,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [
+            "scope",
+            "legal change",
+            "commencement",
+            "declarations"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 10,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [
+            "scope",
+            "legal change",
+            "declarations",
+            "exemption"
+          ],
+          "candidate_citations": [
+            "retail-origin",
+            "retail-perishable-date"
+          ]
+        },
+        {
+          "page": 11,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [
+            "legal change",
+            "declarations",
+            "exemption",
+            "appendices"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 12,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [
+            "scope",
+            "legal change",
+            "declarations",
+            "exemption",
+            "appendices"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 13,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [
+            "legal change",
+            "declarations",
+            "exemption",
+            "appendices"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 14,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [
+            "legal change",
+            "declarations",
+            "appendices"
+          ],
+          "candidate_citations": []
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "file": "8(xiii)_0_1732871373.pdf",
+      "sha256": "6ef9256a6296770c861cdeebf345339099227f990f67b8b02ae4dd50a9a5091b",
+      "pages": 2,
+      "ocr_pages": [],
+      "unverified_pages": [],
+      "status": "processed",
+      "gazette_numbers_detected": [
+        "G.S.R. 1373(E)",
+        "G.S.R. 629(E)"
+      ],
+      "date_line_detected": "NEW DELHI, TUESDAY, NOVEMBER 7, 2017/KARTIKA 16, 1939",
+      "authority_detected": "Department of Consumer Affairs",
+      "review_scope": "inventory and text capture only",
+      "bytes": 1546031,
+      "extraction_verified_against_original_hash": true,
+      "pages_review": [
+        {
+          "page": 1,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 2,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [
+            "legal change"
+          ],
+          "candidate_citations": []
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "file": "8_1732871406.pdf",
+      "sha256": "48cd6acdb5475709631b741d71b2948d45713e7e8758ce531c19948a7e31f890",
+      "pages": 83,
+      "ocr_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83
+      ],
+      "unverified_pages": [],
+      "status": "processed",
+      "gazette_numbers_detected": [
+        "G.S.R. 202(E)"
+      ],
+      "date_line_detected": "NEW DELHI, WEDNESDAY, MARCH 9, 2011/PHALGUNA 18, 1932",
+      "authority_detected": "Department of Consumer Affairs",
+      "review_scope": "original text visually checked on PDF pages 41–45; amendment consolidation pending",
+      "bytes": 2392734,
+      "extraction_verified_against_original_hash": true,
+      "pages_review": [
+        {
+          "page": 1,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 2,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 3,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 4,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 5,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 6,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 7,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 8,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 9,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 10,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 11,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 12,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 13,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 14,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 15,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 16,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 17,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 18,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 19,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 20,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 21,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 22,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 23,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 24,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 25,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 26,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 27,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 28,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 29,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 30,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 31,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 32,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 33,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 34,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 35,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 36,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 37,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "commencement"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 38,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "declarations",
+            "appendices"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 39,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "scope",
+            "exemption"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 40,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "scope",
+            "appendices"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 41,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "scope",
+            "commencement",
+            "exemption"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 42,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "scope",
+            "declarations",
+            "exemption",
+            "appendices"
+          ],
+          "candidate_citations": [
+            "retail-party",
+            "retail-importer"
+          ]
+        },
+        {
+          "page": 43,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "scope",
+            "declarations"
+          ],
+          "candidate_citations": [
+            "retail-product-name",
+            "retail-quantity",
+            "original-retail-date"
+          ]
+        },
+        {
+          "page": 44,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "scope",
+            "declarations",
+            "exemption"
+          ],
+          "candidate_citations": [
+            "retail-price"
+          ]
+        },
+        {
+          "page": 45,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "scope",
+            "declarations",
+            "exemption"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 46,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "declarations",
+            "exemption"
+          ],
+          "candidate_citations": [
+            "retail-contact"
+          ]
+        },
+        {
+          "page": 47,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "declarations",
+            "exemption"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 48,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "scope",
+            "declarations",
+            "exemption"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 49,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "scope",
+            "declarations",
+            "exemption"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 50,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "declarations",
+            "exemption"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 51,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "declarations"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 52,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "declarations",
+            "appendices"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 53,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "declarations"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 54,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "exemption"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 55,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "scope",
+            "declarations",
+            "exemption"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 56,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "declarations"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 57,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "scope",
+            "declarations",
+            "exemption"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 58,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "scope",
+            "declarations",
+            "exemption"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 59,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "declarations",
+            "appendices"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 60,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "declarations",
+            "exemption"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 61,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "declarations"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 62,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "declarations",
+            "exemption"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 63,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "declarations"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 64,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "declarations",
+            "exemption"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 65,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "declarations",
+            "appendices"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 66,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "declarations"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 67,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "declarations",
+            "exemption"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 68,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "commencement",
+            "declarations",
+            "exemption",
+            "appendices"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 69,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 70,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "scope",
+            "declarations"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 71,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "legal change",
+            "commencement",
+            "exemption"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 72,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "commencement",
+            "declarations",
+            "appendices"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 73,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "declarations",
+            "appendices"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 74,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "declarations"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 75,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "declarations",
+            "appendices"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 76,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "declarations",
+            "appendices"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 77,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "declarations",
+            "appendices"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 78,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "declarations",
+            "exemption"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 79,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "declarations"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 80,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "declarations",
+            "appendices"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 81,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "declarations",
+            "appendices"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 82,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "declarations",
+            "appendices"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 83,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "appendices"
+          ],
+          "candidate_citations": []
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "file": "Amendment of PCR ext till 31.12.2023 (1)_1732871950.pdf",
+      "sha256": "295e1be477f7773b2f0c76a6526b025488499222e28b7c255b0364b9366cc5d6",
+      "pages": 2,
+      "ocr_pages": [],
+      "unverified_pages": [],
+      "status": "processed",
+      "gazette_numbers_detected": [
+        "G.S.R. 714(E)",
+        "G.S.R. 226 (E)",
+        "G.S.R. 640 (E)"
+      ],
+      "date_line_detected": "NEW DELHI, TUESDAY, OCTOBER 3, 2023/ASVINA 11, 1945",
+      "authority_detected": "Department of Consumer Affairs",
+      "review_scope": "inventory and text capture only",
+      "bytes": 904888,
+      "extraction_verified_against_original_hash": true,
+      "pages_review": [
+        {
+          "page": 1,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 2,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [
+            "legal change",
+            "commencement"
+          ],
+          "candidate_citations": []
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "file": "GSR226_1732871458.pdf",
+      "sha256": "4d54d8e59d5e23c7133be0896f1fd7b01825e8df840e39156cf422dcec04f636",
+      "pages": 3,
+      "ocr_pages": [],
+      "unverified_pages": [],
+      "status": "processed",
+      "gazette_numbers_detected": [
+        "G.S.R. 226(E)",
+        "G.S.R. 779 (E)"
+      ],
+      "date_line_detected": "NEW DELHI, MONDAY, MARCH 28, 2022/CHAITRA 7, 1944",
+      "authority_detected": "Department of Consumer Affairs",
+      "review_scope": "inventory and text capture only",
+      "bytes": 1163493,
+      "extraction_verified_against_original_hash": true,
+      "pages_review": [
+        {
+          "page": 1,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 2,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [
+            "legal change",
+            "commencement",
+            "declarations"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 3,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [
+            "scope",
+            "legal change",
+            "commencement",
+            "declarations",
+            "exemption",
+            "appendices"
+          ],
+          "candidate_citations": []
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "file": "LM_Advisory_for_Readymade_Garments_0_1732710356.pdf",
+      "sha256": "fdc55f3d26b0c557226429c74f83a4a4c96343d2561e81bd17ea5d9fbc1ff5b3",
+      "pages": 3,
+      "ocr_pages": [
+        1,
+        2,
+        3
+      ],
+      "unverified_pages": [],
+      "status": "processed",
+      "gazette_numbers_detected": [],
+      "authority_detected": "Department of Consumer Affairs",
+      "review_scope": "inventory and text capture only",
+      "bytes": 557732,
+      "extraction_verified_against_original_hash": true,
+      "pages_review": [
+        {
+          "page": 1,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "declarations"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 2,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "declarations"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 3,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "file": "Notification -  Legal Metrology (QR Code)_1732871487.pdf",
+      "sha256": "cb880c2c34bd57c32b7bb0d34da0c83abc53eb914a94e8208172359c5ea199ae",
+      "pages": 3,
+      "ocr_pages": [],
+      "unverified_pages": [],
+      "status": "processed",
+      "gazette_numbers_detected": [
+        "G.S.R. 577(E)",
+        "G.S.R. 226 (E)"
+      ],
+      "date_line_detected": "NEW DELHI, THURSDAY, JULY 14, 2022/ASHADHA 23, 1944",
+      "authority_detected": "Department of Consumer Affairs",
+      "review_scope": "inventory and text capture only",
+      "bytes": 999521,
+      "extraction_verified_against_original_hash": true,
+      "pages_review": [
+        {
+          "page": 1,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 2,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [
+            "legal change",
+            "commencement"
+          ],
+          "candidate_citations": []
+        },
+        {
+          "page": 3,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [
+            "legal change",
+            "declarations",
+            "exemption"
+          ],
+          "candidate_citations": []
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "file": "PCR_1732871549.pdf",
+      "sha256": "4b5a8d7b286bdb6e51d6e438c64b30713d0eb0394ce7d290841e4eb5526ba951",
+      "pages": 2,
+      "ocr_pages": [],
+      "unverified_pages": [],
+      "status": "processed",
+      "gazette_numbers_detected": [
+        "G.S.R. 747(E)",
+        "G.S.R. 226(E)"
+      ],
+      "date_line_detected": "NEW DELHI, FRIDAY, SEPTEMBER 30, 2022/ASVINA 8, 1944",
+      "authority_detected": "Department of Consumer Affairs",
+      "review_scope": "inventory and text capture only",
+      "bytes": 834610,
+      "extraction_verified_against_original_hash": true,
+      "pages_review": [
+        {
+          "page": 1,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 2,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [
+            "legal change",
+            "commencement"
+          ],
+          "candidate_citations": []
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "file": "PCR_3rd_29May2026_1780376045.pdf",
+      "sha256": "643230e3b84eae6a3dfdd0417873ab9ba5687228cc724b08ac7d61a4b77dbefa",
+      "pages": 3,
+      "ocr_pages": [],
+      "unverified_pages": [],
+      "status": "processed",
+      "gazette_numbers_detected": [
+        "G.S.R. 418(E)",
+        "G.S.R. 202 (E)",
+        "G.S.R. 312(E)"
+      ],
+      "date_line_detected": "NEW DELHI, FRIDAY, MAY 29, 2026/JYAISTHA 8, 1948",
+      "authority_detected": "Department of Consumer Affairs",
+      "review_scope": "provisions transcribed and tested",
+      "bytes": 1244542,
+      "extraction_verified_against_original_hash": true,
+      "pages_review": [
+        {
+          "page": 1,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 2,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 3,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [
+            "legal change",
+            "commencement",
+            "declarations",
+            "exemption"
+          ],
+          "candidate_citations": [
+            "import-stage"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "file": "PCR_4th_Amendment_Red_Green_dot_1790049731.pdf",
+      "sha256": "800c73d7a07ee10d4dd85796773eedba59a1b94009bbcee2d950575139adf7fd",
+      "pages": 2,
+      "ocr_pages": [],
+      "unverified_pages": [],
+      "status": "processed",
+      "gazette_numbers_detected": [
+        "G.S.R. 826(E)",
+        "G.S.R. 202 (E)",
+        "G.S.R. 418(E)"
+      ],
+      "date_line_detected": "NEW DELHI, MONDAY, SEPTEMBER 21, 2026/BHADRA 30, 1948",
+      "authority_detected": "Department of Consumer Affairs",
+      "review_scope": "provisions transcribed and tested",
+      "bytes": 1022783,
+      "extraction_verified_against_original_hash": true,
+      "pages_review": [
+        {
+          "page": 1,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 2,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [
+            "legal change",
+            "commencement"
+          ],
+          "candidate_citations": [
+            "cosmetic-mark"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "file": "PCR_Amendment_24March2023_1732871698.pdf",
+      "sha256": "14be3ad1ebf218d0c30e2ea4075b16f72c8aecadcb06914f1374b10ba77ed833",
+      "pages": 2,
+      "ocr_pages": [],
+      "unverified_pages": [],
+      "status": "processed",
+      "gazette_numbers_detected": [
+        "G.S.R. 214(E)",
+        "G.S.R. 226 (E)",
+        "G.S.R. 60 (E)"
+      ],
+      "date_line_detected": "NEW DELHI, FRIDAY, MARCH 24, 2023/CHAITRA 3, 1945",
+      "authority_detected": "Department of Consumer Affairs",
+      "review_scope": "inventory and text capture only",
+      "bytes": 1619405,
+      "extraction_verified_against_original_hash": true,
+      "pages_review": [
+        {
+          "page": 1,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 2,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [
+            "legal change",
+            "commencement"
+          ],
+          "candidate_citations": []
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "file": "advisory_pcr(1)_0 (1)_1732860898.pdf",
+      "sha256": "721ecee26e321e94712b0d40683d18a78792fc4e1c667d9cb08f957bd0e607ec",
+      "pages": 2,
+      "ocr_pages": [
+        1,
+        2
+      ],
+      "unverified_pages": [],
+      "status": "processed",
+      "gazette_numbers_detected": [],
+      "authority_detected": "Department of Consumer Affairs",
+      "review_scope": "inventory and text capture only",
+      "bytes": 624995,
+      "extraction_verified_against_original_hash": true,
+      "pages_review": [
+        {
+          "page": 1,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 2,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "declarations"
+          ],
+          "candidate_citations": []
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "file": "corrigendum_PCR_0_0_1732860695.pdf",
+      "sha256": "30f7fd7a227b912ba808127aa611651501334753a099df03b4b34780ed1cc0f6",
+      "pages": 1,
+      "ocr_pages": [
+        1
+      ],
+      "unverified_pages": [],
+      "status": "processed",
+      "gazette_numbers_detected": [
+        "G.S.R. 832(E)",
+        "G.S.R. 784(E)"
+      ],
+      "date_line_detected": "NEW DELHI, THURSDAY, NOVEMBER 24, 2011/AGRAHAYANA 3, 1933",
+      "authority_detected": "Department of Consumer Affairs",
+      "review_scope": "inventory and text capture only",
+      "bytes": 398205,
+      "extraction_verified_against_original_hash": true,
+      "pages_review": [
+        {
+          "page": 1,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "legal change"
+          ],
+          "candidate_citations": []
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "file": "eGazette_30_nov_22_1732871630_1746006280.pdf",
+      "sha256": "9e38ad5ea572261d813795526c6983885d1dac54560c48346389e5afcff63c03",
+      "pages": 2,
+      "ocr_pages": [],
+      "unverified_pages": [],
+      "status": "processed",
+      "gazette_numbers_detected": [
+        "G.S.R. 859(E)",
+        "G.S.R. 226 (E)",
+        "G.S.R. 747 (E)"
+      ],
+      "date_line_detected": "NEW DELHI, WEDNESDAY, NOVEMBER 30, 2022/AGRAHAYANA 9, 1944",
+      "authority_detected": "Department of Consumer Affairs",
+      "review_scope": "inventory and text capture only",
+      "bytes": 715874,
+      "extraction_verified_against_original_hash": true,
+      "pages_review": [
+        {
+          "page": 1,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [],
+          "candidate_citations": []
+        },
+        {
+          "page": 2,
+          "capture_method": "text",
+          "capture_available": true,
+          "discovery_topics": [
+            "legal change",
+            "commencement"
+          ],
+          "candidate_citations": []
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "file": "guidelines dt 30_9_2011 for PCR(1)_0 (1)_1732860774.pdf",
+      "sha256": "2d0483c0154a19a781c77a8acfb5433d37cb2263d6b3e1eebe6d88d416e547c2",
+      "pages": 1,
+      "ocr_pages": [
+        1
+      ],
+      "unverified_pages": [],
+      "status": "processed",
+      "gazette_numbers_detected": [],
+      "authority_detected": "Department of Consumer Affairs",
+      "review_scope": "inventory and text capture only",
+      "bytes": 447525,
+      "extraction_verified_against_original_hash": true,
+      "pages_review": [
+        {
+          "page": 1,
+          "capture_method": "ocr",
+          "capture_available": true,
+          "discovery_topics": [
+            "declarations"
+          ],
+          "candidate_citations": []
+        }
+      ]
+    }
+  ]
+}

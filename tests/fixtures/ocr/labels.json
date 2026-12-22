@@ -1,0 +1,23 @@
+{
+  "transcript": [
+    "Manufacturer: Example Foods Private Limited",
+    "Imported by: Sample Imports Private Limited",
+    "Product Name: Roasted Coffee",
+    "Net Quantity: 250 g",
+    "MRP Rs. 249 (inclusive of all taxes)",
+    "Date of Manufacture: 15/04/2026",
+    "Expiry Date: 15/10/2026",
+    "Country of Origin: Colombia",
+    "Consumer Care: support@example.test"
+  ],
+  "fields": {
+    "MANUFACTURER": "Example Foods Private Limited",
+    "IMPORTER": "Sample Imports Private Limited",
+    "PRODUCT_NAME": "Roasted Coffee",
+    "NET_QUANTITY": "250",
+    "MRP": "249",
+    "MANUFACTURING_DATE": "2026-04-15",
+    "EXPIRY_DATE": "2026-10-15",
+    "COUNTRY_OF_ORIGIN": "Colombia"
+  }
+}

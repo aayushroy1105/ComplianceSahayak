@@ -1,0 +1,4197 @@
+{
+  "activation_supported": false,
+  "decision_grade": false,
+  "evaluator_sha256": "722ab8b8cfa64bdb213b6479258058b1d01241a1e6dfeec903559a72744e5b0e",
+  "inherited_catalogue_sha256": "4a6423c2d3acfb5d55cc34bb291f182fb45744b51f4cb3ad947b776d89300746",
+  "ledger_sha256": "5b8dd5b45fb23ba41da53cd5a1d1a43329f7ae434f0ef1f10d10567a958872f8",
+  "obligations": [
+    {
+      "audit_code": "E",
+      "bounded_rule": {
+        "checks": {
+          "address-channel": {
+            "any": [
+              "printed_party_address_and_details",
+              {
+                "all": [
+                  "printed_scan_instruction",
+                  "qr_party_address_and_details"
+                ]
+              }
+            ]
+          },
+          "printed-name": "printed_responsible_party_name"
+        },
+        "date_basis": "pcr_retail_event",
+        "effect": "requirement",
+        "scope": {
+          "chapter_ii_applies": true,
+          "electronic_product": true
+        },
+        "track": "package"
+      },
+      "citation": {
+        "clause": "Rule 6(1)(a), proviso",
+        "official_url": "https://consumeraffairs.gov.in/public/upload/files/2023.6.23%20QR%20Code%20PCR%20amendment_1732871827.pdf",
+        "pdf_page": 2,
+        "source_id": "PCR-08",
+        "source_sha256": "9907a586752b31fc374b4ebd6c30fe3c3cd38c313367adec7dc96b0548a5e6b6"
+      },
+      "classification": "declaration",
+      "effective_from": "2023-06-23",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [
+        "MANUFACTURER",
+        "IMPORTER"
+      ],
+      "history": null,
+      "id": "electronics-party",
+      "ledger_id": "electronics-party",
+      "open_question": "Confirm consolidated scope, evidence sufficiency, and sector interactions before decision use.",
+      "parallel_regimes": [
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Relevant package surfaces and verified inspection context"
+      ],
+      "requirement": "Provided that in the case of an electronic product, the package of such product shall declare the name of the manufacturer or packer or importer, as the case may be, on the package itself, and such declaration shall also inform the consumers to scan the QR code for the address and other related information, if such information is declared through the QR Code and not declared on the package itself;",
+      "rule": null,
+      "scope": "electronics",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "BOUNDED",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "9907a586752b31fc374b4ebd6c30fe3c3cd38c313367adec7dc96b0548a5e6b6"
+      }
+    },
+    {
+      "audit_code": "E",
+      "bounded_rule": {
+        "checks": {
+          "each-product": {
+            "when": [
+              "multiple_products",
+              {
+                "any": [
+                  "printed_each_product_name_and_quantity",
+                  {
+                    "all": [
+                      "printed_scan_instruction",
+                      "qr_each_product_name_and_quantity"
+                    ]
+                  }
+                ]
+              },
+              null
+            ]
+          },
+          "name-channel": {
+            "any": [
+              "printed_generic_name",
+              {
+                "all": [
+                  "printed_scan_instruction",
+                  "qr_generic_name"
+                ]
+              }
+            ]
+          }
+        },
+        "date_basis": "pcr_retail_event",
+        "effect": "requirement",
+        "scope": {
+          "chapter_ii_applies": true,
+          "electronic_product": true
+        },
+        "track": "package"
+      },
+      "citation": {
+        "clause": "Rule 6(1)(b), proviso",
+        "official_url": "https://consumeraffairs.gov.in/public/upload/files/2023.6.23%20QR%20Code%20PCR%20amendment_1732871827.pdf",
+        "pdf_page": 2,
+        "source_id": "PCR-08",
+        "source_sha256": "9907a586752b31fc374b4ebd6c30fe3c3cd38c313367adec7dc96b0548a5e6b6"
+      },
+      "classification": "declaration",
+      "effective_from": "2023-06-23",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [
+        "PRODUCT_NAME"
+      ],
+      "history": null,
+      "id": "electronics-name",
+      "ledger_id": "electronics-name",
+      "open_question": "Confirm consolidated scope, evidence sufficiency, and sector interactions before decision use.",
+      "parallel_regimes": [
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Relevant package surfaces and verified inspection context"
+      ],
+      "requirement": "Provided that in the case of an electronic product, the package of such product shall inform the consumers to scan the QR code for the common or generic name of the commodity and where such package contains more than one product, then for the name and number or quantity of each product, if such information is declared through the QR Code and not declared on the package itself",
+      "rule": null,
+      "scope": "electronics",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "BOUNDED",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "9907a586752b31fc374b4ebd6c30fe3c3cd38c313367adec7dc96b0548a5e6b6"
+      }
+    },
+    {
+      "audit_code": "E",
+      "bounded_rule": {
+        "checks": {
+          "other-details": {
+            "any": [
+              "printed_other_complaints_details",
+              {
+                "all": [
+                  "printed_scan_instruction",
+                  "qr_other_complaints_details"
+                ]
+              }
+            ]
+          },
+          "printed-email": "printed_complaints_email",
+          "printed-phone": "printed_complaints_phone"
+        },
+        "date_basis": "pcr_retail_event",
+        "effect": "requirement",
+        "scope": {
+          "chapter_ii_applies": true,
+          "electronic_product": true
+        },
+        "track": "package"
+      },
+      "citation": {
+        "clause": "Rule 6(2), proviso",
+        "official_url": "https://consumeraffairs.gov.in/public/upload/files/2023.6.23%20QR%20Code%20PCR%20amendment_1732871827.pdf",
+        "pdf_page": 3,
+        "source_id": "PCR-08",
+        "source_sha256": "9907a586752b31fc374b4ebd6c30fe3c3cd38c313367adec7dc96b0548a5e6b6"
+      },
+      "classification": "declaration",
+      "effective_from": "2023-06-23",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [
+        "CONSUMER_CARE"
+      ],
+      "history": null,
+      "id": "electronics-contact",
+      "ledger_id": "electronics-contact",
+      "open_question": "Confirm consolidated scope, evidence sufficiency, and sector interactions before decision use.",
+      "parallel_regimes": [
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Relevant package surfaces and verified inspection context"
+      ],
+      "requirement": "Provided that in the case of an electronic product, the package of such product shall declare the telephone number and e-mail address on the package itself, and such declaration shall also inform the consumers to scan the QR code for other related information if such information is declared through the QR Code and not declared on the package itself.",
+      "rule": null,
+      "scope": "electronics",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "BOUNDED",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "9907a586752b31fc374b4ebd6c30fe3c3cd38c313367adec7dc96b0548a5e6b6"
+      }
+    },
+    {
+      "audit_code": "S",
+      "bounded_rule": null,
+      "citation": {
+        "clause": "Rule 4, Explanation 2",
+        "official_url": "https://consumeraffairs.gov.in/public/upload/files/PCR_3rd_29May2026_1780376045.pdf",
+        "pdf_page": 3,
+        "source_id": "PCR-35",
+        "source_sha256": "643230e3b84eae6a3dfdd0417873ab9ba5687228cc724b08ac7d61a4b77dbefa"
+      },
+      "classification": "declaration",
+      "effective_from": "2026-05-29",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [],
+      "history": null,
+      "id": "import-stage",
+      "ledger_id": "import-stage",
+      "open_question": "Confirm consolidated scope, evidence sufficiency, and sector interactions before decision use.",
+      "parallel_regimes": [
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Relevant package surfaces and verified inspection context"
+      ],
+      "requirement": "For the removal of doubts, the importers shall be allowed to make mandatory declarations at bonded warehouses of Authorised Economic Operators Tier-2 and Tier-3 certified operators in India: Provided that the retail packages shall have all mandatory declarations specified under these rules before leaving the bonded warehouses of Authorised Economic Operators Tier-2 and Tier-3 certified operators.",
+      "rule": null,
+      "scope": "imported",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "NONE",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "643230e3b84eae6a3dfdd0417873ab9ba5687228cc724b08ac7d61a4b77dbefa"
+      }
+    },
+    {
+      "audit_code": "R",
+      "bounded_rule": {
+        "checks": {
+          "observed-colour-and-origin": {
+            "when": [
+              "composition_is_vegetarian",
+              "printed_green_dot",
+              "printed_red_or_brown_dot"
+            ]
+          },
+          "observed-placement": "printed_cosmetic_dot_on_principal_display"
+        },
+        "date_basis": "cosmetic_supply_event",
+        "effect": "requirement",
+        "scope": {
+          "cosmetic": true
+        },
+        "track": "package"
+      },
+      "citation": {
+        "clause": "Rule 6(4A)(d)",
+        "official_url": "https://consumeraffairs.gov.in/public/upload/files/PCR_4th_Amendment_Red_Green_dot_1790049731.pdf",
+        "pdf_page": 2,
+        "source_id": "PCR-36",
+        "source_sha256": "800c73d7a07ee10d4dd85796773eedba59a1b94009bbcee2d950575139adf7fd"
+      },
+      "classification": "declaration",
+      "effective_from": "2026-09-21",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [],
+      "history": null,
+      "id": "cosmetic-mark",
+      "ledger_id": "cosmetic-mark",
+      "open_question": "G.S.R. 826(E) moved the mark into Rule 6(4A) and omitted Rule 6(8). Review the permissive chapeau before asserting a positive requirement.",
+      "parallel_regimes": [
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Relevant package surfaces and verified inspection context"
+      ],
+      "requirement": "in the case of soap, shampoo, tooth paste, other cosmetics and toiletries, a red or, as the case may be, a brown dot for products of non-vegetarian origin and a green dot for products of vegetarian origin, at the top of the principal display panel.",
+      "rule": null,
+      "scope": "cosmetic",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "BOUNDED",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "800c73d7a07ee10d4dd85796773eedba59a1b94009bbcee2d950575139adf7fd"
+      }
+    },
+    {
+      "audit_code": "E",
+      "bounded_rule": {
+        "checks": {
+          "contact-email": "printed_complaints_email",
+          "contact-phone": "printed_complaints_phone",
+          "identity": "printed_garment_party_and_address",
+          "mrp": "printed_tax_inclusive_inr_mrp",
+          "online": {
+            "when": [
+              "sold_online",
+              "listing_garment_details",
+              null
+            ]
+          },
+          "origin": {
+            "when": [
+              "imported",
+              "printed_origin_or_manufacture",
+              null
+            ]
+          },
+          "size": {
+            "from_date": [
+              "2024-01-01",
+              "printed_metric_size",
+              {
+                "all": [
+                  "printed_recognisable_size",
+                  "printed_metric_size"
+                ]
+              }
+            ]
+          }
+        },
+        "date_basis": "pcr_retail_event",
+        "effect": "requirement",
+        "scope": {
+          "consumer_can_inspect": true,
+          "finished": true,
+          "garment_or_hosiery": true,
+          "loose_or_open": true
+        },
+        "track": "package"
+      },
+      "citation": {
+        "clause": "Rule 26(f)",
+        "official_url": "https://consumeraffairs.gov.in/public/upload/files/2022%203rd%20amendment%20in%20PCR%20Garments_1733228786.pdf",
+        "pdf_page": 2,
+        "source_id": "PCR-01",
+        "source_sha256": "15fc08f3139087a0a1e493a2ace5f1c640e132317363ef58591622ea26ddb50a"
+      },
+      "classification": "declaration",
+      "effective_from": "2023-01-01",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [],
+      "history": null,
+      "id": "garment-scope",
+      "ledger_id": "garment-scope",
+      "open_question": "Confirm consolidated scope, evidence sufficiency, and sector interactions before decision use.",
+      "parallel_regimes": [
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Relevant package surfaces and verified inspection context"
+      ],
+      "requirement": "such commodities being a garment or hosiery is sold in loose or open at the point of sale in such manner that the consumer can inspect the products before buying: Provided that such product shall bear the following details, namely:- (i) name and address of the manufacturer or marketer or brand owner or importer with country of origin or manufacture in case of imported products; (ii) consumer care email id and phone number; (iii) sizes with internationally recognizable size indicators such as S, M, L, XL, XXL and XXXL along with details in metric notation in terms of cm or m, as the case may be; (iv) maximum retail price of the package inclusive of all taxes in Indian currency: Provided further that the exemption under this clause shall apply to sale of finished products alone: Provided also that the above information shall be displayed on e-commerce website if such product is sold through e-commerce: Provided also that any manufacturer or packer or importer may, notwithstanding the date of commencement of this clause, declare the above information with immediate effect.",
+      "rule": null,
+      "scope": "garment",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "BOUNDED",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "15fc08f3139087a0a1e493a2ace5f1c640e132317363ef58591622ea26ddb50a"
+      }
+    },
+    {
+      "audit_code": "INHERITED_EXECUTABLE",
+      "bounded_rule": null,
+      "citation": {
+        "clause": "Rule 6(10A)",
+        "official_url": "https://egazette.gov.in/WriteReadData/2026/270123.pdf",
+        "pdf_page": 2,
+        "source_id": "PCR-11",
+        "source_sha256": "f33b364a475165c4cb6705333405b507fa6eac2b9c78ad5f14ad3d90617ee660"
+      },
+      "classification": "declaration",
+      "effective_from": "2026-07-01",
+      "effective_to_exclusive": "2027-07-01",
+      "exemption_scope": null,
+      "fields": [],
+      "history": null,
+      "id": "ecommerce-filter-initial",
+      "ledger_id": "ecommerce-filter-initial",
+      "open_question": "Confirm consolidated scope, evidence sufficiency, and sector interactions before decision use.",
+      "parallel_regimes": [
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Dated qualifying sale or offer",
+        "Confirmed entity and import scope",
+        "Direct observations of filter availability, origin searchability and origin sortability"
+      ],
+      "requirement": "Every e-commerce entity selling imported products shall provide the product listings of such imported products in a searchable and sortable filter specifying the country of origin",
+      "rule": {
+        "date_basis": "listing_event",
+        "effective_from": "2026-07-01",
+        "effective_to_exclusive": "2027-07-01",
+        "evidence_observations": [
+          "listing_filter_available",
+          "listing_origin_searchable",
+          "listing_origin_sortable"
+        ],
+        "scope": {
+          "ecommerce_entity": true,
+          "imported": true,
+          "selling": true
+        }
+      },
+      "scope": "ecommerce",
+      "supersedes": null,
+      "test_fixture": "apps/backend/tests/test_phase10d_rulebook.py",
+      "verification": {
+        "candidate_predicate": "BOUNDED",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "f33b364a475165c4cb6705333405b507fa6eac2b9c78ad5f14ad3d90617ee660"
+      }
+    },
+    {
+      "audit_code": "INHERITED_EXECUTABLE",
+      "bounded_rule": null,
+      "citation": {
+        "clause": "Rule 6(10A)",
+        "official_url": "https://consumeraffairs.gov.in/public/upload/files/2026.4.27%20PCR%202nd%20COO%20from%201.7.2027_1777348681.pdf",
+        "pdf_page": 2,
+        "source_id": "PCR-12",
+        "source_sha256": "33f197c759a5a57a071262db62214a2c11d5fce070b74708a79d36056b625e46"
+      },
+      "classification": "declaration",
+      "effective_from": "2027-07-01",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [],
+      "history": null,
+      "id": "ecommerce-filter-substituted",
+      "ledger_id": "ecommerce-filter-substituted",
+      "open_question": "Confirm consolidated scope, evidence sufficiency, and sector interactions before decision use.",
+      "parallel_regimes": [
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Dated qualifying sale or offer",
+        "Confirmed entity and import scope",
+        "Direct observations of filter availability, origin searchability and origin sortability"
+      ],
+      "requirement": "Every e-commerce entity offering for sale any imported product shall, with effect from the 1st day of July, 2027, ensure that the product listing of such imported product contains a searchable and sortable filter specifying the country of origin.",
+      "rule": {
+        "date_basis": "listing_event",
+        "effective_from": "2027-07-01",
+        "effective_to_exclusive": null,
+        "evidence_observations": [
+          "listing_filter_available",
+          "listing_origin_searchable",
+          "listing_origin_sortable"
+        ],
+        "scope": {
+          "ecommerce_entity": true,
+          "imported": true,
+          "offering_for_sale": true
+        }
+      },
+      "scope": "ecommerce",
+      "supersedes": "ecommerce-filter-initial",
+      "test_fixture": "apps/backend/tests/test_phase10d_rulebook.py",
+      "verification": {
+        "candidate_predicate": "BOUNDED",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "33f197c759a5a57a071262db62214a2c11d5fce070b74708a79d36056b625e46"
+      }
+    },
+    {
+      "audit_code": "E",
+      "bounded_rule": {
+        "checks": {
+          "no-end-sale": "not_sold_to_end_customer",
+          "warranty": "warranty_servicing_use"
+        },
+        "date_basis": "pcr_retail_event",
+        "effect": "exemption",
+        "scope": {
+          "spare_or_accessory": true
+        },
+        "track": "package"
+      },
+      "citation": {
+        "clause": "Rule 6(1)(d), warranty servicing proviso",
+        "official_url": "https://consumeraffairs.gov.in/public/upload/files/2023.10.6%20amendment%20in%20PCR_1732871982.pdf",
+        "pdf_page": 4,
+        "source_id": "PCR-04",
+        "source_sha256": "c879c63b5b51e349c36a4e2a21837d0d7e5dfba11705256b83bcafd3c81325f5"
+      },
+      "classification": "declaration",
+      "effective_from": "2024-04-01",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [],
+      "history": null,
+      "id": "warranty-spares",
+      "ledger_id": "warranty-spares",
+      "open_question": "Confirm consolidated scope, evidence sufficiency, and sector interactions before decision use.",
+      "parallel_regimes": [
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Relevant package surfaces and verified inspection context"
+      ],
+      "requirement": "Provided also that nothing contained in this clause shall apply to spare parts and accessories used for the purpose of servicing with a warranty and not sold to end customers:",
+      "rule": null,
+      "scope": "warranty",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "BOUNDED",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "c879c63b5b51e349c36a4e2a21837d0d7e5dfba11705256b83bcafd3c81325f5"
+      }
+    },
+    {
+      "audit_code": "E",
+      "bounded_rule": {
+        "checks": {
+          "date": {
+            "any": [
+              "printed_legible_manufacture_month_year",
+              {
+                "when": [
+                  "spare_or_accessory",
+                  {
+                    "all": [
+                      "warranty_servicing_use",
+                      "not_sold_to_end_customer"
+                    ]
+                  },
+                  false
+                ]
+              }
+            ]
+          }
+        },
+        "date_basis": "pcr_retail_event",
+        "effect": "requirement",
+        "scope": {
+          "chapter_ii_applies": true,
+          "electronic_product_or_part": true
+        },
+        "track": "package"
+      },
+      "citation": {
+        "clause": "Rule 6(1)(d), electronic-products proviso",
+        "official_url": "https://consumeraffairs.gov.in/public/upload/files/2023.10.6%20amendment%20in%20PCR_1732871982.pdf",
+        "pdf_page": 4,
+        "source_id": "PCR-04",
+        "source_sha256": "c879c63b5b51e349c36a4e2a21837d0d7e5dfba11705256b83bcafd3c81325f5"
+      },
+      "classification": "declaration",
+      "effective_from": "2024-04-01",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [
+        "MANUFACTURING_DATE"
+      ],
+      "history": null,
+      "id": "electronics-manufacture-date",
+      "ledger_id": "electronics-manufacture-date",
+      "open_question": "Confirm consolidated scope, evidence sufficiency, and sector interactions before decision use.",
+      "parallel_regimes": [
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Relevant package surfaces and verified inspection context"
+      ],
+      "requirement": "Provided also that for electronic products, spare parts and accessories, the declaration of month and year of manufacture shall be specified anywhere on the retail package in a visible and clearly legible manner.",
+      "rule": null,
+      "scope": "electronics",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "BOUNDED",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "c879c63b5b51e349c36a4e2a21837d0d7e5dfba11705256b83bcafd3c81325f5"
+      }
+    },
+    {
+      "audit_code": "E",
+      "bounded_rule": {
+        "checks": {
+          "qualifying-package": {
+            "any": [
+              "defined_combination_package",
+              "defined_group_package",
+              "defined_multi_piece_package"
+            ]
+          }
+        },
+        "date_basis": "pcr_retail_event",
+        "effect": "exemption",
+        "scope": {
+          "chapter_ii_applies": true
+        },
+        "track": "package"
+      },
+      "citation": {
+        "clause": "Rule 6(11), group/combination/multi-piece proviso",
+        "official_url": "https://consumeraffairs.gov.in/public/upload/files/2023.10.6%20amendment%20in%20PCR_1732871982.pdf",
+        "pdf_page": 4,
+        "source_id": "PCR-04",
+        "source_sha256": "c879c63b5b51e349c36a4e2a21837d0d7e5dfba11705256b83bcafd3c81325f5"
+      },
+      "classification": "declaration",
+      "effective_from": "2024-01-01",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [],
+      "history": null,
+      "id": "grouped-package-unit-price",
+      "ledger_id": "grouped-package-unit-price",
+      "open_question": "Confirm consolidated scope, evidence sufficiency, and sector interactions before decision use.",
+      "parallel_regimes": [
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Relevant package surfaces and verified inspection context"
+      ],
+      "requirement": "Provided also that declaration of unit sale price is not required for a combination package or a group package or a multi-piece package, under these rules or under any other law for the time being in force.",
+      "rule": null,
+      "scope": "grouped-package",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "BOUNDED",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "c879c63b5b51e349c36a4e2a21837d0d7e5dfba11705256b83bcafd3c81325f5"
+      }
+    },
+    {
+      "audit_code": "S",
+      "bounded_rule": null,
+      "citation": {
+        "clause": "Rule 6(1)(a), opening text",
+        "official_url": "https://consumeraffairs.gov.in/public/upload/files/8_1732871406.pdf",
+        "pdf_page": 42,
+        "source_id": "PCR-29",
+        "source_sha256": "48cd6acdb5475709631b741d71b2948d45713e7e8758ce531c19948a7e31f890"
+      },
+      "classification": "declaration",
+      "effective_from": "2011-04-01",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [
+        "MANUFACTURER"
+      ],
+      "history": null,
+      "id": "retail-party",
+      "ledger_id": "retail-party",
+      "open_question": "Reconcile explanations, commodity exceptions and electronic-product QR amendments.",
+      "parallel_regimes": [
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Relevant package surfaces and verified inspection context"
+      ],
+      "requirement": "the name and address of the manufacturer, or where the manufacturer is not the packer, the name and address of the manufacturer and packer and for any imported package the name and address of the importer shall be mentioned",
+      "rule": null,
+      "scope": "retail",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "NONE",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "48cd6acdb5475709631b741d71b2948d45713e7e8758ce531c19948a7e31f890"
+      }
+    },
+    {
+      "audit_code": "E",
+      "bounded_rule": {
+        "checks": {
+          "each-product": {
+            "when": [
+              "multiple_products",
+              {
+                "from_date": [
+                  "2023-06-23",
+                  {
+                    "when": [
+                      "electronic_product",
+                      {
+                        "any": [
+                          "printed_each_product_name_and_quantity",
+                          {
+                            "all": [
+                              "printed_scan_instruction",
+                              "qr_each_product_name_and_quantity"
+                            ]
+                          }
+                        ]
+                      },
+                      "printed_each_product_name_and_quantity"
+                    ]
+                  },
+                  "printed_each_product_name_and_quantity"
+                ]
+              },
+              null
+            ]
+          },
+          "generic-name": {
+            "from_date": [
+              "2023-06-23",
+              {
+                "when": [
+                  "electronic_product",
+                  {
+                    "any": [
+                      "printed_generic_name",
+                      {
+                        "all": [
+                          "printed_scan_instruction",
+                          "qr_generic_name"
+                        ]
+                      }
+                    ]
+                  },
+                  "printed_generic_name"
+                ]
+              },
+              "printed_generic_name"
+            ]
+          }
+        },
+        "date_basis": "pcr_retail_event",
+        "effect": "requirement",
+        "scope": {
+          "chapter_ii_applies": true
+        },
+        "track": "package"
+      },
+      "citation": {
+        "clause": "Rule 6(1)(b)",
+        "official_url": "https://consumeraffairs.gov.in/public/upload/files/8_1732871406.pdf",
+        "pdf_page": 43,
+        "source_id": "PCR-29",
+        "source_sha256": "48cd6acdb5475709631b741d71b2948d45713e7e8758ce531c19948a7e31f890"
+      },
+      "classification": "declaration",
+      "companion_citations": "PCR-08 pp. 2–3, Rule 6(1)(b) electronic proviso",
+      "effective_from": "2011-04-01",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [
+        "PRODUCT_NAME"
+      ],
+      "history": null,
+      "id": "retail-product-name",
+      "ledger_id": "retail-product-name",
+      "open_question": "Review the electronic-product QR alternative.",
+      "parallel_regimes": [
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Relevant package surfaces and verified inspection context"
+      ],
+      "requirement": "The common or generic names of the commodity contained in the package and in case of packages with more than one product, the name and number or quantity of each product shall be mentioned on the package.",
+      "rule": null,
+      "scope": "retail",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "BOUNDED",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "48cd6acdb5475709631b741d71b2948d45713e7e8758ce531c19948a7e31f890"
+      }
+    },
+    {
+      "audit_code": "S",
+      "bounded_rule": null,
+      "citation": {
+        "clause": "Rule 6(1)(c)",
+        "official_url": "https://consumeraffairs.gov.in/public/upload/files/8_1732871406.pdf",
+        "pdf_page": 43,
+        "source_id": "PCR-29",
+        "source_sha256": "48cd6acdb5475709631b741d71b2948d45713e7e8758ce531c19948a7e31f890"
+      },
+      "classification": "declaration",
+      "effective_from": "2011-04-01",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [
+        "NET_QUANTITY"
+      ],
+      "history": null,
+      "id": "retail-quantity",
+      "ledger_id": "retail-quantity",
+      "open_question": "Determine the correct unit/category and any commodity-specific measurement procedure.",
+      "parallel_regimes": [
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Relevant package surfaces and verified inspection context"
+      ],
+      "requirement": "The net quantity, in terms of the standard unit of weight or measure, of the commodity contained in the package or where the commodity is packed or sold by number, the number of the commodity contained in the package shall be mentioned.",
+      "rule": null,
+      "scope": "retail",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "NONE",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "48cd6acdb5475709631b741d71b2948d45713e7e8758ce531c19948a7e31f890"
+      }
+    },
+    {
+      "audit_code": "H",
+      "bounded_rule": null,
+      "citation": {
+        "clause": "Rule 6(1)(d), opening text",
+        "official_url": "https://consumeraffairs.gov.in/public/upload/files/8_1732871406.pdf",
+        "pdf_page": 43,
+        "source_id": "PCR-29",
+        "source_sha256": "48cd6acdb5475709631b741d71b2948d45713e7e8758ce531c19948a7e31f890"
+      },
+      "classification": "declaration",
+      "effective_from": "2011-04-01",
+      "effective_to_exclusive": "2024-01-01",
+      "exemption_scope": null,
+      "fields": [
+        "MANUFACTURING_DATE"
+      ],
+      "history": {
+        "basis": "pcr_retail_event",
+        "track": "historical"
+      },
+      "id": "original-retail-date",
+      "ledger_id": "original-retail-date",
+      "open_question": "Reconcile subsequent amendments and food, seeds and cosmetics interactions. This text alone does not require expiry.",
+      "parallel_regimes": [
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Relevant package surfaces and verified inspection context"
+      ],
+      "requirement": "The month and year in which the commodity is manufactured or pre-packed or imported shall be mentioned in the package:",
+      "rule": null,
+      "scope": "retail",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "NONE",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "48cd6acdb5475709631b741d71b2948d45713e7e8758ce531c19948a7e31f890"
+      }
+    },
+    {
+      "audit_code": "S",
+      "bounded_rule": null,
+      "citation": {
+        "clause": "Rule 6(1)(e), opening text",
+        "official_url": "https://consumeraffairs.gov.in/public/upload/files/8_1732871406.pdf",
+        "pdf_page": 44,
+        "source_id": "PCR-29",
+        "source_sha256": "48cd6acdb5475709631b741d71b2948d45713e7e8758ce531c19948a7e31f890"
+      },
+      "classification": "declaration",
+      "effective_from": "2011-04-01",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [
+        "MRP"
+      ],
+      "history": null,
+      "id": "retail-price",
+      "ledger_id": "retail-price",
+      "open_question": "Reconcile state excise provisions, original exemptions, and later price-related amendments.",
+      "parallel_regimes": [
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Relevant package surfaces and verified inspection context"
+      ],
+      "requirement": "the retail sale price of the package;",
+      "rule": null,
+      "scope": "retail",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "NONE",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "48cd6acdb5475709631b741d71b2948d45713e7e8758ce531c19948a7e31f890"
+      }
+    },
+    {
+      "audit_code": "S",
+      "bounded_rule": null,
+      "citation": {
+        "clause": "Rule 6(1)(a), importer clause",
+        "official_url": "https://consumeraffairs.gov.in/public/upload/files/8_1732871406.pdf",
+        "pdf_page": 42,
+        "source_id": "PCR-29",
+        "source_sha256": "48cd6acdb5475709631b741d71b2948d45713e7e8758ce531c19948a7e31f890"
+      },
+      "classification": "declaration",
+      "effective_from": "2011-04-01",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [
+        "IMPORTER"
+      ],
+      "history": null,
+      "id": "retail-importer",
+      "ledger_id": "retail-importer",
+      "open_question": "Verify import status, party role, retail scope, food-law interaction and electronic-product QR alternatives.",
+      "parallel_regimes": [
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Relevant package surfaces and verified inspection context"
+      ],
+      "requirement": "for any imported package the name and address of the importer shall be mentioned",
+      "rule": null,
+      "scope": "imported-retail",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "NONE",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "48cd6acdb5475709631b741d71b2948d45713e7e8758ce531c19948a7e31f890"
+      }
+    },
+    {
+      "audit_code": "E",
+      "bounded_rule": {
+        "checks": {
+          "origin": "printed_origin_manufacture_or_assembly"
+        },
+        "date_basis": "pcr_retail_event",
+        "effect": "requirement",
+        "scope": {
+          "chapter_ii_applies": true,
+          "imported": true
+        },
+        "track": "package"
+      },
+      "citation": {
+        "clause": "Rule 6(1)(aa)",
+        "official_url": "https://consumeraffairs.gov.in/public/upload/files/8(xii)_0_1732871346.pdf",
+        "pdf_page": 10,
+        "source_id": "PCR-27",
+        "source_sha256": "eabd56ec42d156f9ad3f9e246dbf154a15e03320b29f4755fc9215d6e1137d28"
+      },
+      "classification": "declaration",
+      "effective_from": "2018-01-01",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [
+        "COUNTRY_OF_ORIGIN"
+      ],
+      "history": null,
+      "id": "retail-origin",
+      "ledger_id": "retail-origin",
+      "open_question": "A manufacturer address alone does not establish origin. Verify the printed declaration and retail applicability.",
+      "parallel_regimes": [
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Relevant package surfaces and verified inspection context"
+      ],
+      "requirement": "The name of the country of origin or manufacture or assembly in case of imported products shall be mentioned on the package",
+      "rule": null,
+      "scope": "imported-retail",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "BOUNDED",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "eabd56ec42d156f9ad3f9e246dbf154a15e03320b29f4755fc9215d6e1137d28"
+      }
+    },
+    {
+      "audit_code": "R",
+      "bounded_rule": {
+        "checks": {
+          "explicit-date": {
+            "any": [
+              "printed_best_before_full_date",
+              "printed_use_by_full_date"
+            ]
+          },
+          "parallel-requirement": "separate_law_has_date_requirement"
+        },
+        "date_basis": "pcr_retail_event",
+        "effect": "requirement",
+        "scope": {
+          "chapter_ii_applies": true,
+          "food": true
+        },
+        "track": "package"
+      },
+      "citation": {
+        "clause": "Rule 6(1)(da), opening text and proviso",
+        "official_url": "https://consumeraffairs.gov.in/public/upload/files/8(xii)_0_1732871346.pdf",
+        "pdf_page": 10,
+        "source_id": "PCR-27",
+        "source_sha256": "eabd56ec42d156f9ad3f9e246dbf154a15e03320b29f4755fc9215d6e1137d28"
+      },
+      "classification": "declaration",
+      "effective_from": "2018-01-01",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [
+        "EXPIRY_DATE"
+      ],
+      "history": null,
+      "id": "retail-perishable-date",
+      "ledger_id": "retail-perishable-date",
+      "open_question": "Confirm whether the commodity may become unfit and whether a separate law provides the requirement. Best before, use by, and expiry must be interpreted from the label and governing law.",
+      "parallel_regimes": [
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Relevant package surfaces and verified inspection context"
+      ],
+      "requirement": "If a package contains a commodity which may become unfit for human consumption after a period of time, the ‘best before or use by the date, month and year’ shall also be mentioned on the label: Provided that nothing in this clause shall apply if a provision in this regard is made in any other law.",
+      "rule": null,
+      "scope": "retail",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "BOUNDED",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "eabd56ec42d156f9ad3f9e246dbf154a15e03320b29f4755fc9215d6e1137d28"
+      }
+    },
+    {
+      "audit_code": "S",
+      "bounded_rule": null,
+      "citation": {
+        "clause": "Rule 6(2), original text",
+        "official_url": "https://consumeraffairs.gov.in/public/upload/files/8_1732871406.pdf",
+        "pdf_page": 46,
+        "source_id": "PCR-29",
+        "source_sha256": "48cd6acdb5475709631b741d71b2948d45713e7e8758ce531c19948a7e31f890"
+      },
+      "classification": "declaration",
+      "effective_from": "2011-04-01",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [
+        "CONSUMER_CARE"
+      ],
+      "history": null,
+      "id": "retail-contact",
+      "ledger_id": "retail-contact",
+      "open_question": "Confirm the current clause, electronic-product proviso and that this is a complaints contact rather than a manufacturer phone number.",
+      "parallel_regimes": [
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Relevant package surfaces and verified inspection context"
+      ],
+      "requirement": "Every package shall bear the name, address, telephone number, E-mail address, if available, of the person who can be or the office which can be, contacted, in case of consumer complaints.",
+      "rule": null,
+      "scope": "retail",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "NONE",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "48cd6acdb5475709631b741d71b2948d45713e7e8758ce531c19948a7e31f890"
+      }
+    },
+    {
+      "audit_code": "S",
+      "bounded_rule": null,
+      "citation": {
+        "clause": "G.S.R. 779(E), paragraph 5(i), amending Rule 6(1)(d)",
+        "official_url": "https://consumeraffairs.gov.in/public/upload/files/230946_1732871433.pdf",
+        "pdf_page": 3,
+        "source_id": "PCR-13",
+        "source_sha256": "2c4438340d2455a4fc7462ebe0d1dee8071073af5d77de0212bb090905be17d9"
+      },
+      "classification": "declaration",
+      "effective_from": "2024-01-01",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [
+        "MANUFACTURING_DATE"
+      ],
+      "history": null,
+      "id": "retail-manufacture-amendment",
+      "ledger_id": "retail-manufacture-amendment",
+      "open_question": "Review commencement extensions, commodity provisos and the electronics/warranty amendments from 1 April 2024.",
+      "parallel_regimes": [
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Relevant package surfaces and verified inspection context"
+      ],
+      "requirement": "in clause (d), the words, “or pre-packed or imported” shall be omitted;",
+      "rule": null,
+      "scope": "retail",
+      "supersedes": "original-retail-date",
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "NONE",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "2c4438340d2455a4fc7462ebe0d1dee8071073af5d77de0212bb090905be17d9"
+      }
+    },
+    {
+      "audit_code": "R",
+      "bounded_rule": {
+        "checks": {
+          "direct-supply": {
+            "when": [
+              "institutional_or_industrial_buyer",
+              "document_direct_supply",
+              null
+            ]
+          },
+          "named-bag-boundary": {
+            "when": [
+              "qualified_named_bag",
+              {
+                "at_most": [
+                  "net_content",
+                  "g",
+                  50000
+                ]
+              },
+              null
+            ]
+          },
+          "within-general-threshold": {
+            "any": [
+              {
+                "at_most": [
+                  "net_content",
+                  "g",
+                  25000
+                ]
+              },
+              {
+                "at_most": [
+                  "net_content",
+                  "ml",
+                  25000
+                ]
+              }
+            ]
+          }
+        },
+        "date_basis": "pcr_retail_event",
+        "effect": "requirement",
+        "scope": {},
+        "track": "package"
+      },
+      "citation": {
+        "clause": "Rule 3(a)–(c)",
+        "official_url": "https://consumeraffairs.gov.in/public/upload/files/8(xii)_0_1732871346.pdf",
+        "pdf_page": 9,
+        "source_id": "PCR-27",
+        "source_sha256": "eabd56ec42d156f9ad3f9e246dbf154a15e03320b29f4755fc9215d6e1137d28"
+      },
+      "classification": "chapter_exclusion",
+      "effective_from": "2018-01-01",
+      "effective_to_exclusive": null,
+      "exemption_scope": "Chapter II only. Resolve overlap of paragraphs (a) and (b) and later changes before use.",
+      "fields": [],
+      "history": null,
+      "id": "chapter-ii-exclusions-2017",
+      "ledger_id": "chapter-ii-exclusions-2017",
+      "open_question": "Confirm consolidated scope, evidence sufficiency, and sector interactions before decision use.",
+      "parallel_regimes": [
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Actual quantity and unit",
+        "Commodity, package and purchaser status"
+      ],
+      "requirement": "The provisions of this chapter shall not apply to- (a) packages of commodities containing quantity of more than 25 kilogram or 25 litre; (b) cement, fertilizer and agricultural farm produce sold in bags above 50 kilogram; and (c) packaged commodities meant for industrial consumers or institutional consumers.",
+      "rule": null,
+      "scope": "Chapter II retail scope",
+      "supersedes": "original-chapter-ii-exclusions",
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "BOUNDED",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "eabd56ec42d156f9ad3f9e246dbf154a15e03320b29f4755fc9215d6e1137d28"
+      }
+    },
+    {
+      "audit_code": "S",
+      "bounded_rule": null,
+      "citation": {
+        "clause": "Rule 6(1)(a), Explanation III",
+        "official_url": "https://consumeraffairs.gov.in/public/upload/files/8(xii)_0_1732871346.pdf",
+        "pdf_page": 10,
+        "source_id": "PCR-27",
+        "source_sha256": "eabd56ec42d156f9ad3f9e246dbf154a15e03320b29f4755fc9215d6e1137d28"
+      },
+      "classification": "partial_exception",
+      "effective_from": "2018-01-01",
+      "effective_to_exclusive": null,
+      "exemption_scope": "Clause (a) only. Food safety law continues to apply.",
+      "fields": [],
+      "history": null,
+      "id": "food-party-explanation",
+      "ledger_id": "food-party-explanation",
+      "open_question": "Confirm consolidated scope, evidence sufficiency, and sector interactions before decision use.",
+      "parallel_regimes": [
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Confirmed food classification and applicable FSSAI label"
+      ],
+      "requirement": "Explanation III. - In respect of packages containing food articles, the provisions of this clause shall not apply, but the provisions of, and the requirements specified in the Food Safety and Standards Act, 2006 (34 of 2006) and the rules made thereunder shall apply;",
+      "rule": null,
+      "scope": "food",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "NONE",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "eabd56ec42d156f9ad3f9e246dbf154a15e03320b29f4755fc9215d6e1137d28"
+      }
+    },
+    {
+      "audit_code": "E",
+      "bounded_rule": {
+        "checks": {
+          "outer-coverage": "outer_pcr_declarations_complete",
+          "unit-sale": "inner_units_not_sold_separately"
+        },
+        "date_basis": "pcr_retail_event",
+        "effect": "exemption",
+        "scope": {
+          "chapter_ii_applies": true,
+          "nested_package": true
+        },
+        "track": "package"
+      },
+      "citation": {
+        "clause": "Rule 9(3), proviso",
+        "official_url": "https://consumeraffairs.gov.in/public/upload/files/8(xii)_0_1732871346.pdf",
+        "pdf_page": 12,
+        "source_id": "PCR-27",
+        "source_sha256": "eabd56ec42d156f9ad3f9e246dbf154a15e03320b29f4755fc9215d6e1137d28"
+      },
+      "classification": "partial_exception",
+      "effective_from": "2018-01-01",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [],
+      "history": null,
+      "id": "outer-inner-declarations",
+      "ledger_id": "outer-inner-declarations",
+      "open_question": "Confirm consolidated scope, evidence sufficiency, and sector interactions before decision use.",
+      "parallel_regimes": [
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "All applicable declarations on outer package"
+      ],
+      "requirement": "Provided that no such declarations on the inner package is required, if the outer package contains all declarations required under these rules.",
+      "rule": null,
+      "scope": "outer and inner packages",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "BOUNDED",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "eabd56ec42d156f9ad3f9e246dbf154a15e03320b29f4755fc9215d6e1137d28"
+      }
+    },
+    {
+      "audit_code": "S",
+      "bounded_rule": null,
+      "citation": {
+        "clause": "Rule 26(c) and (d)",
+        "official_url": "https://consumeraffairs.gov.in/public/upload/files/8(xii)_0_1732871346.pdf",
+        "pdf_page": 13,
+        "source_id": "PCR-27",
+        "source_sha256": "eabd56ec42d156f9ad3f9e246dbf154a15e03320b29f4755fc9215d6e1137d28"
+      },
+      "classification": "regime_exception",
+      "effective_from": "2018-01-01",
+      "effective_to_exclusive": null,
+      "exemption_scope": "Medical devices declared as drugs excluded from this exception.",
+      "fields": [],
+      "history": null,
+      "id": "dpco-formulations",
+      "ledger_id": "dpco-formulations",
+      "open_question": "Confirm consolidated scope, evidence sufficiency, and sector interactions before decision use.",
+      "parallel_regimes": [
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Verified DPCO schedule or formulation coverage and device status"
+      ],
+      "requirement": "it contains scheduled formulations and non-scheduled formulations covered under the Drugs (Price Control) Order, 2013 made under section 3 of the Essential Commodities Act, 1955 (10 of 1955): Provided that no exemption shall be applicable to medical devices declared as drugs.”. (ii) clause (d) shall be omitted.",
+      "rule": null,
+      "scope": "DPCO formulations and medical devices",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "NONE",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "eabd56ec42d156f9ad3f9e246dbf154a15e03320b29f4755fc9215d6e1137d28"
+      }
+    },
+    {
+      "audit_code": "E",
+      "bounded_rule": {
+        "checks": {
+          "carve-out": true
+        },
+        "date_basis": "pcr_retail_event",
+        "effect": "carve_out",
+        "scope": {
+          "pan_masala": true
+        },
+        "track": "package"
+      },
+      "citation": {
+        "clause": "Rule 26(a), second proviso",
+        "official_url": "https://consumeraffairs.gov.in/public/upload/files/2nd%20PCR%20Pan%20Masala_1764736734.pdf",
+        "pdf_page": 2,
+        "source_id": "PCR-16",
+        "source_sha256": "167895c9fce5472ecfa843e93fac4a7dfd8b715f9f9a9c31c788bdd8df3ebc6e"
+      },
+      "classification": "exception_to_exemption",
+      "effective_from": "2026-02-01",
+      "effective_to_exclusive": null,
+      "exemption_scope": "Removes clause (a) treatment only. Other PCR clauses and FSSAI packaging rules are separate.",
+      "fields": [],
+      "history": null,
+      "id": "pan-masala-small-pack",
+      "ledger_id": "pan-masala-small-pack",
+      "open_question": "Confirm consolidated scope, evidence sufficiency, and sector interactions before decision use.",
+      "parallel_regimes": [
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Verified commodity classification and actual net quantity"
+      ],
+      "requirement": "Provided further that the provisions of this clause shall not apply to pan masala.",
+      "rule": null,
+      "scope": "pan masala",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "BOUNDED",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "167895c9fce5472ecfa843e93fac4a7dfd8b715f9f9a9c31c788bdd8df3ebc6e"
+      }
+    },
+    {
+      "audit_code": "S",
+      "bounded_rule": null,
+      "citation": {
+        "clause": "Schedule I, paragraph (3)",
+        "official_url": "https://egazette.gov.in/WriteReadData/2026/277816.pdf",
+        "pdf_page": 4,
+        "source_id": "FSSAI-MILK-2026",
+        "source_sha256": "a2148db8da75e68f66065510bcbd7d17e48a82256f8d58689ecec6a35d2c737b"
+      },
+      "classification": "declaration",
+      "effective_from": "2028-07-01",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [],
+      "history": null,
+      "id": "milk-logo-2028",
+      "ledger_id": "milk-logo-2028",
+      "open_question": "Check controlling transaction date and transition by lot. Logo and size table require separate evidence.",
+      "parallel_regimes": [
+        "FSSAI"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Confirmed FSSAI classification",
+        "Principal display panel photo and measured panel area",
+        "Logo size and color"
+      ],
+      "requirement": "All milk and milk products, including composite milk products, as per sub-clause (a) of clause (5) of sub-regulation 2.1.1 under regulation 2.1 of Food Safety and Standards (Food Products Standards and Food Additives) Regulations, 2011 shall carry the logo as specified below:",
+      "rule": null,
+      "scope": "milk and milk products",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "NONE",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "a2148db8da75e68f66065510bcbd7d17e48a82256f8d58689ecec6a35d2c737b"
+      }
+    },
+    {
+      "audit_code": "R",
+      "bounded_rule": {
+        "checks": {
+          "plastic-identified": "document_plastic_material_identified"
+        },
+        "date_basis": "food_labelling_event",
+        "effect": "requirement",
+        "scope": {
+          "pan_masala": true
+        },
+        "track": "package"
+      },
+      "citation": {
+        "clause": "Schedule IV, serial no. 11",
+        "official_url": "https://egazette.gov.in/WriteReadData/2026/275349.pdf",
+        "pdf_page": 3,
+        "source_id": "FSSAI-PAN-2026",
+        "source_sha256": "cc2ce364f7255436258b73c7467f2906a63f43e17227fa762ab0b1ece4ab3080"
+      },
+      "classification": "packaging_material",
+      "effective_from": "2026-08-10",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [],
+      "history": null,
+      "id": "pan-masala-material",
+      "ledger_id": "pan-masala-material",
+      "open_question": "Resolve legal effect of the suggestive materials table separately from the express cross-reference.",
+      "parallel_regimes": [
+        "FSSAI"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Package material specification and independent Plastics Rules source"
+      ],
+      "requirement": "The provisions of clauses (f) and (i) of sub-rule 1 of rule 4 of the Plastic Waste Management Rules, 2016, made under the Environment Protection Act, 1986 (29 of 1986) shall also apply.",
+      "rule": null,
+      "scope": "pan masala",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "BOUNDED",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "cc2ce364f7255436258b73c7467f2906a63f43e17227fa762ab0b1ece4ab3080"
+      }
+    },
+    {
+      "audit_code": "INHERITED_EXECUTABLE",
+      "bounded_rule": null,
+      "citation": {
+        "clause": "Rule 34(2)(a), first and second provisos",
+        "official_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2022/cos_rules/Cosmetics%20Rules%202020.pdf",
+        "pdf_page": 22,
+        "source_id": "COS-2020",
+        "source_sha256": "baf622fd41acd2bd42333ceba332362a9223c60b32cb8544ad408b5ae57e6e0f"
+      },
+      "classification": "partial_exception",
+      "effective_from": "2020-12-15",
+      "effective_to_exclusive": null,
+      "exemption_scope": "Only Rule 34(2)(a) batch marking for qualifying non-soap fixtures. The soap substitution and any parallel rule remain separate.",
+      "fields": [],
+      "history": null,
+      "id": "cosmetic-batch-small",
+      "ledger_id": "cosmetic-batch-small",
+      "open_question": "Confirm consolidated scope, evidence sufficiency, and sector interactions before decision use.",
+      "parallel_regimes": [
+        "PCR",
+        "Cosmetics"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Verified physical form and net content",
+        "Inner/outer labels and soap manufacture date where applicable"
+      ],
+      "requirement": "Provided that this clause shall not apply to any cosmetic containing 10 grams or less if the cosmetic is in solid or semi-solid state and 25 milliliters or less if the cosmetic is in a liquid state:",
+      "rule": {
+        "date_basis": "cosmetic_supply_event",
+        "effective_from": "2020-12-15",
+        "effective_to_exclusive": null,
+        "quantity_exemption": {
+          "liquid": {
+            "maximum": 25,
+            "unit": "ml"
+          },
+          "semi-solid": {
+            "maximum": 10,
+            "unit": "g"
+          },
+          "solid": {
+            "maximum": 10,
+            "unit": "g"
+          }
+        },
+        "review_preconditions": [
+          "operative_cosmetic_rule34_confirmed",
+          "non_soap_cosmetic"
+        ],
+        "scope": {
+          "cosmetic": true
+        }
+      },
+      "scope": "cosmetics",
+      "supersedes": null,
+      "test_fixture": "apps/backend/tests/test_phase10d_rulebook.py",
+      "verification": {
+        "candidate_predicate": "BOUNDED",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "baf622fd41acd2bd42333ceba332362a9223c60b32cb8544ad408b5ae57e6e0f"
+      }
+    },
+    {
+      "audit_code": "E",
+      "bounded_rule": {
+        "checks": {
+          "importer-address": {
+            "same": [
+              "printed_importer_address",
+              "certificate_importer_address"
+            ]
+          },
+          "importer-name": {
+            "same": [
+              "printed_importer_name",
+              "certificate_importer_name"
+            ]
+          },
+          "number": {
+            "same": [
+              "printed_registration_number",
+              "certificate_registration_number"
+            ]
+          },
+          "prefix": {
+            "one_of": [
+              "printed_registration_prefix",
+              [
+                "RC",
+                "RC No",
+                "Reg. Cert. No"
+              ]
+            ]
+          }
+        },
+        "date_basis": "cosmetic_supply_event",
+        "effect": "requirement",
+        "scope": {
+          "cosmetic": true,
+          "cosmetic_unit_pack": true,
+          "imported": true,
+          "marketed_in_india": true
+        },
+        "track": "package"
+      },
+      "citation": {
+        "clause": "Rule 34(5)",
+        "official_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2022/cos_rules/Cosmetics%20Rules%202020.pdf",
+        "pdf_page": 23,
+        "source_id": "COS-2020",
+        "source_sha256": "baf622fd41acd2bd42333ceba332362a9223c60b32cb8544ad408b5ae57e6e0f"
+      },
+      "classification": "declaration",
+      "effective_from": "2020-12-15",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [
+        "IMPORTER"
+      ],
+      "history": null,
+      "id": "cosmetic-import-registration",
+      "ledger_id": "cosmetic-import-registration",
+      "open_question": "Confirm consolidated scope, evidence sufficiency, and sector interactions before decision use.",
+      "parallel_regimes": [
+        "PCR",
+        "Cosmetics"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Unit pack and import registration record"
+      ],
+      "requirement": "In the case of imported cosmetics to be marketed in India, import registration certificate number shall be mentioned on the label of unit pack preceded by letter \"RC\" or \"RC No\" or \"Reg. Cert. No\" along with name and address of the importer;",
+      "rule": null,
+      "scope": "imported cosmetics for India",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "BOUNDED",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "baf622fd41acd2bd42333ceba332362a9223c60b32cb8544ad408b5ae57e6e0f"
+      }
+    },
+    {
+      "audit_code": "INHERITED_EXECUTABLE",
+      "bounded_rule": null,
+      "citation": {
+        "clause": "Rule 34(7), proviso",
+        "official_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2022/cos_rules/Cosmetics%20Rules%202020.pdf",
+        "pdf_page": 23,
+        "source_id": "COS-2020",
+        "source_sha256": "baf622fd41acd2bd42333ceba332362a9223c60b32cb8544ad408b5ae57e6e0f"
+      },
+      "classification": "partial_exception",
+      "effective_from": "2020-12-15",
+      "effective_to_exclusive": null,
+      "exemption_scope": "Only the Cosmetics Rule 34(7) ingredients statement. PCR and other COS duties remain.",
+      "fields": [],
+      "history": null,
+      "id": "cosmetic-ingredient-small",
+      "ledger_id": "cosmetic-ingredient-small",
+      "open_question": "Confirm consolidated scope, evidence sufficiency, and sector interactions before decision use.",
+      "parallel_regimes": [
+        "PCR",
+        "Cosmetics"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Verified form and net content",
+        "Complete label"
+      ],
+      "requirement": "Provided that this statement need not appear for packs of less than or equal to 60 ml of liquid and 30 gm of solid and semi-solids.",
+      "rule": {
+        "date_basis": "cosmetic_supply_event",
+        "effective_from": "2020-12-15",
+        "effective_to_exclusive": null,
+        "quantity_exemption": {
+          "liquid": {
+            "maximum": 60,
+            "unit": "ml"
+          },
+          "semi-solid": {
+            "maximum": 30,
+            "unit": "g"
+          },
+          "solid": {
+            "maximum": 30,
+            "unit": "g"
+          }
+        },
+        "review_preconditions": [
+          "operative_cosmetic_rule34_confirmed"
+        ],
+        "scope": {
+          "cosmetic": true
+        }
+      },
+      "scope": "cosmetics",
+      "supersedes": null,
+      "test_fixture": "apps/backend/tests/test_phase10d_rulebook.py",
+      "verification": {
+        "candidate_predicate": "BOUNDED",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "baf622fd41acd2bd42333ceba332362a9223c60b32cb8544ad408b5ae57e6e0f"
+      }
+    },
+    {
+      "audit_code": "H",
+      "bounded_rule": null,
+      "citation": {
+        "clause": "Schedule, serial no. 66",
+        "official_url": "https://egazette.gov.in/WriteReadData/2026/271642.pdf",
+        "pdf_page": 145,
+        "source_id": "JAN-2026",
+        "source_sha256": "d38327aac56a1dd06d44caed79eba8c328c82d981f9060edb6f8232176fb3ea6"
+      },
+      "classification": "procedure",
+      "effective_from": "2026-05-01",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [],
+      "history": {
+        "basis": "enforcement_event",
+        "track": "administrative"
+      },
+      "id": "jan-legal-metrology-enforcement",
+      "ledger_id": "jan-legal-metrology-enforcement",
+      "open_question": "Which entry 66 procedure applies to the historical event? Obtain the consolidated Act and implementing procedures. Commencement verified by S.O. 2103(E) p. 2.",
+      "parallel_regimes": [
+        "Legal Metrology Act"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Gazetted appointed date and provision-specific enforcement context"
+      ],
+      "requirement": "“(ea) “improvement notice” means an improvement notice issued under this Act;’.",
+      "rule": null,
+      "scope": "enforcement procedure",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "NONE",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "d38327aac56a1dd06d44caed79eba8c328c82d981f9060edb6f8232176fb3ea6"
+      }
+    },
+    {
+      "audit_code": "H",
+      "bounded_rule": null,
+      "citation": {
+        "clause": "Rule 3(a)–(b)",
+        "official_url": "https://consumeraffairs.gov.in/public/upload/files/8_1732871406.pdf",
+        "pdf_page": 41,
+        "source_id": "PCR-29",
+        "source_sha256": "48cd6acdb5475709631b741d71b2948d45713e7e8758ce531c19948a7e31f890"
+      },
+      "classification": "chapter_exclusion",
+      "effective_from": "2011-04-01",
+      "effective_to_exclusive": "2018-01-01",
+      "exemption_scope": "Reconcile the intervening Rule 3 Explanation amendment and separate Rule 26 provisions.",
+      "fields": [],
+      "history": {
+        "basis": "pcr_retail_event",
+        "track": "historical"
+      },
+      "id": "original-chapter-ii-exclusions",
+      "ledger_id": "original-chapter-ii-exclusions",
+      "open_question": "Reconcile the intervening Rule 3 Explanation amendment and separate Rule 26 provisions.",
+      "parallel_regimes": [
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Actual net quantity, commodity, purchaser and package type"
+      ],
+      "requirement": "The provisions of this Chapter shall not apply to,- (a) packages of commodities containing quantity of more than 25 kg or 25 litre excluding cement and fertilizer sold in bags up to 50 kg; and (b) packaged commodities meant for industrial consumers or institutional consumers.",
+      "rule": null,
+      "scope": "historical Chapter II",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "NONE",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "48cd6acdb5475709631b741d71b2948d45713e7e8758ce531c19948a7e31f890"
+      }
+    },
+    {
+      "audit_code": "H",
+      "bounded_rule": null,
+      "citation": {
+        "clause": "Rule 26(a)",
+        "official_url": "https://consumeraffairs.gov.in/public/upload/files/8_1732871406.pdf",
+        "pdf_page": 68,
+        "source_id": "PCR-29",
+        "source_sha256": "48cd6acdb5475709631b741d71b2948d45713e7e8758ce531c19948a7e31f890"
+      },
+      "classification": "regime_exception",
+      "effective_from": "2011-04-01",
+      "effective_to_exclusive": null,
+      "exemption_scope": "The original MRP/net-quantity proviso was omitted in PCR-19 and the correction chain requires review. Verify exact boundary, later tobacco and pan masala carve-outs, and sector obligations.",
+      "fields": [],
+      "history": {
+        "basis": "pcr_retail_event",
+        "note": "Original wording snapshot. Later provisos and end date require review.",
+        "track": "historical"
+      },
+      "id": "historic-small-package",
+      "ledger_id": "historic-small-package",
+      "open_question": "The original MRP/net-quantity proviso was omitted in PCR-19 and the correction chain requires review. Verify exact boundary, later tobacco and pan masala carve-outs, and sector obligations.",
+      "parallel_regimes": [
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Net content, sale basis and commodity classification"
+      ],
+      "requirement": "The net weight or measure of the commodity is ten gram or ten millilitre or less, if sold by weight or measure.",
+      "rule": null,
+      "scope": "small packages sold by weight or measure",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "NONE",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "48cd6acdb5475709631b741d71b2948d45713e7e8758ce531c19948a7e31f890"
+      }
+    },
+    {
+      "audit_code": "R",
+      "bounded_rule": {
+        "checks": {
+          "named-venues": {
+            "any": [
+              "packed_by_restaurant",
+              "packed_by_hotel"
+            ]
+          }
+        },
+        "date_basis": "pcr_retail_event",
+        "effect": "requirement",
+        "scope": {
+          "fast_food": true
+        },
+        "track": "package"
+      },
+      "citation": {
+        "clause": "Rule 26(b)",
+        "official_url": "https://consumeraffairs.gov.in/public/upload/files/8_1732871406.pdf",
+        "pdf_page": 68,
+        "source_id": "PCR-29",
+        "source_sha256": "48cd6acdb5475709631b741d71b2948d45713e7e8758ce531c19948a7e31f890"
+      },
+      "classification": "regime_exception",
+      "effective_from": "2011-04-01",
+      "effective_to_exclusive": null,
+      "exemption_scope": "Confirm full amendment chain and meaning of similar establishments. FSSAI food obligations still require review.",
+      "fields": [],
+      "history": null,
+      "id": "fast-food-restaurant",
+      "ledger_id": "fast-food-restaurant",
+      "open_question": "Confirm full amendment chain and meaning of similar establishments. FSSAI food obligations still require review.",
+      "parallel_regimes": [
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Identity of packer, packaged commodity and sale context"
+      ],
+      "requirement": "Any package containing fast food items packed by restaurant or hotel and the like.",
+      "rule": null,
+      "scope": "restaurant or similar premises",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "BOUNDED",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "48cd6acdb5475709631b741d71b2948d45713e7e8758ce531c19948a7e31f890"
+      }
+    },
+    {
+      "audit_code": "E",
+      "bounded_rule": {
+        "checks": {
+          "re-entry": {
+            "all": [
+              {
+                "any": [
+                  "manufacturer_or_packer_repacked",
+                  "manufacturer_or_packer_relabelled"
+                ]
+              },
+              "domestic_chapter_ii_declarations_complete"
+            ]
+          }
+        },
+        "date_basis": "pcr_retail_event",
+        "effect": "requirement",
+        "scope": {
+          "export_pack": true,
+          "sold_in_india": true
+        },
+        "track": "package"
+      },
+      "citation": {
+        "clause": "Rule 25",
+        "official_url": "https://consumeraffairs.gov.in/public/upload/files/8_1732871406.pdf",
+        "pdf_page": 67,
+        "source_id": "PCR-29",
+        "source_sha256": "48cd6acdb5475709631b741d71b2948d45713e7e8758ce531c19948a7e31f890"
+      },
+      "classification": "reentry_condition",
+      "effective_from": "2011-04-01",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [],
+      "history": null,
+      "id": "export-domestic-sale",
+      "ledger_id": "export-domestic-sale",
+      "open_question": "Reconcile export documents, later amendments and sector export obligations.",
+      "parallel_regimes": [
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Destination, domestic sale and relabelled surfaces"
+      ],
+      "requirement": "An export package shall not be sold in India unless the manufacturer or packer has re-packed or relabeled the commodity in accordance with the provisions contained in Chapter II.",
+      "rule": null,
+      "scope": "export-designated packages",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "BOUNDED",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "48cd6acdb5475709631b741d71b2948d45713e7e8758ce531c19948a7e31f890"
+      }
+    },
+    {
+      "audit_code": "S",
+      "bounded_rule": null,
+      "citation": {
+        "clause": "Rule 6(1)(e), proviso",
+        "official_url": "https://consumeraffairs.gov.in/public/upload/files/8_1732871406.pdf",
+        "pdf_page": 44,
+        "source_id": "PCR-29",
+        "source_sha256": "48cd6acdb5475709631b741d71b2948d45713e7e8758ce531c19948a7e31f890"
+      },
+      "classification": "state_law_interaction",
+      "effective_from": "2011-04-01",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [
+        "MRP"
+      ],
+      "history": null,
+      "id": "alcohol-price-excise",
+      "ledger_id": "alcohol-price-excise",
+      "open_question": "Resolve manufacture vs sale territory, excise/central price scope and local transitions before applying any exception.",
+      "parallel_regimes": [
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Verified manufacture and sale jurisdictions, excise label approval and operative legislation"
+      ],
+      "requirement": "Provided that for packages containing alcoholic beverages or spirituous liquor, the State Excise Laws and the rules made there under shall be applicable within the State in which it is manufactured and where the state excise laws and rules made there under do not provide for declaration of retail sale price, the provisions of these rules shall apply.",
+      "rule": null,
+      "scope": "alcoholic beverages and spirituous liquor",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "NONE",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "48cd6acdb5475709631b741d71b2948d45713e7e8758ce531c19948a7e31f890"
+      }
+    },
+    {
+      "audit_code": "R",
+      "bounded_rule": {
+        "checks": {
+          "separate-licence": "document_medical_device_class_and_licence"
+        },
+        "date_basis": "pcr_retail_event",
+        "effect": "requirement",
+        "scope": {
+          "medical_device": true
+        },
+        "track": "package"
+      },
+      "citation": {
+        "clause": "Rule 2(h), proviso and Rule 7(2)–(3)",
+        "official_url": "https://consumeraffairs.gov.in/public/upload/files/267107_1761404707.pdf",
+        "pdf_page": 2,
+        "source_id": "PCR-15",
+        "source_sha256": "39753ec4c00f95c35083453b16f2d2beb14a0ca04da68437aae30bedcfa1107c"
+      },
+      "classification": "sector_interaction",
+      "effective_from": "2025-10-24",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [],
+      "history": null,
+      "id": "device-declaration",
+      "ledger_id": "device-declaration",
+      "open_question": "Verify device-specific declarations and Rule 33(2) on p. 3. Do not convert the referral into a blanket exemption.",
+      "parallel_regimes": [
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Device regulatory classification, Medical Devices Rules and package surfaces"
+      ],
+      "requirement": "Provided that for packages containing medical devices, the provisions of the Medical Devices Rules, 2017, shall apply to make declarations;",
+      "rule": null,
+      "scope": "medical devices",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "BOUNDED",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "39753ec4c00f95c35083453b16f2d2beb14a0ca04da68437aae30bedcfa1107c"
+      }
+    },
+    {
+      "audit_code": "E",
+      "bounded_rule": {
+        "checks": {
+          "contents": {
+            "when": [
+              "cosmetic_liquid",
+              {
+                "at_most": [
+                  "net_content",
+                  "ml",
+                  60
+                ]
+              },
+              {
+                "all": [
+                  "cosmetic_solid_or_semisolid",
+                  {
+                    "at_most": [
+                      "net_content",
+                      "g",
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "name": "printed_manufacturer_name",
+          "pin": "printed_manufacture_pin",
+          "principal-place": "printed_principal_place_of_manufacture",
+          "space": "full_address_cannot_fit"
+        },
+        "date_basis": "cosmetic_supply_event",
+        "effect": "exemption",
+        "scope": {
+          "cosmetic": true
+        },
+        "track": "package"
+      },
+      "citation": {
+        "clause": "Rule 34(1)(b), proviso",
+        "official_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2022/cos_rules/Cosmetics%20Rules%202020.pdf",
+        "pdf_page": 22,
+        "source_id": "COS-2020",
+        "source_sha256": "baf622fd41acd2bd42333ceba332362a9223c60b32cb8544ad408b5ae57e6e0f"
+      },
+      "classification": "partial_exception",
+      "effective_from": "2020-12-15",
+      "effective_to_exclusive": null,
+      "exemption_scope": "Address alternative retains identity/place/PIN. Reconcile amended text and PCR scope.",
+      "fields": [
+        "MANUFACTURER"
+      ],
+      "history": null,
+      "id": "cosmetic-place-of-manufacture",
+      "ledger_id": "cosmetic-place-of-manufacture",
+      "open_question": "Address alternative retains identity/place/PIN. Reconcile amended text and PCR scope.",
+      "parallel_regimes": [
+        "PCR",
+        "Cosmetics"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Verified physical form, net content, label space, manufacturer and place"
+      ],
+      "requirement": "Where the address of the manufacturer cannot be given, the name of the manufacturer and his principal place of manufacture shall be given along with pin code.",
+      "rule": null,
+      "scope": "cosmetics, solid/semi-solid up to 30 g or liquid up to 60 ml",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "BOUNDED",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "baf622fd41acd2bd42333ceba332362a9223c60b32cb8544ad408b5ae57e6e0f"
+      }
+    },
+    {
+      "audit_code": "R",
+      "bounded_rule": {
+        "checks": {
+          "express-date": {
+            "any": [
+              "printed_use_before_date",
+              "printed_expiry_month_and_year"
+            ]
+          }
+        },
+        "date_basis": "cosmetic_supply_event",
+        "effect": "requirement",
+        "scope": {
+          "cosmetic": true
+        },
+        "track": "package"
+      },
+      "citation": {
+        "clause": "Rule 34(1)(c)",
+        "official_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2022/cos_rules/Cosmetics%20Rules%202020.pdf",
+        "pdf_page": 22,
+        "source_id": "COS-2020",
+        "source_sha256": "baf622fd41acd2bd42333ceba332362a9223c60b32cb8544ad408b5ae57e6e0f"
+      },
+      "classification": "declaration",
+      "effective_from": "2020-12-15",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [
+        "EXPIRY_DATE"
+      ],
+      "history": null,
+      "id": "cosmetic-expiry-declaration",
+      "ledger_id": "cosmetic-expiry-declaration",
+      "open_question": "Review grammar and permitted date forms before interpreting the alternatives.",
+      "parallel_regimes": [
+        "PCR",
+        "Cosmetics"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "All label surfaces and date role"
+      ],
+      "requirement": "Use before or date of expiry (month and year) or use by or expiry date or expiry XX months from manufactured or date of manufacturing or expiry date.",
+      "rule": null,
+      "scope": "inner and outer cosmetic label, or single label under Rule 34(6)",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "BOUNDED",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "baf622fd41acd2bd42333ceba332362a9223c60b32cb8544ad408b5ae57e6e0f"
+      }
+    },
+    {
+      "audit_code": "R",
+      "bounded_rule": {
+        "checks": {
+          "named-product": {
+            "all": [
+              {
+                "one_of": [
+                  "cosmetic_kind",
+                  [
+                    "perfume",
+                    "toilet water"
+                  ]
+                ]
+              },
+              {
+                "at_most": [
+                  "net_content",
+                  "ml",
+                  60
+                ]
+              }
+            ]
+          },
+          "solid": {
+            "when": [
+              "cosmetic_solid_or_semisolid",
+              {
+                "at_most": [
+                  "net_content",
+                  "g",
+                  30
+                ]
+              },
+              null
+            ]
+          }
+        },
+        "date_basis": "cosmetic_supply_event",
+        "effect": "requirement",
+        "scope": {
+          "cosmetic": true
+        },
+        "track": "package"
+      },
+      "citation": {
+        "clause": "Rule 34(3), proviso",
+        "official_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2022/cos_rules/Cosmetics%20Rules%202020.pdf",
+        "pdf_page": 23,
+        "source_id": "COS-2020",
+        "source_sha256": "baf622fd41acd2bd42333ceba332362a9223c60b32cb8544ad408b5ae57e6e0f"
+      },
+      "classification": "partial_exception",
+      "effective_from": "2020-12-15",
+      "effective_to_exclusive": null,
+      "exemption_scope": "Disapply only the Cosmetics Rule 34(3) statement if conditions are met. Review parallel PCR quantity.",
+      "fields": [
+        "NET_QUANTITY"
+      ],
+      "history": null,
+      "id": "cosmetic-quantity-small",
+      "ledger_id": "cosmetic-quantity-small",
+      "open_question": "Disapply only the Cosmetics Rule 34(3) statement if conditions are met. Review parallel PCR quantity.",
+      "parallel_regimes": [
+        "PCR",
+        "Cosmetics"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Form, verified measured net contents, category and outer label"
+      ],
+      "requirement": "Provided that this statement need not appear in case of a package of perfume, toilet water or the like, the net content of which does not exceed 60 ml or any package of solid or semi-solid cosmetic the net content of which does not exceed 30 grams.",
+      "rule": null,
+      "scope": "cosmetics and specified perfume/toilet water",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "BOUNDED",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "baf622fd41acd2bd42333ceba332362a9223c60b32cb8544ad408b5ae57e6e0f"
+      }
+    },
+    {
+      "audit_code": "S",
+      "bounded_rule": null,
+      "citation": {
+        "clause": "Rule 34(4)",
+        "official_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2022/cos_rules/Cosmetics%20Rules%202020.pdf",
+        "pdf_page": 23,
+        "source_id": "COS-2020",
+        "source_sha256": "baf622fd41acd2bd42333ceba332362a9223c60b32cb8544ad408b5ae57e6e0f"
+      },
+      "classification": "warning",
+      "effective_from": "2020-12-15",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [],
+      "history": null,
+      "id": "cosmetic-hazard",
+      "ledger_id": "cosmetic-hazard",
+      "open_question": "Validate hazard evidence and standards, including specialised cosmetic rules and schedules.",
+      "parallel_regimes": [
+        "PCR",
+        "Cosmetics"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Hazard classification, formulation and inner label"
+      ],
+      "requirement": "In case of cosmetics; where a hazard exists, every inner label shall clearly indicate (a) adequate directions for safe use, (b) any warning, caution or special direction required to be observed by the consumer, (c) a statement indicating the names and quantities of ingredients that are hazardous or poisonous.",
+      "rule": null,
+      "scope": "cosmetic with a hazard",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "NONE",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "baf622fd41acd2bd42333ceba332362a9223c60b32cb8544ad408b5ae57e6e0f"
+      }
+    },
+    {
+      "audit_code": "INHERITED_EXECUTABLE",
+      "bounded_rule": null,
+      "citation": {
+        "clause": "Regulation 5(3)(b)(iv), second proviso",
+        "official_url": "https://egazette.gov.in/WriteReadData/2026/271283.pdf",
+        "pdf_page": 5,
+        "source_id": "FSSAI-LABEL-2026",
+        "source_sha256": "e366cffaef06fd776edfbf90b07e8fe58b31e8dd6ba85a80f18ca1de3f938e83"
+      },
+      "classification": "candidate_obligation",
+      "effective_from": "2027-07-01",
+      "effective_to_exclusive": null,
+      "exemption_scope": "Only the per-serve percentage RDA and number of servings per pack.",
+      "fields": [],
+      "history": null,
+      "id": "food-infant-rda-and-servings",
+      "ledger_id": "food-infant-rda-and-servings",
+      "open_question": "Confirm the application of the commencement boundary to transitional lots and the food-labelling event with a reviewer. All other declarations require separate analysis.",
+      "parallel_regimes": [
+        "FSSAI",
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Time-stamped qualifying food-labelling event",
+        "Documented classification under the cited Infant Nutrition regulations"
+      ],
+      "requirement": "Provided further that per serve percentage (%) contribution to Recommended dietary allowances (RDA) and number of servings per pack may not be given for Infant Nutrition products as defined under the Food Safety and Standards (Foods",
+      "rule": {
+        "date_basis": "food_labelling_event",
+        "effect": "partial_exemption",
+        "effective_from": "2027-07-01",
+        "effective_to_exclusive": null,
+        "scope": {
+          "food": true,
+          "infant_nutrition_definition_confirmed": true
+        }
+      },
+      "scope": "Defined Infant Nutrition products under the Foods for Infant Nutrition Regulations, 2020",
+      "supersedes": null,
+      "test_fixture": "apps/backend/tests/test_phase10d_rulebook.py",
+      "verification": {
+        "candidate_predicate": "BOUNDED",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "e366cffaef06fd776edfbf90b07e8fe58b31e8dd6ba85a80f18ca1de3f938e83"
+      }
+    },
+    {
+      "audit_code": "R",
+      "bounded_rule": {
+        "checks": {
+          "single-ingredient": "document_food_is_single_ingredient"
+        },
+        "date_basis": "food_labelling_event",
+        "effect": "requirement",
+        "scope": {
+          "food": true
+        },
+        "track": "package"
+      },
+      "citation": {
+        "clause": "5(3)(c)(i)",
+        "official_url": "https://egazette.gov.in/WriteReadData/2026/271283.pdf",
+        "pdf_page": 5,
+        "source_id": "FSSAI-LABEL-2026",
+        "source_sha256": "e366cffaef06fd776edfbf90b07e8fe58b31e8dd6ba85a80f18ca1de3f938e83"
+      },
+      "classification": "candidate_obligation",
+      "effective_from": "2027-07-01",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [],
+      "history": null,
+      "id": "food-raw-minimally-processed",
+      "ledger_id": "food-raw-minimally-processed",
+      "open_question": "Reconcile operative text, temporal scope and other applicable instruments before decision use.",
+      "parallel_regimes": [
+        "FSSAI",
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Processing, ingredients and nutrition classification"
+      ],
+      "requirement": "Raw agricultural minimally processed products such as wheat, rice, cereals, pulses, fruits and vegetables and/or products that comprise a single ingredient. Explanation. - Minimally processed foods are the ones that are slightly altered for the main purpose of",
+      "rule": null,
+      "scope": "Product and package conditions in cited amendment",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "BOUNDED",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "e366cffaef06fd776edfbf90b07e8fe58b31e8dd6ba85a80f18ca1de3f938e83"
+      }
+    },
+    {
+      "audit_code": "H",
+      "bounded_rule": null,
+      "citation": {
+        "clause": "5(3)(c)(ii)",
+        "official_url": "https://egazette.gov.in/WriteReadData/2026/271283.pdf",
+        "pdf_page": 5,
+        "source_id": "FSSAI-LABEL-2026",
+        "source_sha256": "e366cffaef06fd776edfbf90b07e8fe58b31e8dd6ba85a80f18ca1de3f938e83"
+      },
+      "classification": "candidate_obligation",
+      "effective_from": "2027-07-01",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [],
+      "history": {
+        "basis": "food_labelling_event",
+        "note": "Omission from 1 July 2027. Identify the operative predecessor before comparison.",
+        "track": "amendment"
+      },
+      "id": "food-omit-prior-entry",
+      "ledger_id": "food-omit-prior-entry",
+      "open_question": "Reconcile operative text, temporal scope and other applicable instruments before decision use.",
+      "parallel_regimes": [
+        "FSSAI",
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Historical wording and transaction date"
+      ],
+      "requirement": "sub-clause (ii) shall be omitted; (C) for sub-clause (xiii), the following sub-clause shall be substituted, namely :- “(xiii) Health supplements, Nutraceuticals and Foods for Special Dietary Uses (FSDU) in tablet, pills and capsule format, with respect to macronutrients,",
+      "rule": null,
+      "scope": "Product and package conditions in cited amendment",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "NONE",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "e366cffaef06fd776edfbf90b07e8fe58b31e8dd6ba85a80f18ca1de3f938e83"
+      }
+    },
+    {
+      "audit_code": "R",
+      "bounded_rule": {
+        "checks": {
+          "energy": "document_insignificant_energy_contribution",
+          "express-forms": {
+            "one_of": [
+              "food_physical_form",
+              [
+                "tablet",
+                "pill",
+                "capsule"
+              ]
+            ]
+          }
+        },
+        "date_basis": "food_labelling_event",
+        "effect": "requirement",
+        "scope": {
+          "food_supplement_nutraceutical_or_fsdu": true
+        },
+        "track": "package"
+      },
+      "citation": {
+        "clause": "5(3)(c)(xiii)",
+        "official_url": "https://egazette.gov.in/WriteReadData/2026/271283.pdf",
+        "pdf_page": 5,
+        "source_id": "FSSAI-LABEL-2026",
+        "source_sha256": "e366cffaef06fd776edfbf90b07e8fe58b31e8dd6ba85a80f18ca1de3f938e83"
+      },
+      "classification": "candidate_obligation",
+      "effective_from": "2027-07-01",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [],
+      "history": null,
+      "id": "food-supplements-dietary-use",
+      "ledger_id": "food-supplements-dietary-use",
+      "open_question": "Reconcile operative text, temporal scope and other applicable instruments before decision use.",
+      "parallel_regimes": [
+        "FSSAI",
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Dosage form and evidence that sources of energy are insignificant"
+      ],
+      "requirement": "Health supplements, Nutraceuticals and Foods for Special Dietary Uses (FSDU) in tablet, pills and capsule format, with respect to macronutrients, when sources of energy are insignificant.” (b) in regulation 8, sub-regulation (1) (a) shall be renumbered as (1A)",
+      "rule": null,
+      "scope": "Product and package conditions in cited amendment",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "BOUNDED",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "e366cffaef06fd776edfbf90b07e8fe58b31e8dd6ba85a80f18ca1de3f938e83"
+      }
+    },
+    {
+      "audit_code": "R",
+      "bounded_rule": {
+        "checks": {
+          "area": {
+            "at_most": [
+              "total_package_surface",
+              "cm2",
+              100
+            ]
+          },
+          "outer": {
+            "when": [
+              "defined_multi_piece_package",
+              "outer_food_logo_visible",
+              null
+            ]
+          }
+        },
+        "date_basis": "food_labelling_event",
+        "effect": "requirement",
+        "scope": {
+          "food": true
+        },
+        "track": "package"
+      },
+      "citation": {
+        "clause": "8(1B)",
+        "official_url": "https://egazette.gov.in/WriteReadData/2026/271283.pdf",
+        "pdf_page": 5,
+        "source_id": "FSSAI-LABEL-2026",
+        "source_sha256": "e366cffaef06fd776edfbf90b07e8fe58b31e8dd6ba85a80f18ca1de3f938e83"
+      },
+      "classification": "candidate_obligation",
+      "effective_from": "2027-07-01",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [],
+      "history": null,
+      "id": "food-logo-small-area",
+      "ledger_id": "food-logo-small-area",
+      "open_question": "Reconcile operative text, temporal scope and other applicable instruments before decision use.",
+      "parallel_regimes": [
+        "FSSAI",
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Measured package surface, logo type, multi-unit packaging and applicable specific regulation"
+      ],
+      "requirement": "logos notified under Food Safety and Standards Regulations may not be given where the surface area of the package is not more than 100 square centimetres, but this information shall be given on the multi￾unit packages.” (c) in",
+      "rule": null,
+      "scope": "Product and package conditions in cited amendment",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "BOUNDED",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "e366cffaef06fd776edfbf90b07e8fe58b31e8dd6ba85a80f18ca1de3f938e83"
+      }
+    },
+    {
+      "audit_code": "E",
+      "bounded_rule": {
+        "checks": {
+          "10.1": {
+            "when": [
+              "unlabelable_food_transport_unit",
+              "document_traceable_reg10_1_all_foods",
+              {
+                "any": [
+                  "accessible_inner_reg10_1_all_foods",
+                  {
+                    "all": [
+                      "outer_food_names_all",
+                      "outer_fssai_logo_and_licence_all",
+                      {
+                        "when": [
+                          "food_safety_dates_or_storage_required",
+                          "outer_required_dates_and_storage_all",
+                          null
+                        ]
+                      },
+                      "outer_lot_batch_or_code_all",
+                      "outer_manufacturer_or_packer_name_address_all",
+                      {
+                        "when": [
+                          "imported_food_in_container",
+                          "outer_imported_food_origins_all",
+                          null
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "date_basis": "food_labelling_event",
+        "effect": "requirement",
+        "scope": {
+          "food": true,
+          "nonretail_container": true
+        },
+        "track": "package"
+      },
+      "citation": {
+        "clause": "10(1)(a)–(e), two provisos",
+        "official_url": "https://egazette.gov.in/WriteReadData/2026/271283.pdf",
+        "pdf_page": 6,
+        "source_id": "FSSAI-LABEL-2026",
+        "source_sha256": "e366cffaef06fd776edfbf90b07e8fe58b31e8dd6ba85a80f18ca1de3f938e83"
+      },
+      "classification": "candidate_obligation",
+      "effective_from": "2027-07-01",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [],
+      "history": null,
+      "id": "food-nonretail-label",
+      "ledger_id": "food-nonretail-label",
+      "open_question": "Reconcile operative text, temporal scope and other applicable instruments before decision use.",
+      "parallel_regimes": [
+        "FSSAI",
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "All foods, licences, date, lot, producer and accessible inner labels"
+      ],
+      "requirement": "Name of the food; (b) FSSAI Logo and License number; (c) Date marking and storage instructions, when required for the safety or integrity of the product; (d) Lot number or Batch number or Code number; and (e) Name",
+      "rule": null,
+      "scope": "Product and package conditions in cited amendment",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "BOUNDED",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "e366cffaef06fd776edfbf90b07e8fe58b31e8dd6ba85a80f18ca1de3f938e83"
+      }
+    },
+    {
+      "audit_code": "E",
+      "bounded_rule": {
+        "checks": {
+          "10.2": {
+            "when": [
+              "unlabelable_food_transport_unit",
+              "document_traceable_reg10_2_all_foods",
+              {
+                "all": [
+                  {
+                    "any": [
+                      "label_ingredients",
+                      "document_traceable_ingredients"
+                    ]
+                  },
+                  {
+                    "any": [
+                      "label_veg_status",
+                      "document_traceable_veg_status"
+                    ]
+                  },
+                  {
+                    "any": [
+                      "label_net_quantity",
+                      "document_traceable_net_quantity"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "date_basis": "food_labelling_event",
+        "effect": "requirement",
+        "scope": {
+          "food": true,
+          "nonretail_container": true
+        },
+        "track": "package"
+      },
+      "citation": {
+        "clause": "10(2), three provisos",
+        "official_url": "https://egazette.gov.in/WriteReadData/2026/271283.pdf",
+        "pdf_page": 6,
+        "source_id": "FSSAI-LABEL-2026",
+        "source_sha256": "e366cffaef06fd776edfbf90b07e8fe58b31e8dd6ba85a80f18ca1de3f938e83"
+      },
+      "classification": "candidate_obligation",
+      "effective_from": "2027-07-01",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [],
+      "history": null,
+      "id": "food-nonretail-alternative-docs",
+      "ledger_id": "food-nonretail-alternative-docs",
+      "open_question": "Reconcile operative text, temporal scope and other applicable instruments before decision use.",
+      "parallel_regimes": [
+        "FSSAI",
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Traceable label, documents, quantity and diet declaration; transport-unit facts"
+      ],
+      "requirement": "following information if not provided on the label shall be provided in the accompanying documents: (a) List of ingredient; (b) Declaration regarding Veg or Non-Veg and (c) Net Quantity Provided that the information required under sub-regulation (2) of",
+      "rule": null,
+      "scope": "Product and package conditions in cited amendment",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "BOUNDED",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "e366cffaef06fd776edfbf90b07e8fe58b31e8dd6ba85a80f18ca1de3f938e83"
+      }
+    },
+    {
+      "audit_code": "R",
+      "bounded_rule": {
+        "checks": {
+          "literal-mark": {
+            "one_of": [
+              "printed_nonretail_statement",
+              [
+                "NON-RETAIL CONTAINER",
+                "NON-RETAIL CONTAINER - NOT FOR DIRECT SALE TO CONSUMER"
+              ]
+            ]
+          }
+        },
+        "date_basis": "food_labelling_event",
+        "effect": "requirement",
+        "scope": {
+          "food": true,
+          "nonretail_container": true
+        },
+        "track": "package"
+      },
+      "citation": {
+        "clause": "10(4)",
+        "official_url": "https://egazette.gov.in/WriteReadData/2026/271283.pdf",
+        "pdf_page": 6,
+        "source_id": "FSSAI-LABEL-2026",
+        "source_sha256": "e366cffaef06fd776edfbf90b07e8fe58b31e8dd6ba85a80f18ca1de3f938e83"
+      },
+      "classification": "candidate_obligation",
+      "effective_from": "2027-07-01",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [],
+      "history": null,
+      "id": "food-nonretail-identifier",
+      "ledger_id": "food-nonretail-identifier",
+      "open_question": "Reconcile operative text, temporal scope and other applicable instruments before decision use.",
+      "parallel_regimes": [
+        "FSSAI",
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Identification, statement or equivalent mark"
+      ],
+      "requirement": "Every package meant for non-retail sale shall be clearly identifiable as such. If the container is not clearly identifiable as a non-retail container, the container shall- (a) bear a statement to indicate that the food is not intended",
+      "rule": null,
+      "scope": "Product and package conditions in cited amendment",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "BOUNDED",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "e366cffaef06fd776edfbf90b07e8fe58b31e8dd6ba85a80f18ca1de3f938e83"
+      }
+    },
+    {
+      "audit_code": "R",
+      "bounded_rule": {
+        "checks": {
+          "print": {
+            "all": [
+              "printed_ordinary_handling_accessible",
+              "printed_label_readily_legible",
+              "printed_label_prominent",
+              "printed_label_tamper_evident"
+            ]
+          }
+        },
+        "date_basis": "food_labelling_event",
+        "effect": "requirement",
+        "scope": {
+          "food": true,
+          "nonretail_container": true
+        },
+        "track": "package"
+      },
+      "citation": {
+        "clause": "10(5)",
+        "official_url": "https://egazette.gov.in/WriteReadData/2026/271283.pdf",
+        "pdf_page": 6,
+        "source_id": "FSSAI-LABEL-2026",
+        "source_sha256": "e366cffaef06fd776edfbf90b07e8fe58b31e8dd6ba85a80f18ca1de3f938e83"
+      },
+      "classification": "candidate_obligation",
+      "effective_from": "2027-07-01",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [],
+      "history": null,
+      "id": "food-nonretail-legibility",
+      "ledger_id": "food-nonretail-legibility",
+      "open_question": "Reconcile operative text, temporal scope and other applicable instruments before decision use.",
+      "parallel_regimes": [
+        "FSSAI",
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Prominence, access, legibility and tamper evidence"
+      ],
+      "requirement": "General Information: (a) Information and the statements required to appear on the label by virtue of these Regulations or any other Regulations shall be clear, prominent, readily legible and applied in such a manner that any tampering with",
+      "rule": null,
+      "scope": "Product and package conditions in cited amendment",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "BOUNDED",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "e366cffaef06fd776edfbf90b07e8fe58b31e8dd6ba85a80f18ca1de3f938e83"
+      }
+    },
+    {
+      "audit_code": "S",
+      "bounded_rule": null,
+      "citation": {
+        "clause": "Schedule I para. 1",
+        "official_url": "https://egazette.gov.in/WriteReadData/2026/271283.pdf",
+        "pdf_page": 6,
+        "source_id": "FSSAI-LABEL-2026",
+        "source_sha256": "e366cffaef06fd776edfbf90b07e8fe58b31e8dd6ba85a80f18ca1de3f938e83"
+      },
+      "classification": "candidate_obligation",
+      "effective_from": "2027-07-01",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [],
+      "history": null,
+      "id": "food-fortification",
+      "ledger_id": "food-fortification",
+      "open_question": "Reconcile operative text, temporal scope and other applicable instruments before decision use.",
+      "parallel_regimes": [
+        "FSSAI",
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Fortification status, fortificant name and prescribed logo"
+      ],
+      "requirement": "Every package of food fortified as per Food Safety and Standards (Fortification of Foods) Regulations, 2018, shall carry the words “fortified with ………… (name of the fortificant)” and the logo, as specified below, on the label and may",
+      "rule": null,
+      "scope": "Product and package conditions in cited amendment",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "NONE",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "e366cffaef06fd776edfbf90b07e8fe58b31e8dd6ba85a80f18ca1de3f938e83"
+      }
+    },
+    {
+      "audit_code": "R",
+      "bounded_rule": {
+        "checks": {
+          "warning-observation": {
+            "any": [
+              "document_ad_warning_legible",
+              "document_ad_warning_audible"
+            ]
+          }
+        },
+        "date_basis": "advertising_event",
+        "effect": "requirement",
+        "scope": {
+          "pan_masala": true
+        },
+        "track": "advertising"
+      },
+      "citation": {
+        "clause": "Schedule II para. 1(3), table serial 1",
+        "official_url": "https://egazette.gov.in/WriteReadData/2026/271283.pdf",
+        "pdf_page": 7,
+        "source_id": "FSSAI-LABEL-2026",
+        "source_sha256": "e366cffaef06fd776edfbf90b07e8fe58b31e8dd6ba85a80f18ca1de3f938e83"
+      },
+      "classification": "candidate_obligation",
+      "effective_from": "2027-07-01",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [],
+      "history": null,
+      "id": "food-pan-masala-ad",
+      "ledger_id": "food-pan-masala-ad",
+      "open_question": "Reconcile operative text, temporal scope and other applicable instruments before decision use.",
+      "parallel_regimes": [
+        "FSSAI",
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Actual advertisement and warning visibility or audibility"
+      ],
+      "requirement": "warning statement shall be clearly legible or audible in advertisements related to Pan Masala”. (B) against serial number 3, under column (3) with the heading “Declarations”, for clause (iv), following shall be substituted, namely :- “(iv) Not recommended",
+      "rule": null,
+      "scope": "Product and package conditions in cited amendment",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "BOUNDED",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "e366cffaef06fd776edfbf90b07e8fe58b31e8dd6ba85a80f18ca1de3f938e83"
+      }
+    },
+    {
+      "audit_code": "E",
+      "bounded_rule": {
+        "checks": {
+          "table-1.3-serial-3-iv": {
+            "when": [
+              "sweetener_table_1_3_serial_3_applies",
+              "printed_sweetener_warning_matches",
+              null
+            ]
+          },
+          "table-1.4-serial-1-iv": {
+            "when": [
+              "sweetener_table_1_4_serial_1_applies",
+              "printed_sweetener_warning_matches",
+              null
+            ]
+          }
+        },
+        "date_basis": "food_labelling_event",
+        "effect": "requirement",
+        "scope": {
+          "covered_sweetener_combination": true,
+          "food": true
+        },
+        "track": "package"
+      },
+      "citation": {
+        "clause": "Schedule II para. 1(3) and (4), substituted clause (iv)",
+        "official_url": "https://egazette.gov.in/WriteReadData/2026/271283.pdf",
+        "pdf_page": 7,
+        "source_id": "FSSAI-LABEL-2026",
+        "source_sha256": "e366cffaef06fd776edfbf90b07e8fe58b31e8dd6ba85a80f18ca1de3f938e83"
+      },
+      "classification": "candidate_obligation",
+      "companion_citations": "FSSAI-LABEL-2026 p. 7, Schedule II paragraph 1(3) and (4)",
+      "effective_from": "2027-07-01",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [],
+      "history": null,
+      "id": "food-sweetener-warning",
+      "ledger_id": "food-sweetener-warning",
+      "open_question": "Reconcile operative text, temporal scope and other applicable instruments before decision use.",
+      "parallel_regimes": [
+        "FSSAI",
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Sweetener identity, combined ingredients and warning label"
+      ],
+      "requirement": "Not recommended for phenylketonurics; for children; pregnant or lactating women (in case of Aspartame-Acesulfame salt or admixture or combination of Aspartame and Acesulfame Potassium)”. (ii) in paragraph 1, in sub-paragraph (4), in the Table, - (A) against serial",
+      "rule": null,
+      "scope": "Product and package conditions in cited amendment",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "BOUNDED",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "e366cffaef06fd776edfbf90b07e8fe58b31e8dd6ba85a80f18ca1de3f938e83"
+      }
+    },
+    {
+      "audit_code": "R",
+      "bounded_rule": {
+        "checks": {
+          "instances": "document_same_disclosure_is_repeated",
+          "warning-retained": "printed_sweetener_warning_matches"
+        },
+        "date_basis": "food_labelling_event",
+        "effect": "requirement",
+        "scope": {
+          "covered_sweetener_combination": true,
+          "food": true
+        },
+        "track": "package"
+      },
+      "citation": {
+        "clause": "Schedule II para. 1(4), serial 2 proviso",
+        "official_url": "https://egazette.gov.in/WriteReadData/2026/271283.pdf",
+        "pdf_page": 7,
+        "source_id": "FSSAI-LABEL-2026",
+        "source_sha256": "e366cffaef06fd776edfbf90b07e8fe58b31e8dd6ba85a80f18ca1de3f938e83"
+      },
+      "classification": "candidate_obligation",
+      "effective_from": "2027-07-01",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [],
+      "history": null,
+      "id": "food-sweetener-repeat",
+      "ledger_id": "food-sweetener-repeat",
+      "open_question": "Reconcile operative text, temporal scope and other applicable instruments before decision use.",
+      "parallel_regimes": [
+        "FSSAI",
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Combined sweetener evidence and existing disclosure"
+      ],
+      "requirement": "repetition of information may not be required for combination of sweeteners.”; (iii) for the words “pregnant and lactating mothers”, wherever they occur, the words “pregnant or lactating women” shall be substituted. RAJIT PUNHANI, Chief Executive Officer [ADVT.-III/4/Exty./785/2025-26] Note:",
+      "rule": null,
+      "scope": "Product and package conditions in cited amendment",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "BOUNDED",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "e366cffaef06fd776edfbf90b07e8fe58b31e8dd6ba85a80f18ca1de3f938e83"
+      }
+    },
+    {
+      "audit_code": "S",
+      "bounded_rule": null,
+      "citation": {
+        "clause": "Schedule II global substitution",
+        "official_url": "https://egazette.gov.in/WriteReadData/2026/271283.pdf",
+        "pdf_page": 7,
+        "source_id": "FSSAI-LABEL-2026",
+        "source_sha256": "e366cffaef06fd776edfbf90b07e8fe58b31e8dd6ba85a80f18ca1de3f938e83"
+      },
+      "classification": "candidate_obligation",
+      "effective_from": "2027-07-01",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [],
+      "history": null,
+      "id": "food-warning-terminology",
+      "ledger_id": "food-warning-terminology",
+      "open_question": "Reconcile operative text, temporal scope and other applicable instruments before decision use.",
+      "parallel_regimes": [
+        "FSSAI",
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Applicable schedule and label text"
+      ],
+      "requirement": "pregnant and lactating mothers”, wherever they occur, the words “pregnant or lactating women” shall be substituted. RAJIT PUNHANI, Chief Executive Officer [ADVT.-III/4/Exty./785/2025-26] Note: The Food Safety and Standards (Labelling and Display) Regulations, 2020 were published in the Gazette",
+      "rule": null,
+      "scope": "Product and package conditions in cited amendment",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "NONE",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "e366cffaef06fd776edfbf90b07e8fe58b31e8dd6ba85a80f18ca1de3f938e83"
+      }
+    },
+    {
+      "audit_code": "S",
+      "bounded_rule": null,
+      "citation": {
+        "clause": "Rule 69(3)(d), clauses (i)–(xiii) and proviso",
+        "official_url": "https://excise.delhi.gov.in/sites/default/files/generic_multiple_files/delhi_excise_rules_2010_0.pdf",
+        "pdf_page": 54,
+        "source_id": "DELHI-2010",
+        "source_sha256": "f9ab8fd5090118ce2ea9b42454a893967f69f5457ab20b0f95430e6803e2c386"
+      },
+      "classification": "candidate_obligation",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [],
+      "history": null,
+      "id": "delhi-excise-bottle-label",
+      "ledger_id": "delhi-excise-bottle-label",
+      "open_question": "Verify latest Delhi rules and licence amendments, nationwide PCR interaction and classification. Do not extend to all beverages.",
+      "parallel_regimes": [
+        "Delhi Excise",
+        "PCR",
+        "FSSAI"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Applicable licence and sale jurisdiction",
+        "Bottle and single-pack carton",
+        "Price approval, strength and batch record"
+      ],
+      "requirement": "labels on each bottles of Indian Liquor and country liquor sold by the licensee, shall bear the following particulars.- (i) batch no; (ii) date of bottling; (iii) a phrase \"for sale in Delhi only\"; (iv) a warning in",
+      "rule": null,
+      "scope": "Indian and country liquor sold by licensee under Delhi rules",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "NONE",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "f9ab8fd5090118ce2ea9b42454a893967f69f5457ab20b0f95430e6803e2c386"
+      }
+    },
+    {
+      "audit_code": "S",
+      "bounded_rule": null,
+      "citation": {
+        "clause": "Rule 44(a)–(j)",
+        "official_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2022/m_device/Medical%20Devices%20Rules%2C%202017.pdf",
+        "pdf_page": 30,
+        "source_id": "MDR-2017",
+        "source_sha256": "a2e4e718384660d1cebc599b8aa8a5310ad408229828f41a8cf0e8dec16acd07"
+      },
+      "classification": "candidate_obligation",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [],
+      "history": null,
+      "id": "device-shelf-and-outer-label",
+      "ledger_id": "device-shelf-and-outer-label",
+      "open_question": "Reconcile operative text, temporal scope and other applicable instruments before decision use.",
+      "parallel_regimes": [
+        "MDR",
+        "PCR",
+        "DPCO"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Device class, sterile state, shelf life, lot and complete coverings"
+      ],
+      "requirement": "Labelling of medical devices.—The following particulars shall be printed in indelible ink on the label, on the shelf pack of the medical device or on the outer cover of the medical device and on every outer covering in",
+      "rule": null,
+      "scope": "Confirm relevant medical device, pack and event",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "NONE",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "a2e4e718384660d1cebc599b8aa8a5310ad408229828f41a8cf0e8dec16acd07"
+      }
+    },
+    {
+      "audit_code": "S",
+      "bounded_rule": null,
+      "citation": {
+        "clause": "Rule 44(k)–(o), symbol proviso",
+        "official_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2022/m_device/Medical%20Devices%20Rules%2C%202017.pdf",
+        "pdf_page": 31,
+        "source_id": "MDR-2017",
+        "source_sha256": "a2e4e718384660d1cebc599b8aa8a5310ad408229828f41a8cf0e8dec16acd07"
+      },
+      "classification": "candidate_obligation",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [],
+      "history": null,
+      "id": "device-licensed-import-small-label",
+      "ledger_id": "device-licensed-import-small-label",
+      "open_question": "Reconcile operative text, temporal scope and other applicable instruments before decision use.",
+      "parallel_regimes": [
+        "MDR",
+        "PCR",
+        "DPCO"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Actual label, intended uses, licence, package form and small size evidence"
+      ],
+      "requirement": "label the device appropriately, if the device is intended for single use; (l) to overprint on the label of the device, the words “Physician’s Sample—Not to be sold”, if a medical device is intended for distribution to the",
+      "rule": null,
+      "scope": "Confirm relevant medical device, pack and event",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "NONE",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "a2e4e718384660d1cebc599b8aa8a5310ad408229828f41a8cf0e8dec16acd07"
+      }
+    },
+    {
+      "audit_code": "S",
+      "bounded_rule": null,
+      "citation": {
+        "clause": "Rule 45, including provisos on p. 32",
+        "official_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2022/m_device/Medical%20Devices%20Rules%2C%202017.pdf",
+        "pdf_page": 31,
+        "source_id": "MDR-2017",
+        "source_sha256": "a2e4e718384660d1cebc599b8aa8a5310ad408229828f41a8cf0e8dec16acd07"
+      },
+      "classification": "candidate_obligation",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [],
+      "history": null,
+      "id": "device-export-label",
+      "ledger_id": "device-export-label",
+      "open_question": "Reconcile operative text, temporal scope and other applicable instruments before decision use.",
+      "parallel_regimes": [
+        "MDR",
+        "PCR",
+        "DPCO"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Export destination law, identification and authority-approved code"
+      ],
+      "requirement": "Exemption of labelling requirements for export of medical devices.— The labels on packages or container of devices for export shall be adopted to meet the specific requirements of law of the country to which the device is to",
+      "rule": null,
+      "scope": "Confirm relevant medical device, pack and event",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "NONE",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "a2e4e718384660d1cebc599b8aa8a5310ad408229828f41a8cf0e8dec16acd07"
+      }
+    },
+    {
+      "audit_code": "H",
+      "bounded_rule": null,
+      "citation": {
+        "clause": "Rule 46",
+        "official_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2022/m_device/Medical%20Devices%20Rules%2C%202017.pdf",
+        "pdf_page": 32,
+        "source_id": "MDR-2017",
+        "source_sha256": "a2e4e718384660d1cebc599b8aa8a5310ad408229828f41a8cf0e8dec16acd07"
+      },
+      "classification": "candidate_obligation",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [],
+      "history": {
+        "basis": null,
+        "replacement": "device-udi-appointed",
+        "superseded_before_start": true,
+        "track": "historical"
+      },
+      "id": "device-udi",
+      "ledger_id": "device-udi",
+      "open_question": "Reconcile operative text, temporal scope and other applicable instruments before decision use.",
+      "parallel_regimes": [
+        "MDR",
+        "PCR",
+        "DPCO"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Operative UDI amendment, device approval and identifier"
+      ],
+      "requirement": "Unique device identification of the medical device.— With effect from 1st day of January, 2022, a medical device, approved for manufacture for sale or distribution or import, shall bear unique device identification which shall contain device identifier and",
+      "rule": null,
+      "scope": "Confirm relevant medical device, pack and event",
+      "superseded_by": "device-udi-appointed",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "NONE",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "a2e4e718384660d1cebc599b8aa8a5310ad408229828f41a8cf0e8dec16acd07"
+      }
+    },
+    {
+      "audit_code": "S",
+      "bounded_rule": null,
+      "citation": {
+        "clause": "Rule 47",
+        "official_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2022/m_device/Medical%20Devices%20Rules%2C%202017.pdf",
+        "pdf_page": 32,
+        "source_id": "MDR-2017",
+        "source_sha256": "a2e4e718384660d1cebc599b8aa8a5310ad408229828f41a8cf0e8dec16acd07"
+      },
+      "classification": "candidate_obligation",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [],
+      "history": null,
+      "id": "device-import-shelf-life",
+      "ledger_id": "device-import-shelf-life",
+      "open_question": "Reconcile operative text, temporal scope and other applicable instruments before decision use.",
+      "parallel_regimes": [
+        "MDR",
+        "PCR",
+        "DPCO"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Import date, shelf life and any approved exception"
+      ],
+      "requirement": "Shelf life of medical devices.— The shelf life of the medical devices, shall be determined keeping in view the technical parameters and shall ordinarily not exceed sixty months from the date of manufacture to be reckoned from month",
+      "rule": null,
+      "scope": "Confirm relevant medical device, pack and event",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "NONE",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "a2e4e718384660d1cebc599b8aa8a5310ad408229828f41a8cf0e8dec16acd07"
+      }
+    },
+    {
+      "audit_code": "S",
+      "bounded_rule": null,
+      "citation": {
+        "clause": "para. 11(3)",
+        "official_url": "https://www.nppa.gov.in/storage/uploads/pdf/dpco-amend-2026-57e460458980dab7263beda9399d68bc.pdf",
+        "pdf_page": 5,
+        "source_id": "DPCO-2026",
+        "source_sha256": "8b1728bc307102cc7cb0907329d207d7c3e0fd725b2a4bb3bff6d41fa7005d4e"
+      },
+      "classification": "candidate_obligation",
+      "effective_from": "2026-06-30",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [],
+      "history": null,
+      "id": "dpco-pack-price",
+      "ledger_id": "dpco-pack-price",
+      "open_question": "Reconcile operative text, temporal scope and other applicable instruments before decision use.",
+      "parallel_regimes": [
+        "DPCO",
+        "Drugs Rules",
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Product/strength, therapeutic rationale, applicable pricing notification and package"
+      ],
+      "requirement": "Notwithstanding anything contained in sub-paragraphs (1) and (2), in the case of any drug for which a ceiling price or retail price has been fixed, the Government may fix and notify separate ceiling price or retail price on",
+      "rule": null,
+      "scope": "DPCO scheduled formulation or notified new drug where statutory clause applies",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "NONE",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "8b1728bc307102cc7cb0907329d207d7c3e0fd725b2a4bb3bff6d41fa7005d4e"
+      }
+    },
+    {
+      "audit_code": "S",
+      "bounded_rule": null,
+      "citation": {
+        "clause": "paras. 14(2) and 15(2), (5), (6)",
+        "official_url": "https://www.nppa.gov.in/storage/uploads/pdf/dpco-amend-2026-57e460458980dab7263beda9399d68bc.pdf",
+        "pdf_page": 5,
+        "source_id": "DPCO-2026",
+        "source_sha256": "8b1728bc307102cc7cb0907329d207d7c3e0fd725b2a4bb3bff6d41fa7005d4e"
+      },
+      "classification": "candidate_obligation",
+      "effective_from": "2026-06-30",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [],
+      "history": null,
+      "id": "dpco-price-and-launch",
+      "ledger_id": "dpco-price-and-launch",
+      "open_question": "Reconcile operative text, temporal scope and other applicable instruments before decision use.",
+      "parallel_regimes": [
+        "DPCO",
+        "Drugs Rules",
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Ceiling and retail price history, batch, stock and launch record"
+      ],
+      "requirement": "in respect of scheduled formulations produced or available in the market before the date of notification of the ceiling price, where the manufacturer demonstrates compliance with the provisions of paragraph 24 and such other guidelines as may be",
+      "rule": null,
+      "scope": "DPCO scheduled formulation or notified new drug where statutory clause applies",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "NONE",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "8b1728bc307102cc7cb0907329d207d7c3e0fd725b2a4bb3bff6d41fa7005d4e"
+      }
+    },
+    {
+      "audit_code": "E",
+      "bounded_rule": {
+        "checks": {
+          "24.1-relief": {
+            "when": [
+              "dpco_dissemination_relief_claimed",
+              {
+                "all": [
+                  {
+                    "date_order": [
+                      "document_price_notification_date",
+                      "document_price_list_circulation_date",
+                      14,
+                      null
+                    ]
+                  },
+                  {
+                    "date_order": [
+                      "document_price_notification_date",
+                      "document_second_national_ad_date",
+                      14,
+                      null
+                    ]
+                  },
+                  "document_forms_v_or_vi_reflect_revision",
+                  "document_homepage_revision_and_mrp",
+                  "document_batch_production_and_distribution_stock"
+                ]
+              },
+              null
+            ]
+          },
+          "24.3": {
+            "all": [
+              "document_form_v_or_vi_sent_to_controllers_and_government",
+              "document_references_price_order"
+            ]
+          }
+        },
+        "date_basis": "filing_event",
+        "effect": "requirement",
+        "scope": {
+          "dpco_manufacturer": true,
+          "price_fixation_or_revision": true
+        },
+        "track": "administrative"
+      },
+      "citation": {
+        "clause": "para. 24",
+        "official_url": "https://www.nppa.gov.in/storage/uploads/pdf/dpco-amend-2026-57e460458980dab7263beda9399d68bc.pdf",
+        "pdf_page": 6,
+        "source_id": "DPCO-2026",
+        "source_sha256": "8b1728bc307102cc7cb0907329d207d7c3e0fd725b2a4bb3bff6d41fa7005d4e"
+      },
+      "classification": "candidate_obligation",
+      "effective_from": "2026-06-30",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [],
+      "history": null,
+      "id": "dpco-price-list-evidence",
+      "ledger_id": "dpco-price-list-evidence",
+      "open_question": "Reconcile operative text, temporal scope and other applicable instruments before decision use.",
+      "parallel_regimes": [
+        "DPCO",
+        "Drugs Rules",
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Dated NPPA notice and distributor-level evidence, market list, Forms V/VI"
+      ],
+      "requirement": "circulation of the revised Market Retail Price list to dealers and retailers immediately and in any case not later than two weeks of the date of such notification, for display to consumers; (ii) advertisement in at least two",
+      "rule": null,
+      "scope": "DPCO scheduled formulation or notified new drug where statutory clause applies",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "BOUNDED",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "8b1728bc307102cc7cb0907329d207d7c3e0fd725b2a4bb3bff6d41fa7005d4e"
+      }
+    },
+    {
+      "audit_code": "E",
+      "bounded_rule": {
+        "checks": {
+          "proceedings": {
+            "when": [
+              "dpco_proceeding_open",
+              "document_proceeding_records_retained",
+              null
+            ]
+          },
+          "record-subject-and-order": {
+            "all": [
+              "document_sales_inventory_complete",
+              "document_records_in_good_order"
+            ]
+          },
+          "seven-financial-years": {
+            "fiscal_years": [
+              "document_sales_record_start",
+              "filing_event"
+            ]
+          }
+        },
+        "date_basis": "filing_event",
+        "effect": "requirement",
+        "scope": {
+          "dpco_manufacturer": true
+        },
+        "track": "administrative"
+      },
+      "citation": {
+        "clause": "para. 29",
+        "official_url": "https://www.nppa.gov.in/storage/uploads/pdf/dpco-amend-2026-57e460458980dab7263beda9399d68bc.pdf",
+        "pdf_page": 6,
+        "source_id": "DPCO-2026",
+        "source_sha256": "8b1728bc307102cc7cb0907329d207d7c3e0fd725b2a4bb3bff6d41fa7005d4e"
+      },
+      "classification": "candidate_obligation",
+      "effective_from": "2026-06-30",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [],
+      "history": null,
+      "id": "dpco-records",
+      "ledger_id": "dpco-records",
+      "open_question": "Reconcile operative text, temporal scope and other applicable instruments before decision use.",
+      "parallel_regimes": [
+        "DPCO",
+        "Drugs Rules",
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Sales and other records over statutory periods"
+      ],
+      "requirement": "Maintenance of records and production thereof for inspection.- Every manufacturer shall maintain records, in good order, for a period of not less than seven financial years immediately preceding the current financial year, relating to the sales of individual",
+      "rule": null,
+      "scope": "DPCO scheduled formulation or notified new drug where statutory clause applies",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "BOUNDED",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "8b1728bc307102cc7cb0907329d207d7c3e0fd725b2a4bb3bff6d41fa7005d4e"
+      }
+    },
+    {
+      "audit_code": "E",
+      "bounded_rule": {
+        "checks": {
+          "filing-within-month": {
+            "date_order": [
+              "document_dpco_launch_date",
+              "document_form_ia_filed_date",
+              null,
+              1
+            ]
+          },
+          "form": {
+            "all": [
+              "document_form_ia_formulation",
+              "document_form_ia_manufacturer_or_importer",
+              {
+                "when": [
+                  "marketing_company_exists",
+                  "document_form_ia_marketing_company",
+                  null
+                ]
+              },
+              "document_form_ia_approved_composition",
+              "document_form_ia_launch_date_matches"
+            ]
+          }
+        },
+        "date_basis": "filing_event",
+        "effect": "requirement",
+        "scope": {
+          "dpco_other_existing_manufacturer": true,
+          "launched_within_12_months": true,
+          "same_new_drug": true
+        },
+        "track": "administrative"
+      },
+      "citation": {
+        "clause": "Schedule II Form IA",
+        "official_url": "https://www.nppa.gov.in/storage/uploads/pdf/dpco-amend-2026-57e460458980dab7263beda9399d68bc.pdf",
+        "pdf_page": 6,
+        "source_id": "DPCO-2026",
+        "source_sha256": "8b1728bc307102cc7cb0907329d207d7c3e0fd725b2a4bb3bff6d41fa7005d4e"
+      },
+      "classification": "candidate_obligation",
+      "companion_citations": "DPCO-2026 p. 5, paragraph 15(2)",
+      "effective_from": "2026-06-30",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [],
+      "history": null,
+      "id": "dpco-launch-form",
+      "ledger_id": "dpco-launch-form",
+      "open_question": "Reconcile operative text, temporal scope and other applicable instruments before decision use.",
+      "parallel_regimes": [
+        "DPCO",
+        "Drugs Rules",
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Manufacturer launch intimation, dates, approved composition"
+      ],
+      "requirement": "PROFORMA FOR INTIMATION OF LAUNCH OF NEW DRUGS [See paragraph 15 (2)] 1. Name of the Formulation: 2. Name and address of the Manufacturer/Importer: 3. Name and address of the Marketing Company, if any: 4. Composition as per",
+      "rule": null,
+      "scope": "DPCO scheduled formulation or notified new drug where statutory clause applies",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "BOUNDED",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "8b1728bc307102cc7cb0907329d207d7c3e0fd725b2a4bb3bff6d41fa7005d4e"
+      }
+    },
+    {
+      "audit_code": "S",
+      "bounded_rule": null,
+      "citation": {
+        "clause": "Schedule I para. 2, including figure on p. 37",
+        "official_url": "https://egazette.gov.in/WriteReadData/2022/238351.pdf",
+        "pdf_page": 36,
+        "source_id": "BATTERY-2022",
+        "source_sha256": "eca5539ba7006907f8c142cd82df5fc49a72323795e5a1426fdfb9cf5d2cc003"
+      },
+      "classification": "candidate_obligation",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [],
+      "history": null,
+      "id": "battery-schedule-i-marks",
+      "ledger_id": "battery-schedule-i-marks",
+      "open_question": "Reconcile later Schedule I amendments, exemptions and EPR registration changes before application.",
+      "parallel_regimes": [
+        "Battery Waste Management",
+        "PCR",
+        "BIS"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Dated battery class, composition, dimensions, pack and original marks"
+      ],
+      "requirement": "Labelling Requirements 1. Prohibitions on heavy metal content in the Battery (i) Battery that contains up to 0.0005% (5 ppm) of mercury by weight may only be placed till 2025; (ii) Battery that contains up to 0.002% (2000",
+      "rule": null,
+      "scope": "Battery or battery pack within published Schedule I scope",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "NONE",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "eca5539ba7006907f8c142cd82df5fc49a72323795e5a1426fdfb9cf5d2cc003"
+      }
+    },
+    {
+      "audit_code": "S",
+      "bounded_rule": null,
+      "citation": {
+        "clause": "Rule 97",
+        "official_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2022/drug_rules/Drugs%20Rules%201945_2024%2009.pdf",
+        "pdf_page": 113,
+        "source_id": "DRUGS-2024",
+        "source_sha256": "fb5b7675a9a0e9cb539fa0131875922f1bdd290389a192aa1a67d0b9d871eeb7"
+      },
+      "classification": "candidate_obligation",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [],
+      "history": null,
+      "id": "drugs-schedule-labelling",
+      "ledger_id": "drugs-schedule-labelling",
+      "open_question": "Cross-check Rule 96 and dated Rule 97 amendments after this July 2024 compilation. No general clearance from a photograph.",
+      "parallel_regimes": [
+        "Drugs Rules",
+        "DPCO",
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Actual medicine, licence, schedule, packaging, warnings and source amendments"
+      ],
+      "requirement": "Labelling of medicines.—508[(1) The container of a medicine for internaluse shall— 509[(a) if it contains a drug substance specified in Schedule G, be labeled with following words in legible black coloured font size in completely red rectangular box:",
+      "rule": null,
+      "scope": "Medicine under the applicable schedule and date",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "NONE",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "fb5b7675a9a0e9cb539fa0131875922f1bdd290389a192aa1a67d0b9d871eeb7"
+      }
+    },
+    {
+      "audit_code": "E",
+      "bounded_rule": {
+        "checks": {
+          "director": {
+            "when": [
+              "registrant_is_company",
+              "document_responsible_director_recorded",
+              null
+            ]
+          },
+          "update": {
+            "when": [
+              "registry_particulars_changed",
+              "document_registry_annual_update",
+              null
+            ]
+          },
+          "validity": "document_registry_certificate_not_cancelled"
+        },
+        "date_basis": "filing_event",
+        "effect": "requirement",
+        "scope": {
+          "pcr_regulated_registrant": true
+        },
+        "track": "administrative"
+      },
+      "citation": {
+        "clause": "Rule 27(2)(d); Rule 27(3) proviso and (5)",
+        "official_url": "https://consumeraffairs.gov.in/public/upload/files/PCR_3rd_29May2026_1780376045.pdf",
+        "pdf_page": 3,
+        "source_id": "PCR-35",
+        "source_sha256": "643230e3b84eae6a3dfdd0417873ab9ba5687228cc724b08ac7d61a4b77dbefa"
+      },
+      "classification": "registration",
+      "effective_from": "2026-05-29",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [],
+      "history": null,
+      "id": "registry-2026",
+      "ledger_id": "registry-2026",
+      "open_question": "Reconcile operative text, temporal scope and other applicable instruments before decision use.",
+      "parallel_regimes": [
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Registration record, named director, change history, cancellation status"
+      ],
+      "requirement": "the name of the Director of the company responsible for violations under the Act and rules made thereunder.”; (ii) to sub-rule(3), the following proviso shall be inserted, namely:–– “Provided that the company or firm shall update annually its",
+      "rule": null,
+      "scope": null,
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "BOUNDED",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "643230e3b84eae6a3dfdd0417873ab9ba5687228cc724b08ac7d61a4b77dbefa"
+      }
+    },
+    {
+      "audit_code": "E",
+      "bounded_rule": {
+        "checks": {
+          "contact-email": "printed_complaints_email",
+          "contact-phone": "printed_complaints_phone",
+          "mrp": "printed_tax_inclusive_inr_mrp",
+          "origin": {
+            "when": [
+              "imported",
+              "printed_origin_or_manufacture",
+              null
+            ]
+          },
+          "party": "printed_loose_goods_party_and_address"
+        },
+        "date_basis": "listing_event",
+        "effect": "requirement",
+        "scope": {
+          "consumer_knows_type_and_quantity": true,
+          "loose_or_open": true,
+          "sold_online": true
+        },
+        "track": "package"
+      },
+      "citation": {
+        "clause": "Rule 26(g), including retained declarations",
+        "official_url": "https://consumeraffairs.gov.in/public/upload/files/2023.10.6%20amendment%20in%20PCR_1732871982.pdf",
+        "pdf_page": 4,
+        "source_id": "PCR-04",
+        "source_sha256": "c879c63b5b51e349c36a4e2a21837d0d7e5dfba11705256b83bcafd3c81325f5"
+      },
+      "classification": "candidate_obligation",
+      "effective_from": "2024-01-01",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [],
+      "history": null,
+      "id": "online-loose-commodities",
+      "ledger_id": "online-loose-commodities",
+      "open_question": "Reconcile operative text, temporal scope and other applicable instruments before decision use.",
+      "parallel_regimes": [
+        "PCR",
+        "e-commerce"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Order details and retained seller, origin, contact, MRP and quantity declarations"
+      ],
+      "requirement": "loose commodities ordered through e-commerce channels, where consumers are aware of the ordered commodity, its type and quantity: Provided that such commodities shall bear the following information, namely:- (i) name and address of manufacturer or marketer or brand",
+      "rule": null,
+      "scope": "Loose commodities ordered online where the consumer knows commodity, type and quantity",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "BOUNDED",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "c879c63b5b51e349c36a4e2a21837d0d7e5dfba11705256b83bcafd3c81325f5"
+      }
+    },
+    {
+      "audit_code": "E",
+      "bounded_rule": {
+        "checks": {
+          "additional-weight": {
+            "when": [
+              "printed_net_volume",
+              "printed_net_weight",
+              null
+            ]
+          },
+          "basis": {
+            "any": [
+              "printed_net_weight",
+              "printed_net_volume"
+            ]
+          }
+        },
+        "date_basis": "pcr_retail_event",
+        "effect": "requirement",
+        "scope": {
+          "fourth_schedule_11_oil_or_fat": true
+        },
+        "track": "package"
+      },
+      "citation": {
+        "clause": "Fourth Schedule serial 11, column 3",
+        "official_url": "https://consumeraffairs.gov.in/public/upload/files/2023.10.6%20amendment%20in%20PCR_1732871982.pdf",
+        "pdf_page": 5,
+        "source_id": "PCR-04",
+        "source_sha256": "c879c63b5b51e349c36a4e2a21837d0d7e5dfba11705256b83bcafd3c81325f5"
+      },
+      "classification": "candidate_obligation",
+      "effective_from": "2024-01-01",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [],
+      "history": null,
+      "id": "edible-oil-dual-unit-text",
+      "ledger_id": "edible-oil-dual-unit-text",
+      "open_question": "Reconcile operative text, temporal scope and other applicable instruments before decision use.",
+      "parallel_regimes": [
+        "PCR",
+        "FSSAI"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Dated product, declared volume and mass, and applicable measurement evidence"
+      ],
+      "requirement": "weight or volume and if the net quantity is declared by volume, the net quantity shall also be declared by weight” shall be substituted. [F. No. I-10/22/2021-W&M] NIDHI KHARE, Special Secy. Note: The principal rules were published in",
+      "rule": null,
+      "scope": "Confirm Fourth Schedule serial 11 commodity",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "BOUNDED",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "c879c63b5b51e349c36a4e2a21837d0d7e5dfba11705256b83bcafd3c81325f5"
+      }
+    },
+    {
+      "audit_code": "S",
+      "bounded_rule": null,
+      "citation": {
+        "clause": "Substituted Rule 46",
+        "official_url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2022/m_device/MDR_G.S.R.%20918%28E%29%20dt_31.12.2021_Amendment%20of%20rule%2046%20of%20MDR%20for%20Unique%20Device%20Identification.pdf",
+        "pdf_page": 2,
+        "source_id": "MDR-UDI-2021",
+        "source_sha256": "a638218fae19970b31c3888a1b5a39c5b41b2498842d421d03631637310df330"
+      },
+      "classification": "candidate_obligation",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [],
+      "history": null,
+      "id": "device-udi-appointed",
+      "ledger_id": "device-udi-appointed",
+      "open_question": "Identify any legally operative appointment order. The original 1 Jan 2022 date cannot be applied from the superseded text.",
+      "parallel_regimes": [
+        "MDR",
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Verified appointment order, scope, date and identifier format"
+      ],
+      "requirement": "Unique device identification of medical device.— With effect from such date as the Central Government may, by order specify, every medical device approved for manufacture for sale or distribution or import, shall bear a unique device identification in",
+      "rule": null,
+      "scope": "Medical device approved for manufacture for sale/distribution or import",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "NONE",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "a638218fae19970b31c3888a1b5a39c5b41b2498842d421d03631637310df330"
+      }
+    },
+    {
+      "audit_code": "H",
+      "bounded_rule": null,
+      "citation": {
+        "clause": "Section 18(1)",
+        "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/6660e561-336f-4f12-be1d-ddfdafd9d201/content",
+        "pdf_page": 10,
+        "source_id": "LM-ACT",
+        "source_sha256": "2922c9094b6138df44cd6e812237b1a8b3840a744dd0a03ca90fa9e4a17969f4"
+      },
+      "classification": "candidate_obligation",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [],
+      "history": {
+        "basis": "pcr_retail_event",
+        "note": "Apply independently scoped subordinate rules.",
+        "track": "routing"
+      },
+      "id": "act-packaged-declarations",
+      "ledger_id": "act-packaged-declarations",
+      "open_question": "Check the governing rules and applicable sector exceptions before assessing declarations. Act itself does not enumerate every package requirement.",
+      "parallel_regimes": [
+        "Legal Metrology Act",
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Product and package identity, activity and independently applicable declarations"
+      ],
+      "requirement": "No person shall manufacture, pack, sell, import, distribute, deliver, offer, expose or possess for sale any pre-packaged commodity unless such package is in such standard quantities or number and bears thereon such declarations and particulars in such manner",
+      "rule": null,
+      "scope": "Pre-packaged commodity and specified commercial acts",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "NONE",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "2922c9094b6138df44cd6e812237b1a8b3840a744dd0a03ca90fa9e4a17969f4"
+      }
+    },
+    {
+      "audit_code": "S",
+      "bounded_rule": null,
+      "citation": {
+        "clause": "Section 18(2)",
+        "official_url": "https://indiacode.gov.in/server/api/core/bitstreams/6660e561-336f-4f12-be1d-ddfdafd9d201/content",
+        "pdf_page": 10,
+        "source_id": "LM-ACT",
+        "source_sha256": "2922c9094b6138df44cd6e812237b1a8b3840a744dd0a03ca90fa9e4a17969f4"
+      },
+      "classification": "candidate_obligation",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [],
+      "history": null,
+      "id": "act-advertised-quantity",
+      "ledger_id": "act-advertised-quantity",
+      "open_question": "Verify the relevant advertisement date, rule 31 and any later amendments.",
+      "parallel_regimes": [
+        "Legal Metrology Act",
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Original advertisement and publication date, price and net contents as prescribed"
+      ],
+      "requirement": "Any advertisement mentioning the retail sale price of a pre-packaged commodity shall contain a declaration as to the net quantity or number of the commodity contained in the package in such form and manner as may be prescribed.",
+      "rule": null,
+      "scope": "Advertisement mentioning retail sale price of a pre-packaged commodity",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "NONE",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "2922c9094b6138df44cd6e812237b1a8b3840a744dd0a03ca90fa9e4a17969f4"
+      }
+    },
+    {
+      "audit_code": "S",
+      "bounded_rule": null,
+      "citation": {
+        "clause": "Rule 4(1)(f), (i)",
+        "official_url": "https://moef.gov.in/uploads/2017/08/PWM-Rules-2016-English.pdf",
+        "pdf_page": 3,
+        "source_id": "PWM-2016",
+        "source_sha256": "57b1e8ad969b8fba85072666401dc37ecea905804076716e62778309bbbd63d4"
+      },
+      "classification": "candidate_obligation",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [],
+      "history": null,
+      "id": "plastic-pan-tobacco",
+      "ledger_id": "plastic-pan-tobacco",
+      "open_question": "Reconcile post-2016 amendments with the express 2026 FSSAI cross-reference before a decision.",
+      "parallel_regimes": [
+        "Plastic Waste Management",
+        "FSSAI",
+        "PCR"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Physical package construction and composition; distinguish sachets from other containers"
+      ],
+      "requirement": "sachets using plastic material shall not be used for storing, packing or selling gutkha, tobacco and pan masala; g) recycling of plastic waste shall conform to the Indian Standard: IS 14534:1998 titled as Guidelines for Recycling of Plastics,",
+      "rule": null,
+      "scope": "Sachets or specified plastic material used for pan masala, gutkha and tobacco",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "NONE",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "57b1e8ad969b8fba85072666401dc37ecea905804076716e62778309bbbd63d4"
+      }
+    },
+    {
+      "audit_code": "E",
+      "bounded_rule": {
+        "checks": {
+          "dimensions-channel": {
+            "any": [
+              "printed_dimensions_match_measurement",
+              {
+                "all": [
+                  "printed_scan_instruction",
+                  "qr_dimensions_match_measurement"
+                ]
+              }
+            ]
+          }
+        },
+        "date_basis": "pcr_retail_event",
+        "effect": "requirement",
+        "scope": {
+          "chapter_ii_applies": true,
+          "dimensions_declaration_required": true,
+          "electronic_product": true
+        },
+        "track": "package"
+      },
+      "citation": {
+        "clause": "Rule 6(1)(f), electronics dimensions proviso",
+        "official_url": "https://consumeraffairs.gov.in/public/upload/files/2023.6.23%20QR%20Code%20PCR%20amendment_1732871827.pdf",
+        "pdf_page": 3,
+        "source_id": "PCR-08",
+        "source_sha256": "9907a586752b31fc374b4ebd6c30fe3c3cd38c313367adec7dc96b0548a5e6b6"
+      },
+      "classification": "candidate_obligation",
+      "effective_from": "2023-06-23",
+      "effective_to_exclusive": null,
+      "exemption_scope": null,
+      "fields": [],
+      "history": null,
+      "id": "electronics-size-qr",
+      "ledger_id": "electronics-size-qr",
+      "open_question": "Reconcile operative text, temporal scope and other applicable instruments before decision use.",
+      "parallel_regimes": [
+        "PCR",
+        "BIS"
+      ],
+      "qualified_review": "PENDING_QUALIFIED_REVIEW",
+      "required_evidence": [
+        "Printed scan direction, accessible QR payload and verified product dimensions"
+      ],
+      "requirement": "in clause (f), for the proviso ,the following proviso shall be substituted, namely:- “Provided that in the case of an electronic product, the package of such product shall inform the consumers to scan the QR code for the",
+      "rule": null,
+      "scope": "Electronic product with relevant dimensions",
+      "supersedes": null,
+      "test_fixture": null,
+      "verification": {
+        "candidate_predicate": "BOUNDED",
+        "exact_provision_and_scope_reconciled": false,
+        "qualified_approval": false,
+        "source_identified": true,
+        "stable_source_digest": "9907a586752b31fc374b4ebd6c30fe3c3cd38c313367adec7dc96b0548a5e6b6"
+      }
+    }
+  ],
+  "source_supplement_sha256": "20f05643614a9eac5c0ba93ca58638a57d4d874c5d772eb412964baa2e5162e7",
+  "version": "remediation-review-v1"
+}

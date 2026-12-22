@@ -1,0 +1,15 @@
+{
+  "version": "10D.1",
+  "decision_grade": false,
+  "approvals": [],
+  "required_fields": [
+    "reviewer_identity",
+    "credentials_and_jurisdiction",
+    "date",
+    "obligation_ids",
+    "interpretation_and_scope",
+    "decision",
+    "evidence_reviewed",
+    "qualifications_or_exclusions"
+  ]
+}

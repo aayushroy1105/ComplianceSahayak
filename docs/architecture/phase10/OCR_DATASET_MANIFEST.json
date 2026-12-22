@@ -1,0 +1,28 @@
+{
+  "schema": "compliancesahayak-independent-ocr-manifest/v1",
+  "status": "HOLDOUT_EMPTY",
+  "packages": [],
+  "denominators": {
+    "independent_packages": 0,
+    "independent_design_groups": 0,
+    "independent_images": 0,
+    "independent_adjudicated_fields": 0,
+    "independent_reference_characters": 0,
+    "independent_reference_words": 0
+  },
+  "excluded_prior_diagnostics": [
+    {
+      "path": "scripts/legacy/ai-ocr/temp_crop.jpg",
+      "sha256": "f929155134079654e4e15836a18859c4b8483dea77e0b59a28bfa57af1005d8c",
+      "kind": "PREVIOUSLY_USED_PHOTOGRAPHED_CROP",
+      "annotation_manifest_sha256": "d4f228277e143f8d9e961f9fafe730b1bd89783bccf1d9854da159bc0d0736a7",
+      "reason": "Development regression crop, one annotator, incomplete panels; independent permission and adjudication not documented"
+    },
+    {
+      "path": "tests/fixtures/sample_package.jpg",
+      "sha256": "40390a1b01ec5d27a4953c2a6fa06bd21bf7605a3d49660133dfc7f06c1a7e40",
+      "kind": "SYNTHETIC_WORKFLOW_FIXTURE",
+      "reason": "Synthetic integration evidence only"
+    }
+  ]
+}

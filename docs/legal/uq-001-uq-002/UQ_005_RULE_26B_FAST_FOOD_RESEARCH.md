@@ -1,0 +1,56 @@
+# UQ-005 · Rule 26(b) fast food
+
+**Disposition `OPEN_QUALIFIED_REVIEW`.** The original wording and the packing link are verified. EXM-005 and PROV-0057 require qualified interpretation for borderline actors and food.
+
+## Text, scope and history
+
+G.S.R. 202(E), 7 March 2011, states commencement on 1 April 2011 in Rule 1(2). The original Rule 26 chapeau ends across physical pp. 67–68. Clause (b) reads “any package containing fast food items packed by restaurant or hotel and the like;”. The image confirms “like”, correcting the inherited corrupted OCR. Read the chapeau and clause together for the scope of the package exemption. The original rule definitions and the parent Act's pre-packaged commodity definition are relevant at threshold. Establish whether there was a predetermined quantity packed without the purchaser present before assessing any exemption. The accepted amendment history includes later changes to other Rule 26 clauses, including 722(E) rule 6 inserting Rule 26(g) for distinct e-commerce loose commodities. The reviewed chain does not establish a substitution of the words in 26(b). The official DoCA text search and external court search did not supply an exhaustive current-law consolidation. [G.S.R. 202(E), Rules 1–2 and 26, pp. 37–39, 67–68](https://consumeraffairs.gov.in/public/upload/files/8_1732871406.pdf#page=67) · [LM Act ss. 2(l), 18, physical pp. 6, 10](https://indiacode.gov.in/server/api/core/bitstreams/6660e561-336f-4f12-be1d-ddfdafd9d201/content) · [722(E), r. 6, pp. 4–5](https://egazette.gov.in/WriteReadData/2023/249218.pdf#page=4)
+
+## Competing coverage readings
+
+- **Functional similarity.** “And the like” can include a comparable food-service establishment. A kitchen-only operator, café, takeaway counter or food-court operator may present a stronger case if it prepares and directly packs a ready-to-eat meal for immediate consumption as part of its food service. The rule does not expressly require dine-in seating or exclude delivery. Each remains a factual and legal question.
+- **Narrower class.** Read the extension in light of “restaurant or hotel” and retain the separate “fast food” and “packed by” conditions. A long-life manufactured product resold in the original sealed package presents a weaker case, even when sold at a restaurant. A grocery store's food-service counter may differ from its retail shelf. For outsourced preparation or packing, obtain the actual packer's identity and relationship. A marketplace or courier is a channel that may change the relevant evidence and roles. Its involvement alone does not show either eligibility or ineligibility. [G.S.R. 202(E), r. 26(b), physical p. 68](https://consumeraffairs.gov.in/public/upload/files/8_1732871406.pdf#page=68)
+
+## Proof and parallel law
+
+The evidence bundle needs establishment identity and function, food-service licence and premises, menu and nature of food, preparation and packing actors, packing place and time, order and transaction times, package and label, immediacy of intended consumption, retail shelf life, and marketplace or courier records. A licence or business label informs character without proving who packed the particular package. Record missing evidence as unresolved.
+
+FSSAI food-service display and pre-packaged food labelling are separate inquiries. The 2020 Regulations address pre-packaged food in Chapter 2 and food-service displays in Regulation 9. Identify category, applicable licensing threshold, exemptions, dates and subsequent FSSAI amendments. A PCR decision cannot settle food safety, allergens, licence compliance or food-service display. [FSSAI Labelling and Display Regulations, 2020, physical pp. 28–39](https://egazette.gov.in/WriteReadData/2020/223635.pdf#page=38)
+
+**Search limit.** DoCA search for “fast food Rule 26” and Indian Kanoon exact-phrase “fast food items” + “packed commodities” were attempted at the cutoff. The latter returned HTTP 403. The bounded search established no controlling decision deciding EXM-005. Resolve any later instrument or controlling court decision before qualified sign-off.
+
+**Hospitality analogy.** In *Federation of Hotel and Restaurant Associations of India v. Union of India*, Supreme Court, 12 December 2017, C.A. No. 21790 of 2017, ¶¶13, 15–17, the Court held that the two metrology regimes did not prohibit above-MRP mineral water supplied in composite hotel and restaurant service transactions. Paragraph 15 distinguishes the pre-packaged commodity definition from the issue it decided. That decision helps distinguish an indivisible service supply from a standalone retail sale. It does not construe Rule 26(b)'s “fast food”, “packed by” or “and the like”. It supplies no categorical delivery, cloud-kitchen or grocery exception. The judgment text was inspected in a mirror. Official PDF pagination and a parallel or neutral citation were not independently verified here. [Judgment, ¶¶13, 15–17](https://www.advocatekhoj.com/library/judgments/index.php?go=2017/december/federation-of-hotel-and-restaurant-associations-of-india-vs-union-of-india-and-ors-41)
+
+## AI-provisional establishment treatment
+
+| Scenario | Stronger interpretation and limits |
+| --- | --- |
+| Restaurant or hotel packs an in-house ready-to-eat meal | Strongest textual fit when the particular food and actual packer are proved. A separately retailed factory package remains a different case. |
+| Café or takeaway counter packs its own prepared food | Fact-dependent functional similarity. Confirm operation as a food-service business, actual packing and immediate-use context. |
+| Cloud kitchen | Fact-dependent. Lack of dining space is not an express disqualifier. Confirm the operator, preparation and packing entity, and service versus sealed retail offering. Counterargument limits similarity to conventional restaurant/hotel operations. |
+| Food court | Attribute packing and service to the particular stall rather than the premises operator by default. Require the transaction and packaging record. |
+| Grocery or supermarket | Weak claim for independently manufactured shelf stock. In-house meal service by a comparable food-service operation remains possible on proven facts. |
+| Third-party prepared, independently packed or delivered | Preparing and packing are different acts. Ordinary delivery does not change who packed the food. Independently packed retail goods normally fail the “packed by” link on this reading. Agency or outsourced arrangements remain fact-dependent. |
+
+Rule 26's chapeau addresses applicability of the PCR to the qualifying package. Do not infer a licence exemption, FSSAI label exemption, permission to misstate quantity, or relief for an unrelated package. The exact scope where a distinct actor-level registration or enforcement issue remains requires separate inquiry. Use the fact framework above, not a business-label whitelist. Moderate confidence on the explicit packing criterion, limited confidence on the edge categories. [G.S.R. 202(E), physical pp. 22, 67–68](https://consumeraffairs.gov.in/public/upload/files/8_1732871406.pdf)
+
+## Establishment and transaction matrix
+
+Start with the particular package, even if one undertaking operates in several capacities. Record food type, intended consumption, dates, preparer, actual packer, packing site, when the quantity was predetermined, label and sale channel. Immediate consumption and made-to-order packing inform whether the food and establishment fit the text. They are evidence, rather than additional express Rule 26(b) conditions. Applying the exemption also requires checking the parent Act's definition and incident of sale. A positive PCR exemption does not displace independently applicable food safety, labelling or display duties. [LM Act s. 2(l), p. 6](https://indiacode.gov.in/server/api/core/bitstreams/6660e561-336f-4f12-be1d-ddfdafd9d201/content#page=6) · [PCR r. 26 opening and (b), pp. 67–68](https://consumeraffairs.gov.in/public/upload/files/8_1732871406.pdf#page=67) · [Food Safety and Standards Act s. 23, p. 25](https://stg-old.fssai.gov.in/upload/uploadfiles/files/FOOD-ACT.pdf#page=25)
+
+| Establishment | Facts and provisional classification |
+| --- | --- |
+| Restaurant | Kitchen-prepared fast food packed by staff and sold for takeaway is a strong case. Inspect ticket, packing activity and package. Factory-packed shelf goods retailed alongside meals need separate treatment. |
+| Hotel | Direct restaurant or room-service packing of fast food supports the express hotel limb. Verify actual hotel packing. Minibar or gift-shop retail packets from outside suppliers present different facts. |
+| Cafe | A prepared snack packed by cafe staff may fit “and the like” on evidence of restaurant-like service. Separately investigate sealed stock and retail shelf life. |
+| Takeaway counter | Verify who runs the counter and whether it prepares or packs ready food. A service counter can resemble a restaurant. A counter only reselling sealed packets has weaker grounds. |
+| Cloud kitchen | A restaurant-like kitchen directly packing meals can make the functional case without a dining room. Identify kitchen/operator, packer and fulfilment arrangement. Whether the text covers delivery-only operations requires interpretation. |
+| Food court | Analyse the specific concession and packing stage. Common premises and checkout do not settle whether restaurant staff, a vendor or a central fulfilment unit packed the product. |
+| Catering establishment | Verify direct food service and who packs, the individual or bulk form, purchaser, contractual delivery and hours to consumption. Event meal service may be analogous. Advance sealed catering stock warrants separate analysis. |
+| Central kitchen supplying outlets | Identify legal operator, whether packages are sealed centrally or packed at outlet, distribution versus direct customer sale, and shelf life. Separate bulk supply from direct fulfilment of restaurant orders. Central factory-like packing weakens the analogy. |
+| Third-party contract packer | Verify job order, custody, responsibility and packing premises. A restaurant label or instruction does not establish packing by the restaurant. Agency or functional attribution needs legal review. |
+| Grocery retailer | A distinct in-store prepared-food counter that packs its own fast food presents a narrow analogy. Grocery retail and ordinary pre-packed stock alone give weak grounds. Separate counter staff and sale records. |
+| Supermarket | Test each fresh-food concession or in-house kitchen separately from the supermarket's prepackaged inventory. Record concession identity, packer and who sells the packaged unit. |
+| Delivery platform | A routing or delivery intermediary does not establish actual packing. Trace restaurant packing and any platform repacking, stockholding or sales role. Analyse the platform's independent duties separately. |
+
+Federation of Hotel and Restaurant Associations of India addresses hotel or restaurant service and packaged water in a different statutory and factual context. It supports scrutiny of transaction character. It does not determine the terms of the Rule 26(b) exemption for the twelve categories. Keep EXM-005 in individual fact review, with no presumed eligibility.

@@ -1,0 +1,103 @@
+{
+  "project": {
+    "name": "ComplianceSahayak",
+    "projectId": "projects/14474284752258384513",
+    "createTime": "2026-09-08T15:55:32.954509Z",
+    "updateTime": "2026-09-09T13:32:31.345368Z",
+    "projectType": "TEXT_TO_UI_PRO",
+    "origin": "STITCH",
+    "deviceType": "DESKTOP"
+  },
+  "screens": [
+    {
+      "id": "104a694992b84e1982a8489f55866fa5",
+      "name": "projects/14474284752258384513/screens/104a694992b84e1982a8489f55866fa5",
+      "title": "Officer Reports",
+      "width": 2560,
+      "height": 3924,
+      "deviceType": "DESKTOP",
+      "screenshot_url": "https://lh3.googleusercontent.com/aida/AEtjO1WVBgnThBpc2yZEajhjUuAYoofbHxUWDnef5JV1VnzFE6wjN5X-27oe_ISn8zYL3Tzx2TWvwxxpha_pCN5hOilFi5vIsl74Z7RYODLAC_pSrXCAG3Zc5ywEHVezOsxACuUre7203rGx3xPfMqrr8P5fs9anJpzUq0mSvDEwa_B1-RlcIT_nVn_F1GOKontaRR7FQjCSEP73a5EbGoFk6aTb_mrMNBUbypDYwt7wL9Dj3MQWEYa2RTa43Ok",
+      "htmlCode_url": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sXzAwMDY1YjBiYWUwNmJiZTUwNTIyYTQ1MzU1MDNiZWI0EgsSBxC8oIfNkRIYAZIBJAoKcHJvamVjdF9pZBIWQhQxNDQ3NDI4NDc1MjI1ODM4NDUxMw&filename=&opi=89354086"
+    },
+    {
+      "id": "914ae4956b6f418a8bfd21b84d034947",
+      "name": "projects/14474284752258384513/screens/914ae4956b6f418a8bfd21b84d034947",
+      "title": "Manufacturer & Repeat Findings",
+      "width": 2560,
+      "height": 3314,
+      "deviceType": "DESKTOP",
+      "screenshot_url": "https://lh3.googleusercontent.com/aida/AEtjO1UlFpR9npP0_LfZxtYqWOU60Tu9_cXakrwndor9d4tZtgkFITc4p2nZfNyvDnxxTfXFQOzO762pyKhvHYHJARB3gBZSRBDcmCJ-3vHtUFtCmABPeOcwTTCEZZtEePLrXNokG1Duyu-rvzZ2XNFsJQEIRzfawyCjlKB8ggXrOjHJ7uDPgeMRXxP9pLuOUP7RAaZnHdStfbctUxSbScuhutg9mM9W8ZpFb4Qj-SVm8QIRy9-ZQhAVM6IgmaI",
+      "htmlCode_url": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sXzAwMDY1YjBiYWVmOWY5NGQwMmQzZmM2NjQ2MzFmNjk0EgsSBxC8oIfNkRIYAZIBJAoKcHJvamVjdF9pZBIWQhQxNDQ3NDI4NDc1MjI1ODM4NDUxMw&filename=&opi=89354086"
+    },
+    {
+      "id": "b030ed45dc0042f3ba21ebd52a398831",
+      "name": "projects/14474284752258384513/screens/b030ed45dc0042f3ba21ebd52a398831",
+      "title": "Officer Compliance Dashboard",
+      "width": 2560,
+      "height": 2616,
+      "deviceType": "DESKTOP",
+      "screenshot_url": "https://lh3.googleusercontent.com/aida/AEtjO1X46AetxPA52G9YNL4pLN6pFsoaPkrkB2VgFztqBH8J5ltsJwG6KX-0KedUPrqUW8lRPR3SaxrRDxD6GMJlfEooFaxKsSIZLNshMQD7yE004Gx2TogL57F7eHhI6z2SBTdWKFFuIZM0ChTnAvYzvz7I2dOohYENYhNnKCgpDcrjxHizXbQai4ge-zj8NxMpX2Ykjtguid7sLGtuTcJhZoteWid6HAd31k5h0ceUPIuNwwfHd55AslQXfQyZ",
+      "htmlCode_url": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sXzAwMDY1YjBjNTcwMDNiNjUwNzBkY2EyMTRmMTEyZTBlEgsSBxC8oIfNkRIYAZIBJAoKcHJvamVjdF9pZBIWQhQxNDQ3NDI4NDc1MjI1ODM4NDUxMw&filename=&opi=89354086"
+    },
+    {
+      "id": "77af0229fdd24672985ec7d0499be0e2",
+      "name": "projects/14474284752258384513/screens/77af0229fdd24672985ec7d0499be0e2",
+      "title": "Map",
+      "width": 2560,
+      "height": 2512,
+      "deviceType": "DESKTOP",
+      "screenshot_url": "https://lh3.googleusercontent.com/aida/AEtjO1XFqBRy301YPMDIFJ9QQjs6okmbXRVDD5fwaAOgYpG89Ct_XXMXIP8zdBOBVqKJITMhQF11w-5eb3zs01eHqWDIJGvfsATW7psGSzH6TGWqYsJeX9RqeO1m0-lwyzY3xrhnmaIqkgjQJwICJ2p48yXqXdMxhuLTLxOfod79gjnOeSjmkWJrPLxzM0YerQbffDFM1Ka64BayO2mdP65x1bKjv_oIC0QkAgDgzdSCcDag-xIIN03gTANyWH8",
+      "htmlCode_url": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sXzAwMDY1YjBiYWVkNWUyOWUwMmQzYzI5MmJiMDU4ZWIwEgsSBxC8oIfNkRIYAZIBJAoKcHJvamVjdF9pZBIWQhQxNDQ3NDI4NDc1MjI1ODM4NDUxMw&filename=&opi=89354086"
+    },
+    {
+      "id": "a70c3e0785844f5abdd41092e974f0ce",
+      "name": "projects/14474284752258384513/screens/a70c3e0785844f5abdd41092e974f0ce",
+      "title": "Officer History",
+      "width": 2560,
+      "height": 3480,
+      "deviceType": "DESKTOP",
+      "screenshot_url": "https://lh3.googleusercontent.com/aida/AEtjO1UQdmgoEJ_DtAqDu7095vYiaXc0_vNHc3dXBwWWpOTkNgMmD0Oeon7rHME6vVw4q5jOd5RRiZsiMx-Te8MTruQCpB_OpWO4J2Vj5jwuZs_kipveVMj7OULjF5uoGEHyaJZ4F5mCop3kf97bh9Fi9sQjCSKOPMLz-nXwexrdaar2ZDeCX3TLx7g4WJkRK8sdFZQ5MfnXJW7mLWfQZh9PjfSdw01HHy8zlM02gciT3DJAtXbVgnHHS9xcECc",
+      "htmlCode_url": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sXzAwMDY1YjBiYWRmMjBkN2MwN2UwMDY4ZDNlMWM2MTZkEgsSBxC8oIfNkRIYAZIBJAoKcHJvamVjdF9pZBIWQhQxNDQ3NDI4NDc1MjI1ODM4NDUxMw&filename=&opi=89354086"
+    },
+    {
+      "id": "bd55f89afb404cbbbdd05b92e176c97e",
+      "name": "projects/14474284752258384513/screens/bd55f89afb404cbbbdd05b92e176c97e",
+      "title": "Inspection Dossier",
+      "width": 2560,
+      "height": 5188,
+      "deviceType": "DESKTOP",
+      "screenshot_url": "https://lh3.googleusercontent.com/aida/AEtjO1UafU0SL4cw0tjIgi9RmvpLgCld9MioDVjYCF5C_exAGjv9qco5zClP-jD_-toSBHbZv2niDGMoooYksLfH9GdzZzWHIGHZdCw_5RKOUXtQpjU7WfL4xwGNmCCRae6Es_tQ4sDJaC2pk14wurHZ23Lv4L2qFgw2eoqmCKtz0K4puUM4LmUzZQnZ2dTNe0Oa060x8hmezhtGEmXmeKIqdi6GAORdrB1GmCu4isaKcQozYIcFN2hXJOk89OjW",
+      "htmlCode_url": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sXzAwMDY1YjBiYWU0M2RmNTMwOTEwNGZkNTVmMGQ2ZDEyEgsSBxC8oIfNkRIYAZIBJAoKcHJvamVjdF9pZBIWQhQxNDQ3NDI4NDc1MjI1ODM4NDUxMw&filename=&opi=89354086"
+    },
+    {
+      "id": "9a099f71f60a4985b0e3beb9972c011a",
+      "name": "projects/14474284752258384513/screens/9a099f71f60a4985b0e3beb9972c011a",
+      "title": "Analytics",
+      "width": 2560,
+      "height": 3640,
+      "deviceType": "DESKTOP",
+      "screenshot_url": "https://lh3.googleusercontent.com/aida/AEtjO1XDf1SLu_ggznoU4Yn6-0fSyfDuv9UZ7dEVjAWT6cLBUEUosCD9v5gFSno6jzOAMV62f6_NuoWw_gZLpXq88GDhfprFZqvXfTZN-Aj29hAJOk8jH-Uu4Be-FbWNJaIDB_FWuTimQcIZY6jO-d1Ls64V_MdKV6_-b2CYxVNhj44nS-9916YB39LASKpB-4o3ihRehn66YbvNOh3c-uQ0UYEsPrxdFndBzZYvXizSasIA4OYOpqGJR7Kg3FY",
+      "htmlCode_url": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sXzAwMDY1YjBiYWYyNjQ4ZDQwMWE2MmQ2ZDc2Mjc1MTU1EgsSBxC8oIfNkRIYAZIBJAoKcHJvamVjdF9pZBIWQhQxNDQ3NDI4NDc1MjI1ODM4NDUxMw&filename=&opi=89354086"
+    },
+    {
+      "id": "7ef31f48f36540869c46003604047d8d",
+      "name": "projects/14474284752258384513/screens/7ef31f48f36540869c46003604047d8d",
+      "title": "New Inspection",
+      "width": 2560,
+      "height": 2876,
+      "deviceType": "DESKTOP",
+      "screenshot_url": "https://lh3.googleusercontent.com/aida/AEtjO1Uyi_SBgeagCHGtCSBcZfQycEA_HPUe9vJEEVaruH_iiYqiHAKl5kyapDit1V03rUxBBunq7dQ1t36EJLX7hG9_uXbs-dS3Kd_3yjt37e6UBY4pRxiwmDO1h6Z2lG14N1GbjfFAJSD9wDgNv-GLthVZpEP9JK2GrOIYFvZvzK4duYuYhPnGUzLEeB0X9z5yReX6IVvlcLI6WjWBAK4MgCJHuPMd0yGpuZ6z31aR_h7e5bN-16bzGHUV0_5u",
+      "htmlCode_url": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sXzAwMDY1YjBiYWYwOGQ2N2UwN2UwMDY4ZDNlMWM2MTZkEgsSBxC8oIfNkRIYAZIBJAoKcHJvamVjdF9pZBIWQhQxNDQ3NDI4NDc1MjI1ODM4NDUxMw&filename=&opi=89354086"
+    },
+    {
+      "id": "151f7e0589784c7ca4a6d158957eb065",
+      "name": "projects/14474284752258384513/screens/151f7e0589784c7ca4a6d158957eb065",
+      "title": "Compliance Rules",
+      "width": 2560,
+      "height": 3764,
+      "deviceType": "DESKTOP",
+      "screenshot_url": "https://lh3.googleusercontent.com/aida/AEtjO1X7u8UJuGKNPIHaJaJQlIbbkG2AuU_7ZA1ZxJHRu59bKZxQZAxhkOx5Px0jTSCNoeJ6PYzvVikiYEuQU2AAWwmXg4Ev6dk3QH9XCuhMxwSPCFYDzgvhMW4tDqmuNp9XlDVRYjhyAzDtANv3qxgW1Iwdiu__799o3oslgwO_LgmgdUzo8iEAN8LBvvKLXEtVvE-gWh2m6WfGpRt4eIVlTq5II-l5FgquQfQGQG1SGFsZlc6xv2YqeX8IdDCX",
+      "htmlCode_url": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sXzAwMDY1YjBiYWUyNWZhMGYwN2M0ZjM2MTUwMzg0ZmVjEgsSBxC8oIfNkRIYAZIBJAoKcHJvamVjdF9pZBIWQhQxNDQ3NDI4NDc1MjI1ODM4NDUxMw&filename=&opi=89354086"
+    }
+  ]
+}

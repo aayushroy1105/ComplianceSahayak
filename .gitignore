@@ -1,5 +1,6 @@
 # macOS
 .DS_Store
+/Icon[[:cntrl:]]
 
 # Environment / secrets
 .env
@@ -65,7 +66,7 @@ service-account*.json
 
 
 # Generated AI/vector database
-SIH_AI/.chroma_db/
+.chroma_db/
 
 # Runtime/process files
 *.pid
@@ -75,17 +76,24 @@ user_token.txt
 *_token.txt
 
 # Generated test artifacts
-SIH_FRONTEND/test-results/
-SIH_FRONTEND/analysis_result.json
+apps/frontend/test-results/
+apps/frontend/analysis_result.json
 
-# Temporary development scripts
-e2e_auth_test.py
-update_newscan.py
-update_newscan_2.py
+# Local restructuring evidence and private historical material
+/.phase7/
+/scripts/legacy/private/
+/docs/project/archive/local-backend/
+E2E_LOCAL_CREDENTIALS.txt
+/apps/backend/uploads/
 
 # Scratch/debug scripts
-SIH_BACKEND/backend/scratch/
+apps/backend/scratch/
 
 # Local inspection/test images
-SIH_AI/*_Back.jpeg
-SIH_AI/*_Back_processed.jpg
+services/ai-ocr/*_Back.jpeg
+services/ai-ocr/*_Back_processed.jpg
+
+.projectmem/events.jsonl
+.projectmem/watch.pid
+.projectmem/watch.log
+.projectmem/structure.json

@@ -1,0 +1,21 @@
+{
+  "generation": "10C.1",
+  "state": "PENDING",
+  "approval_count": 0,
+  "required_roles": [
+    "Legal Metrology",
+    "Food safety",
+    "Drugs and cosmetics",
+    "State or UT excise"
+  ],
+  "entry_fields": [
+    "reviewer_identity",
+    "reviewer_role",
+    "reviewed_on",
+    "obligation_ids",
+    "approved_interpretation_or_requested_change",
+    "scope_limits",
+    "unresolved_items"
+  ],
+  "signoffs": []
+}

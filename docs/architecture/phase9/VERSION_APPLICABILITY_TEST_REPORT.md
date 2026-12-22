@@ -1,0 +1,5 @@
+# Version and applicability test report
+
+Synthetic v1 and v2 cover publication visibility, a date after amendment publication and before commencement, the exact commencement date, a post-substitution date and a historical date. Version selection uses the pinned event basis and inclusive-start/exclusive-end intervals. A predecessor missing from the pinned registry is invalid. A future published version, unresolved transition, ambiguity or missing timing produces uncertainty. Different jurisdiction, commodity or actor produces an out-of-scope technical diagnostic for explicitly scoped synthetic data.
+
+Existing Phase 8 tests continue to cover overlapping versions, missing commencement, source pin mismatch, and wrong event basis. The new suite checks that a selected historical synthetic version surfaces the historical flag without issuing a legal outcome. The former Rule 26(d) remains a distinct historical research record. The selected dates from the tests do not become legal dates for any of the 43 candidates or 12 exemption records.

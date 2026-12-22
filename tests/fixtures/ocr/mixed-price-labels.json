@@ -1,0 +1,14 @@
+[
+  {"category":"food pouch","text":"Unit Sale Price: Rs. 0.40/g MRP Rs. 199.00","mrp":199},
+  {"category":"cosmetic bottle","text":"Unit price Rs. 2/ml Maximum Retail Price Rs. 250","mrp":250},
+  {"category":"household carton","text":"Unit Sale Price: Rs. 0.60/g Retail Sale Price Rs. 180","mrp":180},
+  {"category":"electronics carton","text":"Unit price Rs. 20 per unit MRP Rs. 500","mrp":500},
+  {"category":"food tin","text":"MRP Rs. 140 Unit price Rs. 1.40/g","mrp":140},
+  {"category":"toiletry tube","text":"Maximum Retail Price Rs. 105","mrp":105},
+  {"category":"garment tag","text":"MRP Rs. 749 (inclusive of all taxes)","mrp":749},
+  {"category":"household refill","text":"Unit price Rs. 2/ml","mrp":null},
+  {"category":"food bottle","text":"Unit Sale Price Rs. 1.50 per ml","mrp":null},
+  {"category":"cosmetic jar","text":"Unit price Rs. 2/ml MRP 04","mrp":null},
+  {"category":"electronics pouch","text":"Buyback Price Rs. 10","mrp":null},
+  {"category":"food packet","text":"Net Quantity 100 g","mrp":null}
+]

@@ -1,0 +1,10 @@
+# Dataset annotation and adjudication
+
+1. The custodian verifies permission and assigns opaque package, image, design and reviewer IDs. Freeze originals and reserve holdout groups before inspecting predictions.
+2. Two verified human annotators independently view original images with no access to OCR predictions or each other's submissions. Record declaration fields, verbatim readable text, panel, visibility and normalized bounding box `[left, top, right, bottom]` where localized. Preserve spelling and script. Use `AMBIGUOUS` for unreadable or partially visible field content without a reliable value, and `OUT_OF_FRAME` when the relevant area is outside the capture. Use `PACKAGE_ABSENT` only after reviewing all relevant package panels and recording panel completeness.
+3. Preserve each submission separately with its SHA-256 and read-only custody. Record annotator ID, `blind: true`, `origin: HUMAN_INDEPENDENT` and all required fields. Preserve uncertainty and differences in text, location and panel assignment.
+4. A third human adjudicator compares the submissions against original bytes. Record the resolution and rationale in an adjudication record and preserve the field decisions and readable reference transcripts by panel. Leave unresolvable observations ambiguous. Pin the adjudication artifact and freeze the dataset manifest.
+5. Run the existing OCR/extraction configuration against original bytes in isolated infrastructure. Record version and config digest in the custodian's run record. Export package-keyed predictions privately, hash the export and run the benchmark against the frozen reference manifest. Publish aggregate metrics with denominators and retain private artifacts for replay.
+6. Correct reference errors through a new version with new hashes and a supersession record. Keep earlier artifacts and metrics reproducible.
+
+The validator checks distinct reviewer identifiers and equality with pinned submissions. Human custodians verify identity, independence and the audit trail. Automated comparison and scoring never supply reference text.

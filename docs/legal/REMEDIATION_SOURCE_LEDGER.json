@@ -1,0 +1,2926 @@
+{
+  "version": "remediation-source-v1",
+  "as_of": "2026-12-01",
+  "base_ledger_sha256": "5b8dd5b45fb23ba41da53cd5a1d1a43329f7ae434f0ef1f10d10567a958872f8",
+  "source_updates": {
+    "PCR-910": {
+      "path": "docs/legal/sources/remediation/pcr-910-tripura-high-court-compilation.pdf",
+      "sha256": "5a7e8fdba093077411a66eb75abe3c11ad495a2a647d4470964076addbd8282d",
+      "url": "https://thc.nic.in/Central%20Governmental%20Rules/Legal%20Metrology%20%28Package%20Commodities%29%20Rules%2C%202011.pdf",
+      "pdf_pages": 52,
+      "visually_checked_pages": [
+        40,
+        41
+      ],
+      "classification": "OFFICIAL_COURT_MIRROR_GAZETTE_FACSIMILE",
+      "identifier": "CG-DL-E-30122022-241508",
+      "direct_source": "PCR-910-GAZETTE",
+      "gazette_issue_date": "2022-12-29",
+      "gazette_identifier_date": "2022-12-30",
+      "notification_date": "2022-12-29"
+    },
+    "FSSAI-LABEL-2020": {
+      "path": "docs/legal/sources/remediation/fssai-labelling-and-display-2020-gazette.pdf",
+      "sha256": "c23820b2952ca06ec22dca1cf7c14897441ffb2d290bd1940dd48b09a2f39b7a",
+      "url": "https://stg-old.fssai.gov.in/upload/notifications/2020/12/5fd87c6a0f6adGazette_Notification_Labelling_Display_14_12_2020.pdf",
+      "pdf_pages": 48,
+      "visually_checked_pages": [
+        28,
+        39
+      ],
+      "classification": "ISSUER_GAZETTE_COPY",
+      "identifier": "CG-DL-E-10122020-223635",
+      "confirmed_identical_direct_url": "https://egazette.gov.in/WriteReadData/2020/223635.pdf",
+      "gazette_issue_date": "2020-11-18",
+      "gazette_identifier_date": "2020-12-10",
+      "notification_date": "2020-11-17"
+    },
+    "FSSAI-LABEL-2025-AUG": {
+      "path": "docs/legal/sources/remediation/fssai-labelling-first-amendment-2025-gazette.pdf",
+      "sha256": "408299523db2e1693bdfef76f31e6b9ddfbfa01ff155b539e19a44ef9160e1b6",
+      "url": "https://egazette.gov.in/WriteReadData/2025/265397.pdf",
+      "pdf_pages": 4,
+      "visually_checked_pages": [
+        3
+      ],
+      "classification": "DIRECT_GAZETTE",
+      "identifier": "265397"
+    },
+    "FSSAI-LABEL-COMPENDIUM-2025-09": {
+      "path": "docs/legal/sources/remediation/fssai-labelling-and-display-compendium-2025-09-09.pdf",
+      "sha256": "0d0af8f6e6a6f4b96618624bed5089400f2f268eb4c46e826ebee6aaead7a71e",
+      "url": "https://stg-old.fssai.gov.in/upload/uploadfiles/files/Comp_Labelling%20Display_Version%20VIII_09_09_2025.pdf",
+      "pdf_pages": 39,
+      "visually_checked_pages": [],
+      "classification": "ISSUER_COMPENDIUM_NON_AUTHENTICATED_AS_GAZETTE",
+      "identifier": "Version VIII, 9 September 2025"
+    },
+    "DELHI-2010": {
+      "page_disposition": {
+        "190": "BLANK_VISUALLY_CHECKED_NO_PDF_IMAGE_OBJECTS"
+      },
+      "sha256": "f9ab8fd5090118ce2ea9b42454a893967f69f5457ab20b0f95430e6803e2c386"
+    },
+    "PCR-910-GAZETTE": {
+      "path": "docs/legal/sources/remediation/pcr-910-direct.pdf",
+      "sha256": "c33f4376781809167ec7e623e7254dbd8888d05480e67791bd0f0cf4c95f0b64",
+      "url": "https://egazette.gov.in/WriteReadData/2022/241508.pdf",
+      "pdf_pages": 2,
+      "visually_checked_pages": [],
+      "classification": "DIRECT_GAZETTE",
+      "identifier": "CG-DL-E-30122022-241508"
+    },
+    "FSSAI-LABEL-2021-DIRECTION": {
+      "path": "docs/legal/sources/remediation/fssai-2021-extension.pdf",
+      "sha256": "1d04be47470c372709288d7210a3799d99464756790882e9821a29dd10fad3dc",
+      "url": "https://stg-old.fssai.gov.in/upload/advisories/2021/10/6172a5cb99240Direction_Extend_TimeLine_Compliance_22_10_2021.pdf",
+      "pdf_pages": 8,
+      "visually_checked_pages": [],
+      "classification": "ISSUER_DIRECTION_SCAN",
+      "identifier": null
+    },
+    "FSSAI-LABEL-2023-DIRECTION": {
+      "path": "docs/legal/sources/remediation/fssai-2022-extension.pdf",
+      "sha256": "b1691c9ae825bcd64047af512e7e9dd8179605380ff2cd6d064396fb12c92aac",
+      "url": "https://stg-old.fssai.gov.in/upload/advisories/2023/12/65719bd9d3389Direction_Extension%20of%20time-period_Enforcement%20of%20FSS_L%26D_Second%20Amendment%20Reg%2C%202022_07122023.pdf",
+      "pdf_pages": 3,
+      "visually_checked_pages": [],
+      "classification": "ISSUER_DIRECTION_SCAN",
+      "identifier": null
+    },
+    "TR-LABEL-2019": {
+      "path": "docs/legal/sources/remediation/tripura.pdf",
+      "sha256": "c0f2887e1db9d5695c358dc457154730e8ac0d6bb18224295e411c6760829bb5",
+      "url": "https://taxes.tripura.gov.in/sites/default/files/2024-01/Brand%20or%20Label%20Registration%20.pdf",
+      "pdf_pages": 3,
+      "visually_checked_pages": [
+        2
+      ],
+      "classification": "ISSUER_MEMORANDUM_AND_GAZETTE_SCAN",
+      "identifier": null
+    },
+    "MH-BRAND-LABEL-2023": {
+      "path": "docs/legal/sources/remediation/maharashtra.pdf",
+      "sha256": "88ff67c7d3a715763c9579df5263fb29584bfb829105aed4877457bc1929bb99",
+      "url": "https://stateexcise.maharashtra.gov.in/Site/Upload/Pdf/Online_Approval_of_Brand_Labels.pdf",
+      "pdf_pages": 3,
+      "visually_checked_pages": [],
+      "classification": "ISSUER_CIRCULAR",
+      "identifier": null
+    },
+    "FSSAI-PACKAGING-2018": {
+      "path": "docs/legal/sources/remediation/fssai-packaging.pdf",
+      "sha256": "12252bb710dd1160c8ba1095ccba6058dca544c180e8528b157d288a9d659b8e",
+      "url": "https://stg-old.fssai.gov.in/upload/uploadfiles/files/Gazette_Notification_Packaging_03_01_2019.pdf",
+      "pdf_pages": 20,
+      "visually_checked_pages": [],
+      "classification": "ISSUER_GAZETTE_COPY",
+      "identifier": null
+    },
+    "FSSAI-INFANT-COMPENDIUM": {
+      "path": "docs/legal/sources/remediation/fssai-infant-compendium.pdf",
+      "sha256": "db789ed981634d3716a14a9eb326a47326168e240a7d89dcaac47ed0c506b15f",
+      "url": "https://stg-old.fssai.gov.in/upload/uploadfiles/files/Comp_IFR_VERSION-II_04_01_2024.pdf",
+      "pdf_pages": 53,
+      "visually_checked_pages": [],
+      "classification": "ISSUER_COMPENDIUM_NON_AUTHENTICATED_AS_GAZETTE",
+      "identifier": null
+    },
+    "PWM-CPCB-2025": {
+      "path": "docs/legal/sources/remediation/pwm-2025.pdf",
+      "sha256": "fc2501ccfab83ad5a944e3c06b9ba6dc9112e1599ef4bd79a58867e1efc8f745",
+      "url": "https://pwm.cpcb.gov.in/uploads/content_manager/PWMRules_23_01_2025.pdf",
+      "pdf_pages": 3,
+      "visually_checked_pages": [],
+      "classification": "ISSUER_HOSTED_SCAN_UNREAD",
+      "identifier": null
+    },
+    "BATTERY-SO958-2025": {
+      "path": "docs/legal/sources/remediation/battery-2025.pdf",
+      "sha256": "417aa4475d7785bc651b1fb7a636ea93fa4f8eeebfb36d0fe493c9ca941223ed",
+      "url": "https://moef.gov.in/storage/tender/1740466758.pdf",
+      "pdf_pages": 3,
+      "visually_checked_pages": [],
+      "classification": "ISSUER_GAZETTE_COPY",
+      "identifier": "S.O. 958(E)"
+    },
+    "PCR-29": {
+      "sha256": "48cd6acdb5475709631b741d71b2948d45713e7e8758ce531c19948a7e31f890",
+      "visually_checked_pages": [
+        72,
+        76,
+        77
+      ]
+    }
+  },
+  "provisions": [
+    {
+      "id": "PCR-910:commencement",
+      "source_id": "PCR-910",
+      "pdf_pages": [
+        40,
+        41
+      ],
+      "clause": "Rule 1(2)",
+      "summary": "Operates from publication in the Official Gazette. Issue is dated 29 December. Digital signature and Gazette identifier are dated 30 December. These dates are stored separately.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "EXACT_TEXT_VISUALLY_CHECKED",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-910:date-substitution",
+      "source_id": "PCR-910",
+      "pdf_pages": [
+        40,
+        41
+      ],
+      "clause": "Rule 2",
+      "summary": "Changes the commencement in G.S.R. 226(E) Rule 1(2) from 1 January 2023 to 1 February 2023. G.S.R. 859(E) set the preceding date. PCR-02 replaces the February target.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": {
+        "verb": "SUBSTITUTES_DATE",
+        "target": "PCR-31:Rule 1(2)",
+        "prior_target_date": "2023-01-01",
+        "new_target_date": "2023-02-01",
+        "later_source": "PCR-02"
+      },
+      "status": "EXACT_TEXT_VISUALLY_CHECKED",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "FSSAI-LABEL-2020:commencement",
+      "source_id": "FSSAI-LABEL-2020",
+      "pdf_pages": [
+        1,
+        28
+      ],
+      "clause": "Regulation 1(3)",
+      "summary": "Commences on Gazette publication. The issue is dated 18 November 2020 and the Gazette identifier and digital signature are dated 10 December 2020. Original compliance is required one year from publication, with Chapter III due 1 January 2022. Later FSSAI directions and the legally controlling day remain to be reconciled.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "EXACT_TEXT_VISUALLY_CHECKED",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "FSSAI-LABEL-2020:nonretail-definition",
+      "source_id": "FSSAI-LABEL-2020",
+      "pdf_pages": [
+        28
+      ],
+      "clause": "Regulation 2(1)(n)",
+      "summary": "Container not intended for direct consumer sale. Its food is for further business activity before consumer offering.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "EXACT_TEXT_VISUALLY_CHECKED",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "FSSAI-LABEL-2020:10-1-a",
+      "source_id": "FSSAI-LABEL-2020",
+      "pdf_pages": [
+        39
+      ],
+      "clause": "Regulation 10(1)(a)",
+      "summary": "Food name on container or affixed label in original version",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": {
+        "verb": "SUPERSEDED_BY",
+        "source_id": "FSSAI-LABEL-2026",
+        "clause": "Regulation 10(1)"
+      },
+      "status": "EXACT_TEXT_VISUALLY_CHECKED",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "FSSAI-LABEL-2020:10-1-b",
+      "source_id": "FSSAI-LABEL-2020",
+      "pdf_pages": [
+        39
+      ],
+      "clause": "Regulation 10(1)(b)",
+      "summary": "Net quantity on container or affixed label in original version",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": {
+        "verb": "SUPERSEDED_BY",
+        "source_id": "FSSAI-LABEL-2026",
+        "clause": "Regulation 10(1)"
+      },
+      "status": "EXACT_TEXT_VISUALLY_CHECKED",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "FSSAI-LABEL-2020:10-1-c",
+      "source_id": "FSSAI-LABEL-2020",
+      "pdf_pages": [
+        39
+      ],
+      "clause": "Regulation 10(1)(c)",
+      "summary": "FSSAI logo and licence number on container or affixed label in original version",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": {
+        "verb": "SUPERSEDED_BY",
+        "source_id": "FSSAI-LABEL-2026",
+        "clause": "Regulation 10(1)"
+      },
+      "status": "EXACT_TEXT_VISUALLY_CHECKED",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "FSSAI-LABEL-2020:10-1-d",
+      "source_id": "FSSAI-LABEL-2020",
+      "pdf_pages": [
+        39
+      ],
+      "clause": "Regulation 10(1)(d)",
+      "summary": "Date marking on container or affixed label in original version",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": {
+        "verb": "SUPERSEDED_BY",
+        "source_id": "FSSAI-LABEL-2026",
+        "clause": "Regulation 10(1)"
+      },
+      "status": "EXACT_TEXT_VISUALLY_CHECKED",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "FSSAI-LABEL-2020:10-1-e",
+      "source_id": "FSSAI-LABEL-2020",
+      "pdf_pages": [
+        39
+      ],
+      "clause": "Regulation 10(1)(e)",
+      "summary": "Lot number on container or affixed label in original version",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": {
+        "verb": "SUPERSEDED_BY",
+        "source_id": "FSSAI-LABEL-2026",
+        "clause": "Regulation 10(1)"
+      },
+      "status": "EXACT_TEXT_VISUALLY_CHECKED",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "FSSAI-LABEL-2020:10-1-f",
+      "source_id": "FSSAI-LABEL-2020",
+      "pdf_pages": [
+        39
+      ],
+      "clause": "Regulation 10(1)(f)",
+      "summary": "Manufacturer or packer name and address, with origin for imported packages on container or affixed label in original version",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": {
+        "verb": "SUPERSEDED_BY",
+        "source_id": "FSSAI-LABEL-2026",
+        "clause": "Regulation 10(1)"
+      },
+      "status": "EXACT_TEXT_VISUALLY_CHECKED",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "FSSAI-LABEL-2020:10-2-a",
+      "source_id": "FSSAI-LABEL-2020",
+      "pdf_pages": [
+        39
+      ],
+      "clause": "Regulation 10(2)(a)",
+      "summary": "Ingredients in accompanying documents if absent on label in original version",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": {
+        "verb": "SUPERSEDED_BY",
+        "source_id": "FSSAI-LABEL-2026",
+        "clause": "Regulation 10(2)"
+      },
+      "status": "EXACT_TEXT_VISUALLY_CHECKED",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "FSSAI-LABEL-2020:10-2-b",
+      "source_id": "FSSAI-LABEL-2020",
+      "pdf_pages": [
+        39
+      ],
+      "clause": "Regulation 10(2)(b)",
+      "summary": "Veg/non-veg status in accompanying documents if absent on label in original version",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": {
+        "verb": "SUPERSEDED_BY",
+        "source_id": "FSSAI-LABEL-2026",
+        "clause": "Regulation 10(2)"
+      },
+      "status": "EXACT_TEXT_VISUALLY_CHECKED",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "FSSAI-LABEL-2020:10-2-c",
+      "source_id": "FSSAI-LABEL-2020",
+      "pdf_pages": [
+        39
+      ],
+      "clause": "Regulation 10(2)(c)",
+      "summary": "Nutrition information in accompanying documents if absent on label in original version",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": {
+        "verb": "SUPERSEDED_BY",
+        "source_id": "FSSAI-LABEL-2026",
+        "clause": "Regulation 10(2)"
+      },
+      "status": "EXACT_TEXT_VISUALLY_CHECKED",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "FSSAI-LABEL-2025-AUG:schedule-ii-2-2-1",
+      "source_id": "FSSAI-LABEL-2025-AUG",
+      "pdf_pages": [
+        3,
+        4
+      ],
+      "clause": "Schedule II paragraph 2.2(1)",
+      "summary": "Coffee blended with chicory front-of-package declaration with coffee and chicory percentages in the prescribed alternative formats.",
+      "effective_from": "2026-07-01",
+      "effective_to_exclusive": null,
+      "relation": {
+        "verb": "SUBSTITUTES",
+        "target": "FSSAI-LABEL-2020:Schedule II paragraph 2.2"
+      },
+      "status": "PANELS_AND_EFFECTIVE_DATE_REVIEWED",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "FSSAI-LABEL-2025-AUG:schedule-ii-2-2-2",
+      "source_id": "FSSAI-LABEL-2025-AUG",
+      "pdf_pages": [
+        3,
+        4
+      ],
+      "clause": "Schedule II paragraph 2.2(2)",
+      "summary": "Instant coffee-chicory mixture front-of-package declaration with coffee and chicory percentages in the prescribed alternative formats.",
+      "effective_from": "2026-07-01",
+      "effective_to_exclusive": null,
+      "relation": {
+        "verb": "SUBSTITUTES",
+        "target": "FSSAI-LABEL-2020:Schedule II paragraph 2.2"
+      },
+      "status": "PANELS_AND_EFFECTIVE_DATE_REVIEWED",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-05:equipment",
+      "source_id": "PCR-05",
+      "pdf_pages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "clause": "Procedure",
+      "summary": "Authority equipment, verified standards and instrument accuracy.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "GUIDANCE_TEXT_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-05:sampling",
+      "source_id": "PCR-05",
+      "pdf_pages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "clause": "Procedure",
+      "summary": "Factory, transit, distribution and market sampling under the stated SOP.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "GUIDANCE_TEXT_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-05:tare",
+      "source_id": "PCR-05",
+      "pdf_pages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "clause": "Procedure",
+      "summary": "Package tare and net quantity procedure by weighing.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "GUIDANCE_TEXT_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-05:volumetric",
+      "source_id": "PCR-05",
+      "pdf_pages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "clause": "Procedure",
+      "summary": "Volumetric pack equivalent-weight method and dual declaration guidance.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "GUIDANCE_TEXT_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-06:fuel-capacity",
+      "source_id": "PCR-06",
+      "pdf_pages": [
+        1
+      ],
+      "clause": "Paras 2–4",
+      "summary": "Manufacturer service manual and behavioural guidance on fuel-tank spare capacity.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "GUIDANCE_TEXT_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-07:farm-bags",
+      "source_id": "PCR-07",
+      "pdf_pages": [
+        1
+      ],
+      "clause": "Paras 2–4",
+      "summary": "Department reads Rule 3 as covering farm produce packages up to 50 kg. Reconcile bag and general thresholds in Gazette separately.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": "PCR-27:Rule 3",
+      "status": "GUIDANCE_TEXT_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-10:medical-device-prices",
+      "source_id": "PCR-10",
+      "pdf_pages": [
+        1
+      ],
+      "clause": "Paras 2–3",
+      "summary": "Directs field compliance with medical-device carve-out and statutory price notifications.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": "PCR-26:Rule 6(1)(e)",
+      "status": "GUIDANCE_TEXT_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-32:loose-garment-guidance",
+      "source_id": "PCR-32",
+      "pdf_pages": [
+        1,
+        2,
+        3
+      ],
+      "clause": "2016 guidance and 2017 clarification",
+      "summary": "Inspection before purchase and recommended garment name, sizing, MRP and responsible party/contact. Compare later Rule 26(f) text.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": "PCR-01:Rule 26(f)",
+      "status": "GUIDANCE_TEXT_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-38:first-survey-period",
+      "source_id": "PCR-38",
+      "pdf_pages": [
+        1,
+        2
+      ],
+      "clause": "Guidelines paras 2–3",
+      "summary": "Publicity and initial investigational surveys with expected restraint through 30 September 2011. Does not replace the wrappers amendment.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": "PCR-17:Rule 6(6)",
+      "status": "GUIDANCE_TEXT_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-41:second-survey-period",
+      "source_id": "PCR-41",
+      "pdf_pages": [
+        1
+      ],
+      "clause": "Guidelines paras 1–2",
+      "summary": "Rule 5 investigational survey approach through 31 March 2012.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": "PCR-18:Rule 6(6)",
+      "status": "GUIDANCE_TEXT_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-17:wrappers",
+      "source_id": "PCR-17",
+      "pdf_pages": [
+        1
+      ],
+      "clause": "Rule 2",
+      "summary": "Inserts Rule 6(6) for remaining old packaging through 30 September 2011 or exhaustion, whichever first, with corrected declarations via the permitted channels.",
+      "effective_from": "2011-04-13",
+      "effective_to_exclusive": null,
+      "relation": "INSERT Rule 6(6)",
+      "status": "TEXT_RECONCILIATION_PENDING",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-18:wrappers",
+      "source_id": "PCR-18",
+      "pdf_pages": [
+        1
+      ],
+      "clause": "Rule 2",
+      "summary": "Moves the Rule 6(6) wrapper date to 31 March 2012.",
+      "effective_from": "2011-09-30",
+      "effective_to_exclusive": null,
+      "relation": "SUBSTITUTE PCR-17:wrappers date",
+      "status": "TEXT_RECONCILIATION_PENDING",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-20:handloom-thread",
+      "source_id": "PCR-20",
+      "pdf_pages": [
+        2
+      ],
+      "clause": "Rule 2",
+      "summary": "Adds Rule 26(e) relief for thread sold in coil to handloom weavers.",
+      "effective_from": "2014-12-04",
+      "effective_to_exclusive": null,
+      "relation": "INSERT Rule 26(e)",
+      "status": "TEXT_RECONCILIATION_PENDING",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-21:promotion",
+      "source_id": "PCR-21",
+      "pdf_pages": [
+        6
+      ],
+      "clause": "Rule 2(a), Rule 5(2)",
+      "summary": "Each retail package in a promotional retail group must meet Rule 6.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": "INSERT Rule 5(2)",
+      "status": "TEXT_RECONCILIATION_PENDING",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-21:value-packs",
+      "source_id": "PCR-21",
+      "pdf_pages": [
+        6
+      ],
+      "clause": "Rule 2(a), Rule 5(3)",
+      "summary": "Permits value packs at whole rupee prices Rs 1–10 with remaining Rule 6 declarations.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": "INSERT Rule 5(3)",
+      "status": "TEXT_RECONCILIATION_PENDING",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-21:food-reference",
+      "source_id": "PCR-21",
+      "pdf_pages": [
+        6
+      ],
+      "clause": "Rule 2(b)(i)",
+      "summary": "Replaces Prevention of Food Adulteration Act reference with Food Safety and Standards Act.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": "SUBSTITUTE Rule 6(1) statutory reference",
+      "status": "TEXT_RECONCILIATION_PENDING",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-21:gm-food",
+      "source_id": "PCR-21",
+      "pdf_pages": [
+        6
+      ],
+      "clause": "Rule 2(b)(ii)",
+      "summary": "Requires GM words at top of principal display panel on genetically modified food.",
+      "effective_from": "2013-01-01",
+      "effective_to_exclusive": null,
+      "relation": "INSERT Rule 6(7)",
+      "status": "TEXT_RECONCILIATION_PENDING",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-21:relaxation",
+      "source_id": "PCR-21",
+      "pdf_pages": [
+        6
+      ],
+      "clause": "Rule 2(c)",
+      "summary": "Central Government may grant a justified nonstandard pack relaxation up to one year.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": "INSERT Rule 33(2)",
+      "status": "TEXT_RECONCILIATION_PENDING",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-21:ice-cream",
+      "source_id": "PCR-21",
+      "pdf_pages": [
+        9
+      ],
+      "clause": "Rule 2(e)",
+      "summary": "Replaces Fourth Schedule entry 15 declaration basis with weight or volume.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": "SUBSTITUTE PCR-29:fourth-15",
+      "status": "TEXT_RECONCILIATION_PENDING",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-22:commencement",
+      "source_id": "PCR-22",
+      "pdf_pages": [
+        2
+      ],
+      "clause": "Rule 2(i)",
+      "summary": "Replaces G.S.R. 784(E) general commencement with 1 July 2012, subject to contrary provisions.",
+      "effective_from": "2012-07-01",
+      "effective_to_exclusive": null,
+      "relation": "SUBSTITUTE earlier instrument commencement",
+      "status": "TEXT_RECONCILIATION_PENDING",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-22:rule5-proviso",
+      "source_id": "PCR-22",
+      "pdf_pages": [
+        2
+      ],
+      "clause": "Rule 2(ii)",
+      "summary": "Sets omission of the Rule 5 proviso for 1 November 2012.",
+      "effective_from": "2012-11-01",
+      "effective_to_exclusive": null,
+      "relation": "SUBSTITUTE earlier instrument omission date",
+      "status": "TEXT_RECONCILIATION_PENDING",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-23:industrial-buyer",
+      "source_id": "PCR-23",
+      "pdf_pages": [
+        4
+      ],
+      "clause": "Rule 2(a)(i), clause (bb)",
+      "summary": "Defines direct manufacturer purchase for industry use.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": "INSERT Rule 2(bb)",
+      "status": "TEXT_RECONCILIATION_PENDING",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-23:institutional-buyer",
+      "source_id": "PCR-23",
+      "pdf_pages": [
+        4
+      ],
+      "clause": "Rule 2(a)(i), clause (bc)",
+      "summary": "Defines qualifying service institution and direct manufacturer purchase for institutional use.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": "INSERT Rule 2(bc)",
+      "status": "TEXT_RECONCILIATION_PENDING",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-23:definition-proviso",
+      "source_id": "PCR-23",
+      "pdf_pages": [
+        4
+      ],
+      "clause": "Rule 2(a)(ii)",
+      "summary": "Omits proviso to Rule 2(k).",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": "OMIT former Rule 2(k) proviso",
+      "status": "TEXT_RECONCILIATION_PENDING",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-23:chapter-ii-explanation",
+      "source_id": "PCR-23",
+      "pdf_pages": [
+        4
+      ],
+      "clause": "Rule 2(b)",
+      "summary": "Omits Rule 3 Explanation.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": "OMIT former Rule 3 Explanation",
+      "status": "TEXT_RECONCILIATION_PENDING",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-23:lpg-equipment",
+      "source_id": "PCR-23",
+      "pdf_pages": [
+        4
+      ],
+      "clause": "Rule 18(8)(1)",
+      "summary": "Covered LPG cylinder actors must maintain Class III check-weighing instrument, 50 kg max, e=10 g.",
+      "effective_from": "2013-07-01",
+      "effective_to_exclusive": null,
+      "relation": "INSERT Rule 18(8)(1)",
+      "status": "TEXT_RECONCILIATION_PENDING",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-23:lpg-delivery",
+      "source_id": "PCR-23",
+      "pdf_pages": [
+        4
+      ],
+      "clause": "Rule 18(8)(2)",
+      "summary": "Covered actors must provide for cylinder quantity verification by the delivery person.",
+      "effective_from": "2013-07-01",
+      "effective_to_exclusive": null,
+      "relation": "INSERT Rule 18(8)(2)",
+      "status": "TEXT_RECONCILIATION_PENDING",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-24:vegetarian-dot",
+      "source_id": "PCR-24",
+      "pdf_pages": [
+        1,
+        2
+      ],
+      "clause": "Rule 2",
+      "summary": "Inserts Rule 6(8) principal-display-panel dots for soaps, shampoos, toothpaste and other cosmetics or toiletries according to origin.",
+      "effective_from": "2014-07-01",
+      "effective_to_exclusive": null,
+      "relation": "INSERT Rule 6(8); later omitted by PCR-36",
+      "status": "TEXT_RECONCILIATION_PENDING",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-26:essential-form",
+      "source_id": "PCR-26",
+      "pdf_pages": [
+        2
+      ],
+      "clause": "Rule 2(a)",
+      "summary": "Competent authority package size fixed under the Essential Commodities Act prevails.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": "INSERT Rule 5(1) proviso; follow later Rule 5 omission",
+      "status": "TEXT_RECONCILIATION_PENDING",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-26:essential-price",
+      "source_id": "PCR-26",
+      "pdf_pages": [
+        2
+      ],
+      "clause": "Rule 2(b)",
+      "summary": "Competent authority notified essential-commodity retail price applies.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": "INSERT Rule 6(1)(e) further proviso",
+      "status": "TEXT_RECONCILIATION_PENDING",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-23:compounding-1",
+      "source_id": "PCR-23",
+      "pdf_pages": [
+        4
+      ],
+      "clause": "Rule 32(3), table row 1",
+      "summary": "Section 29. Compounding amount INR 2000 for retailer/wholesaler and INR 10000 for manufacturer/importer.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-23:compounding-2",
+      "source_id": "PCR-23",
+      "pdf_pages": [
+        4
+      ],
+      "clause": "Rule 32(3), table row 2",
+      "summary": "Section 36(1). Compounding amount INR 5000 for retailer/wholesaler and INR 25000 for manufacturer/importer.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-23:compounding-3",
+      "source_id": "PCR-23",
+      "pdf_pages": [
+        4
+      ],
+      "clause": "Rule 32(3), table row 3",
+      "summary": "Section 36(2). Compounding amount INR 10000 for retailer/wholesaler and INR 50000 for manufacturer/importer.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-23:compounding-4",
+      "source_id": "PCR-23",
+      "pdf_pages": [
+        4
+      ],
+      "clause": "Rule 32(3), table row 4",
+      "summary": "Sale above MRP. Compounding amount INR 2000 for retailer/wholesaler and INR 5000 for manufacturer/importer.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-23:second-2",
+      "source_id": "PCR-23",
+      "pdf_pages": [
+        4
+      ],
+      "clause": "Rule 2(e), Second Schedule entry 2",
+      "summary": "adds 75, 125, 150 and 250 g",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": {
+        "verb": "AMENDS",
+        "target": "PCR-21:second-2"
+      },
+      "status": "TEXT_RECONCILIATION_PENDING",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-23:second-3",
+      "source_id": "PCR-23",
+      "pdf_pages": [
+        4
+      ],
+      "clause": "Rule 2(e), Second Schedule entry 3",
+      "summary": "adds 350 and 400 g",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": {
+        "verb": "AMENDS",
+        "target": "PCR-21:second-3"
+      },
+      "status": "TEXT_RECONCILIATION_PENDING",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-23:second-7",
+      "source_id": "PCR-23",
+      "pdf_pages": [
+        4
+      ],
+      "clause": "Rule 2(e), Second Schedule entry 7",
+      "summary": "adds 750 g",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": {
+        "verb": "AMENDS",
+        "target": "PCR-21:second-7"
+      },
+      "status": "TEXT_RECONCILIATION_PENDING",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-23:second-8",
+      "source_id": "PCR-23",
+      "pdf_pages": [
+        5
+      ],
+      "clause": "Rule 2(e), Second Schedule entry 8",
+      "summary": "replaces tea quantities including below 25 g relief and listed multipacks through 2 kg",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": {
+        "verb": "AMENDS",
+        "target": "PCR-21:second-8"
+      },
+      "status": "TEXT_RECONCILIATION_PENDING",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-23:second-9",
+      "source_id": "PCR-23",
+      "pdf_pages": [
+        5
+      ],
+      "clause": "Rule 2(e), Second Schedule entry 9",
+      "summary": "adds 125 g",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": {
+        "verb": "AMENDS",
+        "target": "PCR-21:second-9"
+      },
+      "status": "TEXT_RECONCILIATION_PENDING",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-23:second-10",
+      "source_id": "PCR-23",
+      "pdf_pages": [
+        5
+      ],
+      "clause": "Rule 2(e), Second Schedule entry 10",
+      "summary": "adds 175, 300 and 750 g or ml and below-50 relief",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": {
+        "verb": "AMENDS",
+        "target": "PCR-21:second-10"
+      },
+      "status": "TEXT_RECONCILIATION_PENDING",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-23:second-12",
+      "source_id": "PCR-23",
+      "pdf_pages": [
+        5
+      ],
+      "clause": "Rule 2(e), Second Schedule entry 12",
+      "summary": "adds 2.5 and 3 kg",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": {
+        "verb": "AMENDS",
+        "target": "PCR-21:second-12"
+      },
+      "status": "TEXT_RECONCILIATION_PENDING",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-23:second-16",
+      "source_id": "PCR-23",
+      "pdf_pages": [
+        5
+      ],
+      "clause": "Rule 2(e), Second Schedule entry 16",
+      "summary": "omits the in-can-only restriction",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": {
+        "verb": "AMENDS",
+        "target": "PCR-21:second-16"
+      },
+      "status": "TEXT_RECONCILIATION_PENDING",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:second-1",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        73
+      ],
+      "clause": "Second Schedule entry 1",
+      "summary": "Baby food. 100–900 g in 100 g steps, 1, 2, 5, 10 kg.",
+      "effective_from": "2011-04-01",
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-21:second-1",
+      "source_id": "PCR-21",
+      "pdf_pages": [
+        6
+      ],
+      "clause": "Rule 2(d), Second Schedule entry 1",
+      "summary": "Baby food. 25, 50, 100, 200, 300, 350, 400, 450, 500, 600, 700, 800, 900 g, 1, 2, 5, 10 kg.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": {
+        "verb": "SUBSTITUTES",
+        "target": "PCR-29:second-1"
+      },
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:second-2",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        73
+      ],
+      "clause": "Second Schedule entry 2",
+      "summary": "Weaning food. 100–900 g in 100 g steps, 1, 2, 5, 10 kg.",
+      "effective_from": "2011-04-01",
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-21:second-2",
+      "source_id": "PCR-21",
+      "pdf_pages": [
+        7
+      ],
+      "clause": "Rule 2(d), Second Schedule entry 2",
+      "summary": "Weaning food. Below 50 g unrestricted, 50, 100, 200, 300, 400, 500, 600, 700, 800, 900 g, 1, 2, 5, 10 kg.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": {
+        "verb": "SUBSTITUTES",
+        "target": "PCR-29:second-2"
+      },
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:second-3",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        73
+      ],
+      "clause": "Second Schedule entry 3",
+      "summary": "Biscuits. 25, 50, 75, 100, 150, 200, 250, 300 g, then 100 g multiples to 1 kg.",
+      "effective_from": "2011-04-01",
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-21:second-3",
+      "source_id": "PCR-21",
+      "pdf_pages": [
+        7
+      ],
+      "clause": "Rule 2(d), Second Schedule entry 3",
+      "summary": "Biscuits. Adds 60, 120 g to listed sizes, 100 g multiples through 1 kg and 500 g multiples up to 5 kg.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": {
+        "verb": "SUBSTITUTES",
+        "target": "PCR-29:second-3"
+      },
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:second-4",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        73
+      ],
+      "clause": "Second Schedule entry 4",
+      "summary": "Bread excluding buns. 100 g and multiples of 100 g.",
+      "effective_from": "2011-04-01",
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-21:second-4",
+      "source_id": "PCR-21",
+      "pdf_pages": [
+        7
+      ],
+      "clause": "Rule 2(d), Second Schedule entry 4",
+      "summary": "Bread excluding buns. 50 g multiples up to 500 g, 100 g multiples above 500 g.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": {
+        "verb": "SUBSTITUTES",
+        "target": "PCR-29:second-4"
+      },
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:second-5",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        73
+      ],
+      "clause": "Second Schedule entry 5",
+      "summary": "Uncanned butter and margarine. 25, 50, 100, 200, 500 g, 1, 2, 5 kg, then multiples of 5 kg.",
+      "effective_from": "2011-04-01",
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-21:second-5",
+      "source_id": "PCR-21",
+      "pdf_pages": [
+        7
+      ],
+      "clause": "Rule 2(d), Second Schedule entry 5",
+      "summary": "Uncanned butter and margarine. Below 25 g unrestricted, otherwise retains listed and multiple sizes.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": {
+        "verb": "SUBSTITUTES",
+        "target": "PCR-29:second-5"
+      },
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:second-6",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        74
+      ],
+      "clause": "Second Schedule entry 6",
+      "summary": "Cereals and pulses. 100, 200, 500 g, 1, 2, 5 kg, then multiples of 5 kg.",
+      "effective_from": "2011-04-01",
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-21:second-6",
+      "source_id": "PCR-21",
+      "pdf_pages": [
+        7
+      ],
+      "clause": "Rule 2(d), Second Schedule entry 6",
+      "summary": "Cereals and pulses. Below 100 g unrestricted, otherwise retains listed and multiple sizes.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": {
+        "verb": "SUBSTITUTES",
+        "target": "PCR-29:second-6"
+      },
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:second-7",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        74
+      ],
+      "clause": "Second Schedule entry 7",
+      "summary": "Coffee. 25, 50, 100, 200, 250, 500 g, 1 kg, then multiples of 1 kg.",
+      "effective_from": "2011-04-01",
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-21:second-7",
+      "source_id": "PCR-21",
+      "pdf_pages": [
+        7
+      ],
+      "clause": "Rule 2(d), Second Schedule entry 7",
+      "summary": "Coffee. Below 25 g unrestricted, 25, 50, 75, 100, 150, 200, 250, 500 g, 1, 1.5, 2 kg, then multiples of 1 kg.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": {
+        "verb": "SUBSTITUTES",
+        "target": "PCR-29:second-7"
+      },
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:second-8",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        74
+      ],
+      "clause": "Second Schedule entry 8",
+      "summary": "Tea. 25, 50, 100, 125, 250, 500 g, 1 kg, then multiples of 1 kg.",
+      "effective_from": "2011-04-01",
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-21:second-8",
+      "source_id": "PCR-21",
+      "pdf_pages": [
+        7
+      ],
+      "clause": "Rule 2(d), Second Schedule entry 8",
+      "summary": "Tea. Below 25 g unrestricted, otherwise retains listed and multiple sizes.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": {
+        "verb": "SUBSTITUTES",
+        "target": "PCR-29:second-8"
+      },
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:second-9",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        74
+      ],
+      "clause": "Second Schedule entry 9",
+      "summary": "Beverage constituents. 25, 50, 100, 125, 200, 500 g, 1 kg, then multiples of 1 kg.",
+      "effective_from": "2011-04-01",
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-21:second-9",
+      "source_id": "PCR-21",
+      "pdf_pages": [
+        7
+      ],
+      "clause": "Rule 2(d), Second Schedule entry 9",
+      "summary": "Beverage constituents. Below 50 g unrestricted, sticks to specified sizes above threshold including special 56 and 61 g medical sizes.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": {
+        "verb": "SUBSTITUTES",
+        "target": "PCR-29:second-9"
+      },
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:second-10",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        74
+      ],
+      "clause": "Second Schedule entry 10",
+      "summary": "Edible oils and fats. 50, 100, 200, 500 g, 1, 2, 3, 5 kg, then multiples of 5 kg. Same numeric series if volume is declared, plus equivalent mass in brackets at matching size.",
+      "effective_from": "2011-04-01",
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-21:second-10",
+      "source_id": "PCR-21",
+      "pdf_pages": [
+        7
+      ],
+      "clause": "Rule 2(d), Second Schedule entry 10",
+      "summary": "Edible oils and fats. Adds 250 g or ml. If volume declared, mass in same character size.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": {
+        "verb": "SUBSTITUTES",
+        "target": "PCR-29:second-10"
+      },
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:second-11",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        74
+      ],
+      "clause": "Second Schedule entry 11",
+      "summary": "Milk powder. Below 50 g unrestricted, 50, 100, 200, 500 g, 1 kg, thereafter multiples of 500 g.",
+      "effective_from": "2011-04-01",
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-21:second-11",
+      "source_id": "PCR-21",
+      "pdf_pages": [
+        7
+      ],
+      "clause": "Rule 2(d), Second Schedule entry 11",
+      "summary": "Milk powder. Adds 150 and 250 g.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": {
+        "verb": "SUBSTITUTES",
+        "target": "PCR-29:second-11"
+      },
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:second-12",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        74
+      ],
+      "clause": "Second Schedule entry 12",
+      "summary": "Non-soapy detergent powder. Below 50 g unrestricted, 50, 100, 200, 500, 700 g, 1, 1.5, 2 kg, then multiples of 1 kg.",
+      "effective_from": "2011-04-01",
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-21:second-12",
+      "source_id": "PCR-21",
+      "pdf_pages": [
+        7
+      ],
+      "clause": "Rule 2(d), Second Schedule entry 12",
+      "summary": "Non-soapy detergent powder. Adds 75, 150, 250 and 750 g.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": {
+        "verb": "SUBSTITUTES",
+        "target": "PCR-29:second-12"
+      },
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:second-13",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        74
+      ],
+      "clause": "Second Schedule entry 13",
+      "summary": "Rice powder, flour, atta, rawa and suji. 100, 200, 500 g, 1, 2, 5 kg, then multiples of 5 kg.",
+      "effective_from": "2011-04-01",
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-21:second-13",
+      "source_id": "PCR-21",
+      "pdf_pages": [
+        8
+      ],
+      "clause": "Rule 2(d), Second Schedule entry 13",
+      "summary": "Rice powder, flour, atta, rawa and suji. Adds 1.25, 1.5 and 1.75 kg.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": {
+        "verb": "SUBSTITUTES",
+        "target": "PCR-29:second-13"
+      },
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:second-14",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        74
+      ],
+      "clause": "Second Schedule entry 14",
+      "summary": "Salt. Multiples of 10 g below 50 g, 50, 100, 200, 500, 750 g, 1, 2, 5 kg, then multiples of 5 kg.",
+      "effective_from": "2011-04-01",
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-21:second-14",
+      "source_id": "PCR-21",
+      "pdf_pages": [
+        8
+      ],
+      "clause": "Rule 2(d), Second Schedule entry 14",
+      "summary": "Salt. Retains sizes.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": {
+        "verb": "SUBSTITUTES",
+        "target": "PCR-29:second-14"
+      },
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:second-15",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        74
+      ],
+      "clause": "Second Schedule entry 15",
+      "summary": "Laundry soap, detergent cakes, toilet soap. Separate quantity series for categories (a), (b), (c).",
+      "effective_from": "2011-04-01",
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-21:second-15",
+      "source_id": "PCR-21",
+      "pdf_pages": [
+        8
+      ],
+      "clause": "Rule 2(d), Second Schedule entry 15",
+      "summary": "Laundry soap, detergent cakes, toilet soap. Changes each series. Historical entries below retain the category split..",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": {
+        "verb": "SUBSTITUTES",
+        "target": "PCR-29:second-15"
+      },
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:second-16",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        74
+      ],
+      "clause": "Second Schedule entry 16",
+      "summary": "Aerated soft drinks and non-alcoholic beverages. Specified volumes 65 ml through 5 L, fruit-based-only 65 and 125 ml and can-only 330 ml.",
+      "effective_from": "2011-04-01",
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-21:second-16",
+      "source_id": "PCR-21",
+      "pdf_pages": [
+        8
+      ],
+      "clause": "Rule 2(d), Second Schedule entry 16",
+      "summary": "Aerated soft drinks and non-alcoholic beverages. Expands prescribed ml and L series. Retains restrictions on 65, 125 and 330 ml in this version..",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": {
+        "verb": "SUBSTITUTES",
+        "target": "PCR-29:second-16"
+      },
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:second-17",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        74,
+        75
+      ],
+      "clause": "Second Schedule entry 17",
+      "summary": "Mineral and drinking water. 100, 150, 200, 250, 300, 500, 750 ml, 1, 1.5, 2, 3, 4, 5 L.",
+      "effective_from": "2011-04-01",
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-21:second-17",
+      "source_id": "PCR-21",
+      "pdf_pages": [
+        8
+      ],
+      "clause": "Rule 2(d), Second Schedule entry 17",
+      "summary": "Mineral and drinking water. Adds multiples of 5 L.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": {
+        "verb": "SUBSTITUTES",
+        "target": "PCR-29:second-17"
+      },
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:second-18",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        75
+      ],
+      "clause": "Second Schedule entry 18",
+      "summary": "Cement in bags. 1, 2, 5, 10, 20, 25, 50 kg, with 40 kg for white cement only.",
+      "effective_from": "2011-04-01",
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-21:second-18",
+      "source_id": "PCR-21",
+      "pdf_pages": [
+        8
+      ],
+      "clause": "Rule 2(d), Second Schedule entry 18",
+      "summary": "Cement in bags. Retains sizes.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": {
+        "verb": "SUBSTITUTES",
+        "target": "PCR-29:second-18"
+      },
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:second-19",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        75
+      ],
+      "clause": "Second Schedule entry 19",
+      "summary": "Paint and varnish. Separate volume or mass series for (a), (b) and (c).",
+      "effective_from": "2011-04-01",
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-21:second-19",
+      "source_id": "PCR-21",
+      "pdf_pages": [
+        8,
+        9
+      ],
+      "clause": "Rule 2(d), Second Schedule entry 19",
+      "summary": "Paint and varnish. Revises base paint volumes, with over 4 L unrestricted.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": {
+        "verb": "SUBSTITUTES",
+        "target": "PCR-29:second-19"
+      },
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:second-15-a",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        74
+      ],
+      "clause": "Second Schedule entry 15(a)",
+      "summary": "50, 75, 100 g, then 50 g multiples",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-21:second-15-a",
+      "source_id": "PCR-21",
+      "pdf_pages": [
+        8
+      ],
+      "clause": "Second Schedule entry 15(a)",
+      "summary": "25, 50, 75, 100, 125, 150 g, then 50 g multiples",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": {
+        "verb": "SUBSTITUTES",
+        "target": "PCR-29:second-15-a"
+      },
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:second-15-b",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        74
+      ],
+      "clause": "Second Schedule entry 15(b)",
+      "summary": "50, 75, 100, 125, 150, 200, 250, 300 g, then 100 g multiples",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-21:second-15-b",
+      "source_id": "PCR-21",
+      "pdf_pages": [
+        8
+      ],
+      "clause": "Second Schedule entry 15(b)",
+      "summary": "Adds unrestricted below 50 g",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": {
+        "verb": "SUBSTITUTES",
+        "target": "PCR-29:second-15-b"
+      },
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:second-15-c",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        74
+      ],
+      "clause": "Second Schedule entry 15(c)",
+      "summary": "25, 50, 75, 100, 125, 150 g, then 50 g multiples",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-21:second-15-c",
+      "source_id": "PCR-21",
+      "pdf_pages": [
+        8
+      ],
+      "clause": "Second Schedule entry 15(c)",
+      "summary": "Adds 15 and 60 g",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": {
+        "verb": "SUBSTITUTES",
+        "target": "PCR-29:second-15-c"
+      },
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:second-19-a",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        75
+      ],
+      "clause": "Second Schedule entry 19(a)",
+      "summary": "50, 100, 200, 500 ml, 1, 2, 3, 4, 5 L, then 5 L multiples",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-21:second-19-a",
+      "source_id": "PCR-21",
+      "pdf_pages": [
+        8
+      ],
+      "clause": "Second Schedule entry 19(a)",
+      "summary": "Retains series",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": {
+        "verb": "SUBSTITUTES",
+        "target": "PCR-29:second-19-a"
+      },
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:second-19-b",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        75
+      ],
+      "clause": "Second Schedule entry 19(b)",
+      "summary": "500 g, 1, 1.5, 2, 3, 5, 7 kg, then 5 kg multiples",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-21:second-19-b",
+      "source_id": "PCR-21",
+      "pdf_pages": [
+        8
+      ],
+      "clause": "Second Schedule entry 19(b)",
+      "summary": "Retains series",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": {
+        "verb": "SUBSTITUTES",
+        "target": "PCR-29:second-19-b"
+      },
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:second-19-c",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        75
+      ],
+      "clause": "Second Schedule entry 19(c)",
+      "summary": "450, 500, 900, 925, 950, 975 ml, 1, 3.6, 3.7, 3.8, 3.9, 4 L, unrestricted above 4 L",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-21:second-19-c",
+      "source_id": "PCR-21",
+      "pdf_pages": [
+        9
+      ],
+      "clause": "Second Schedule entry 19(c)",
+      "summary": "Adds 100, 250, 400 ml and 1.5, 2, 2.5, 3.5 L",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": {
+        "verb": "SUBSTITUTES",
+        "target": "PCR-29:second-19-c"
+      },
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:third-1",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        75
+      ],
+      "clause": "Third Schedule entry 1",
+      "summary": "Soaps may qualify quantity with the words when packed.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:third-2",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        75
+      ],
+      "clause": "Third Schedule entry 2",
+      "summary": "Lotions may qualify quantity with the words when packed.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:third-3",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        75
+      ],
+      "clause": "Third Schedule entry 3",
+      "summary": "Cream excluding milk cream may qualify quantity with the words when packed.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:fourth-1",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        75
+      ],
+      "clause": "Fourth Schedule entry 1",
+      "summary": "Aerosol products. Weight.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:fourth-2",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        75
+      ],
+      "clause": "Fourth Schedule entry 2",
+      "summary": "Acids in liquid form. Weight or volume.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:fourth-3",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        75,
+        76
+      ],
+      "clause": "Fourth Schedule entry 3",
+      "summary": "Compressed or liquefied gas excluding LPG. Weight and equivalent volume at stated temperature and pressure.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:fourth-4",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        76
+      ],
+      "clause": "Fourth Schedule entry 4",
+      "summary": "Curd. Weight.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:fourth-5",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        76
+      ],
+      "clause": "Fourth Schedule entry 5",
+      "summary": "Electric cables. Length or weight.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:fourth-6",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        76
+      ],
+      "clause": "Fourth Schedule entry 6",
+      "summary": "Electric wire. Length or weight.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:fourth-7",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        76
+      ],
+      "clause": "Fourth Schedule entry 7",
+      "summary": "Fencing wire. Number or weight.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:fourth-8",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        76
+      ],
+      "clause": "Fourth Schedule entry 8",
+      "summary": "Fruits. Number or weight.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:fourth-9",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        76
+      ],
+      "clause": "Fourth Schedule entry 9",
+      "summary": "Furnace oil. Weight or volume.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:fourth-10",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        76
+      ],
+      "clause": "Fourth Schedule entry 10",
+      "summary": "Non-edible vegetable oil. Weight or volume.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:fourth-11",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        76
+      ],
+      "clause": "Fourth Schedule entry 11",
+      "summary": "Edible oils and fats. Weight or volume.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:fourth-12",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        76
+      ],
+      "clause": "Fourth Schedule entry 12",
+      "summary": "Heavy residual fuel oil. Weight.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:fourth-13",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        76
+      ],
+      "clause": "Fourth Schedule entry 13",
+      "summary": "Industrial diesel fuel. Volume.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:fourth-14",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        76
+      ],
+      "clause": "Fourth Schedule entry 14",
+      "summary": "Honey, malt extract, golden syrup, treacle. Weight.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:fourth-15",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        76
+      ],
+      "clause": "Fourth Schedule entry 15",
+      "summary": "Ice cream and similar frozen products. Volume.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:fourth-16",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        76
+      ],
+      "clause": "Fourth Schedule entry 16",
+      "summary": "Liquid chemicals. Weight or volume.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:fourth-17",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        76
+      ],
+      "clause": "Fourth Schedule entry 17",
+      "summary": "LPG. Weight.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:fourth-18",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        76
+      ],
+      "clause": "Fourth Schedule entry 18",
+      "summary": "Nails and wood screws. Number or weight.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:fourth-19",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        76
+      ],
+      "clause": "Fourth Schedule entry 19",
+      "summary": "Paint, varnish, stains and enamels other than paste or solid paint. Volume.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:fourth-20",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        76
+      ],
+      "clause": "Fourth Schedule entry 20",
+      "summary": "Paste or solid paint. Weight.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:fourth-21",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        76
+      ],
+      "clause": "Fourth Schedule entry 21",
+      "summary": "Rasgulla, gulabjamun and similar sweets. Weight.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:fourth-22",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        76
+      ],
+      "clause": "Fourth Schedule entry 22",
+      "summary": "Ready-made garments. Number.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:fourth-23",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        76
+      ],
+      "clause": "Fourth Schedule entry 23",
+      "summary": "Sauces. Weight.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:fourth-24",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        76
+      ],
+      "clause": "Fourth Schedule entry 24",
+      "summary": "Tyres and tubes. Number.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:fourth-25",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        76
+      ],
+      "clause": "Fourth Schedule entry 25",
+      "summary": "Yarn. Weight or length.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:fourth-26",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        76
+      ],
+      "clause": "Fourth Schedule entry 26",
+      "summary": "Cosmetics including creams, shampoo, lotions and perfumes. Weight or measure.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:first-table1-1",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        72
+      ],
+      "clause": "First Schedule table I row 1",
+      "summary": "Up to 50 g or ml. Tolerance 9 %.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "TABLE_CELL_VISUALLY_CHECKED",
+      "qualified_review_approved": false,
+      "tolerance": {
+        "value": 9,
+        "unit": "%"
+      }
+    },
+    {
+      "id": "PCR-29:first-table1-2",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        72
+      ],
+      "clause": "First Schedule table I row 2",
+      "summary": "50–100 g or ml. Tolerance 4.5 g or ml.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "TABLE_CELL_VISUALLY_CHECKED",
+      "qualified_review_approved": false,
+      "tolerance": {
+        "value": 4.5,
+        "unit": "g or ml"
+      }
+    },
+    {
+      "id": "PCR-29:first-table1-3",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        72
+      ],
+      "clause": "First Schedule table I row 3",
+      "summary": "100–200 g or ml. Tolerance 4.5 %.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "TABLE_CELL_VISUALLY_CHECKED",
+      "qualified_review_approved": false,
+      "tolerance": {
+        "value": 4.5,
+        "unit": "%"
+      }
+    },
+    {
+      "id": "PCR-29:first-table1-4",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        72
+      ],
+      "clause": "First Schedule table I row 4",
+      "summary": "200–300 g or ml. Tolerance 9 g or ml.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "TABLE_CELL_VISUALLY_CHECKED",
+      "qualified_review_approved": false,
+      "tolerance": {
+        "value": 9,
+        "unit": "g or ml"
+      }
+    },
+    {
+      "id": "PCR-29:first-table1-5",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        72
+      ],
+      "clause": "First Schedule table I row 5",
+      "summary": "300–500 g or ml. Tolerance 3 %.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "TABLE_CELL_VISUALLY_CHECKED",
+      "qualified_review_approved": false,
+      "tolerance": {
+        "value": 3,
+        "unit": "%"
+      }
+    },
+    {
+      "id": "PCR-29:first-table1-6",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        72
+      ],
+      "clause": "First Schedule table I row 6",
+      "summary": "500–1,000 g or ml. Tolerance 15 g or ml.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "TABLE_CELL_VISUALLY_CHECKED",
+      "qualified_review_approved": false,
+      "tolerance": {
+        "value": 15,
+        "unit": "g or ml"
+      }
+    },
+    {
+      "id": "PCR-29:first-table1-7",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        72
+      ],
+      "clause": "First Schedule table I row 7",
+      "summary": "1,000–10,000 g or ml. Tolerance 1.5 %.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "TABLE_CELL_VISUALLY_CHECKED",
+      "qualified_review_approved": false,
+      "tolerance": {
+        "value": 1.5,
+        "unit": "%"
+      }
+    },
+    {
+      "id": "PCR-29:first-table1-8",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        72
+      ],
+      "clause": "First Schedule table I row 8",
+      "summary": "10,000–15,000 g or ml. Tolerance 150 g or ml.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "TABLE_CELL_VISUALLY_CHECKED",
+      "qualified_review_approved": false,
+      "tolerance": {
+        "value": 150,
+        "unit": "g or ml"
+      }
+    },
+    {
+      "id": "PCR-29:first-table1-9",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        72
+      ],
+      "clause": "First Schedule table I row 9",
+      "summary": "Above 15,000 g or ml. Tolerance 1 %.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "TABLE_CELL_VISUALLY_CHECKED",
+      "qualified_review_approved": false,
+      "tolerance": {
+        "value": 1,
+        "unit": "%"
+      }
+    },
+    {
+      "id": "PCR-29:first-table2-1",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        73
+      ],
+      "clause": "First Schedule table II row 1",
+      "summary": "Length 2% through 10 m and 1% thereafter",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:first-table2-2",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        73
+      ],
+      "clause": "First Schedule table II row 2",
+      "summary": "Area 4% through 10 m² and 1% thereafter",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:first-table2-3",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        73
+      ],
+      "clause": "First Schedule table II row 3",
+      "summary": "Count 2%",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_TABLE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:first-procedure-1",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        72
+      ],
+      "clause": "First Schedule",
+      "summary": "Round percentages to nearest tenth of g or ml at or below 1,000, then next whole g or ml",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_PROCEDURE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:fifth-procedure-2",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        76,
+        77
+      ],
+      "clause": "Fifth Schedule",
+      "summary": "32 samples below 4,000 units and 80 above. The printed rows do not specify exactly 4,000.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "PRINTED_BOUNDARY_GAP_VISUALLY_CONFIRMED",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:fifth-procedure-3",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        76,
+        77
+      ],
+      "clause": "Fifth Schedule",
+      "summary": "Random sample across stock positions in warehouse",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_PROCEDURE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:fifth-procedure-4",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        76,
+        77
+      ],
+      "clause": "Fifth Schedule",
+      "summary": "Random already-filled units or premarked tared empties from the filling line",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_PROCEDURE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:sixth-procedure-5",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        77,
+        78,
+        79,
+        80,
+        81
+      ],
+      "clause": "Sixth Schedule",
+      "summary": "Verified working standards and equipment accuracy requirements",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_PROCEDURE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:sixth-procedure-6",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        77,
+        78,
+        79,
+        80,
+        81
+      ],
+      "clause": "Sixth Schedule",
+      "summary": "Factory samples, tare, average and individual net quantity checks",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_PROCEDURE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:sixth-procedure-7",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        77,
+        78,
+        79,
+        80,
+        81
+      ],
+      "clause": "Sixth Schedule",
+      "summary": "Warehouse and retail measurement and declaration checks",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_PROCEDURE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:seventh-procedure-8",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        82
+      ],
+      "clause": "Seventh Schedule",
+      "summary": "Form A manufacturer or packer inspection record",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_PROCEDURE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "PCR-29:seventh-procedure-9",
+      "source_id": "PCR-29",
+      "pdf_pages": [
+        83
+      ],
+      "clause": "Seventh Schedule",
+      "summary": "Form B dealer or retailer inspection record",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "HISTORICAL_PROCEDURE_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "MH-BRAND-LABEL-2023:online-application",
+      "source_id": "MH-BRAND-LABEL-2023",
+      "pdf_pages": [
+        1
+      ],
+      "clause": "Circular to K/L form holders",
+      "summary": "K Form and L Form holders submit brand labels through the online system. Manual approval ceased from 1 August 2023. Current licence-year applicability remains open.",
+      "effective_from": "2023-08-01",
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "BOUNDED_TEXT_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "TR-LABEL-2019:label-5-1",
+      "source_id": "TR-LABEL-2019",
+      "pdf_pages": [
+        1
+      ],
+      "clause": "Memorandum para 5(a)",
+      "summary": "Nature of liquor",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "BOUNDED_TEXT_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "TR-LABEL-2019:label-5-2",
+      "source_id": "TR-LABEL-2019",
+      "pdf_pages": [
+        1
+      ],
+      "clause": "Memorandum para 5(b)",
+      "summary": "Bottler and relevant party name/full address, country of origin",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "BOUNDED_TEXT_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "TR-LABEL-2019:label-5-3",
+      "source_id": "TR-LABEL-2019",
+      "pdf_pages": [
+        1
+      ],
+      "clause": "Memorandum para 5(c)",
+      "summary": "Health warning",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "BOUNDED_TEXT_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "TR-LABEL-2019:label-5-4",
+      "source_id": "TR-LABEL-2019",
+      "pdf_pages": [
+        2
+      ],
+      "clause": "Memorandum para 5(d)",
+      "summary": "Kokborok and Bengali warning",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "TEXT_VISUALLY_CHECKED_CURRENT_VERSION_PENDING",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "TR-LABEL-2019:label-5-5",
+      "source_id": "TR-LABEL-2019",
+      "pdf_pages": [
+        2
+      ],
+      "clause": "Memorandum para 5(e)",
+      "summary": "Under-21 sale marking",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "TEXT_VISUALLY_CHECKED_CURRENT_VERSION_PENDING",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "TR-LABEL-2019:label-5-6",
+      "source_id": "TR-LABEL-2019",
+      "pdf_pages": [
+        2
+      ],
+      "clause": "Memorandum para 5(f)",
+      "summary": "Tripura-only sale marking",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "TEXT_VISUALLY_CHECKED_CURRENT_VERSION_PENDING",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "TR-LABEL-2019:label-5-7",
+      "source_id": "TR-LABEL-2019",
+      "pdf_pages": [
+        2
+      ],
+      "clause": "Memorandum para 5(g)",
+      "summary": "Export outside Tripura marking",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "TEXT_VISUALLY_CHECKED_CURRENT_VERSION_PENDING",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "TR-LABEL-2019:label-5-8",
+      "source_id": "TR-LABEL-2019",
+      "pdf_pages": [
+        2
+      ],
+      "clause": "Memorandum para 5(h)",
+      "summary": "MRP, manufacture date and expiry for specified container classes",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "TEXT_VISUALLY_CHECKED_CURRENT_VERSION_PENDING",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "TR-LABEL-2019:label-5-9",
+      "source_id": "TR-LABEL-2019",
+      "pdf_pages": [
+        2
+      ],
+      "clause": "Memorandum para 5(i)",
+      "summary": "Applicant seal, signature and registration year",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "TEXT_VISUALLY_CHECKED_CURRENT_VERSION_PENDING",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "TR-LABEL-2019:label-5-10",
+      "source_id": "TR-LABEL-2019",
+      "pdf_pages": [
+        2
+      ],
+      "clause": "Memorandum para 5(j)",
+      "summary": "Brand, alcoholic strength and volume",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "TEXT_VISUALLY_CHECKED_CURRENT_VERSION_PENDING",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "TR-LABEL-2019:label-5-11",
+      "source_id": "TR-LABEL-2019",
+      "pdf_pages": [
+        2
+      ],
+      "clause": "Memorandum para 5(k)",
+      "summary": "Authenticated copies per brand and volume on application",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "TEXT_VISUALLY_CHECKED_CURRENT_VERSION_PENDING",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "TR-LABEL-2019:filing-1",
+      "source_id": "TR-LABEL-2019",
+      "pdf_pages": [
+        1
+      ],
+      "clause": "Memorandum para 1",
+      "summary": "Apply at least two weeks before sale or offer",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "BOUNDED_TEXT_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "TR-LABEL-2019:filing-2",
+      "source_id": "TR-LABEL-2019",
+      "pdf_pages": [
+        1
+      ],
+      "clause": "Memorandum para 2",
+      "summary": "Renew by 15 March",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "BOUNDED_TEXT_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "TR-LABEL-2019:filing-3",
+      "source_id": "TR-LABEL-2019",
+      "pdf_pages": [
+        1
+      ],
+      "clause": "Memorandum para 3",
+      "summary": "Brand owner applicant, undertaking and capsules per volume",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "BOUNDED_TEXT_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "TR-LABEL-2019:filing-4",
+      "source_id": "TR-LABEL-2019",
+      "pdf_pages": [
+        1
+      ],
+      "clause": "Memorandum para 4",
+      "summary": "Registration or renewal valid for financial year",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "BOUNDED_TEXT_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "FSSAI-PACKAGING-2018:printing-ink",
+      "source_id": "FSSAI-PACKAGING-2018",
+      "pdf_pages": [
+        13
+      ],
+      "clause": "Regulation 3(9)",
+      "summary": "Food package printing ink must meet IS 15495. Product, contact and current amendment chain need separate review.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "BOUNDED_TEXT_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "FSSAI-INFANT-COMPENDIUM:scope",
+      "source_id": "FSSAI-INFANT-COMPENDIUM",
+      "pdf_pages": [
+        1
+      ],
+      "clause": "Regulations 1–2",
+      "summary": "Issuer compendium gives infant-nutrition category definitions as of its version. Obtain and reconcile Gazette text and later changes before treating this as operative qualification.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "BOUNDED_TEXT_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "FSSAI-INFANT-COMPENDIUM:packaging",
+      "source_id": "FSSAI-INFANT-COMPENDIUM",
+      "pdf_pages": [
+        2
+      ],
+      "clause": "Regulation 3(2)",
+      "summary": "Hermetically sealed, clean and sound packaging for infant nutrition products, subject to the full regulations.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "BOUNDED_TEXT_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "BATTERY-SO958-2025:pcr26",
+      "source_id": "BATTERY-SO958-2025",
+      "pdf_pages": [
+        2
+      ],
+      "clause": "Schedule I para 2(ia) proviso",
+      "summary": "Packaging covered by PCR Rule 26 is excluded from clause (ia) only. Other battery duties need separate review.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": {
+        "verb": "INSERTS",
+        "target": "BATTERY-2022:Schedule I para 2(ia)"
+      },
+      "status": "BOUNDED_TEXT_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "BATTERY-SO958-2025:epr-alternative",
+      "source_id": "BATTERY-SO958-2025",
+      "pdf_pages": [
+        2
+      ],
+      "clause": "Schedule I para 2(ib)(A)",
+      "summary": "Conditional barcode or QR EPR marking channels. Verify notice and the specified physical or bulk location.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "BOUNDED_TEXT_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "BATTERY-SO958-2025:epr-brochure",
+      "source_id": "BATTERY-SO958-2025",
+      "pdf_pages": [
+        3
+      ],
+      "clause": "Schedule I para 2(ib)(B)",
+      "summary": "Product-information brochure EPR number option, subject to written CPCB information and relevant proviso.",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "BOUNDED_TEXT_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "BATTERY-SO958-2025:metal-cd",
+      "source_id": "BATTERY-SO958-2025",
+      "pdf_pages": [
+        3
+      ],
+      "clause": "Schedule I para 2(v) proviso",
+      "summary": "Cd marking relief at cadmium concentration ≤0.002% by weight (20 ppm).",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "BOUNDED_TEXT_CAPTURE",
+      "qualified_review_approved": false
+    },
+    {
+      "id": "BATTERY-SO958-2025:metal-pb",
+      "source_id": "BATTERY-SO958-2025",
+      "pdf_pages": [
+        3
+      ],
+      "clause": "Schedule I para 2(v) proviso",
+      "summary": "Pb marking relief at lead concentration ≤0.004% by weight (40 ppm).",
+      "effective_from": null,
+      "effective_to_exclusive": null,
+      "relation": null,
+      "status": "BOUNDED_TEXT_CAPTURE",
+      "qualified_review_approved": false
+    }
+  ],
+  "counts": {
+    "inherited_source_records": 68,
+    "new_source_records": 11,
+    "supplement_provision_rows": 181
+  }
+}
