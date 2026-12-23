@@ -1,4 +1,5 @@
 import pytest
+from conftest import session_headers
 from httpx import AsyncClient
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
@@ -22,7 +23,7 @@ def create_dummy_image(format="JPEG", size=(10, 10)) -> bytes:
 async def sample_inspection(client: AsyncClient, setup_test_users):
     # Setup test users is assumed to be imported or available via conftest
     token = setup_test_users["officer_token"]
-    res = await client.post(f"{settings.API_V1_STR}/inspections", cookies={"officer_session": token}, json={"latitude": 10.0, "longitude": 10.0})
+    res = await client.post(f"{settings.API_V1_STR}/inspections", headers=session_headers(token), json={"latitude": 10.0, "longitude": 10.0})
     return res.json()["id"]
 
 @pytest.mark.asyncio
@@ -34,7 +35,7 @@ async def test_upload_image_authenticated(client: AsyncClient, setup_test_users,
     
     res = await client.post(
         f"{settings.API_V1_STR}/inspections/{sample_inspection}/images",
-        cookies={"officer_session": token},
+        headers=session_headers(token),
         data=data,
         files=files
     )
@@ -58,7 +59,7 @@ async def test_unauthenticated_upload(client: AsyncClient, sample_inspection):
 async def test_unauthorized_inspection_upload(client: AsyncClient, setup_test_users, sample_inspection):
     res = await client.post(
         f"{settings.API_V1_STR}/inspections/{sample_inspection}/images",
-        cookies={"officer_session": setup_test_users["user_token"]},
+        headers=session_headers(setup_test_users["user_token"]),
         files={"image": ("photo.jpg", create_dummy_image(), "image/jpeg")},
     )
     assert res.status_code == 403
@@ -70,7 +71,7 @@ async def test_valid_png_upload(client: AsyncClient, setup_test_users, sample_in
     files = {'image': ('test.png', image_bytes, 'image/png')}
     res = await client.post(
         f"{settings.API_V1_STR}/inspections/{sample_inspection}/images",
-        cookies={"officer_session": token},
+        headers=session_headers(token),
         files=files
     )
     assert res.status_code == 201
@@ -82,7 +83,7 @@ async def test_unsupported_format(client: AsyncClient, setup_test_users, sample_
     files = {'image': ('test.tiff', image_bytes, 'image/tiff')}
     res = await client.post(
         f"{settings.API_V1_STR}/inspections/{sample_inspection}/images",
-        cookies={"officer_session": token},
+        headers=session_headers(token),
         files=files
     )
     assert res.status_code == 400
@@ -95,7 +96,7 @@ async def test_invalid_mime(client: AsyncClient, setup_test_users, sample_inspec
     files = {'image': ('test.jpg', image_bytes, 'application/json')} # Lies about mime
     res = await client.post(
         f"{settings.API_V1_STR}/inspections/{sample_inspection}/images",
-        cookies={"officer_session": token},
+        headers=session_headers(token),
         files=files
     )
     assert res.status_code == 400
@@ -105,7 +106,7 @@ async def test_invalid_mime(client: AsyncClient, setup_test_users, sample_inspec
 async def test_upload_rejects_mismatched_decoded_format(client, setup_test_users, sample_inspection):
     response = await client.post(
         f"{settings.API_V1_STR}/inspections/{sample_inspection}/images",
-        cookies={"officer_session": setup_test_users["officer_token"]},
+        headers=session_headers(setup_test_users["officer_token"]),
         files={"image": ("photo.jpg", create_dummy_image(format="TIFF"), "image/jpeg")},
     )
     assert response.status_code == 400
@@ -120,7 +121,7 @@ async def test_oversized_image(client: AsyncClient, setup_test_users, sample_ins
     files = {'image': ('test.jpg', image_bytes, 'image/jpeg')}
     res = await client.post(
         f"{settings.API_V1_STR}/inspections/{sample_inspection}/images",
-        cookies={"officer_session": token},
+        headers=session_headers(token),
         files=files
     )
     assert res.status_code == 400
@@ -133,7 +134,7 @@ async def test_empty_file(client: AsyncClient, setup_test_users, sample_inspecti
     files = {'image': ('test.jpg', b'', 'image/jpeg')}
     res = await client.post(
         f"{settings.API_V1_STR}/inspections/{sample_inspection}/images",
-        cookies={"officer_session": token},
+        headers=session_headers(token),
         files=files
     )
     assert res.status_code == 400
@@ -145,7 +146,7 @@ async def test_corrupt_image(client: AsyncClient, setup_test_users, sample_inspe
     files = {'image': ('test.jpg', b'corrupt data', 'image/jpeg')}
     res = await client.post(
         f"{settings.API_V1_STR}/inspections/{sample_inspection}/images",
-        cookies={"officer_session": token},
+        headers=session_headers(token),
         files=files
     )
     assert res.status_code == 400
@@ -158,7 +159,7 @@ async def test_path_traversal_attempt(client: AsyncClient, setup_test_users, sam
     files = {'image': ('../../../test.jpg', image_bytes, 'image/jpeg')}
     res = await client.post(
         f"{settings.API_V1_STR}/inspections/{sample_inspection}/images",
-        cookies={"officer_session": token},
+        headers=session_headers(token),
         files=files
     )
     assert res.status_code == 201
@@ -174,7 +175,7 @@ async def test_database_record_creation_and_audit(client: AsyncClient, setup_tes
     files = {'image': ('test.jpg', image_bytes, 'image/jpeg')}
     res = await client.post(
         f"{settings.API_V1_STR}/inspections/{sample_inspection}/images",
-        cookies={"officer_session": token},
+        headers=session_headers(token),
         files=files
     )
     assert res.status_code == 201
@@ -199,7 +200,7 @@ async def test_multiple_images(client: AsyncClient, setup_test_users, sample_ins
     
     res1 = await client.post(
         f"{settings.API_V1_STR}/inspections/{sample_inspection}/images",
-        cookies={"officer_session": token},
+        headers=session_headers(token),
         data={"image_type": "FRONT"},
         files={'image': ('test1.jpg', image_bytes, 'image/jpeg')}
     )
@@ -207,7 +208,7 @@ async def test_multiple_images(client: AsyncClient, setup_test_users, sample_ins
     
     res2 = await client.post(
         f"{settings.API_V1_STR}/inspections/{sample_inspection}/images",
-        cookies={"officer_session": token},
+        headers=session_headers(token),
         data={"image_type": "BACK"},
         files={'image': ('test2.jpg', create_dummy_image(size=(11, 10)), 'image/jpeg')}
     )
@@ -232,6 +233,6 @@ async def test_database_failure_after_storage(client: AsyncClient, setup_test_us
         with pytest.raises(Exception, match="DB failed"):
             await client.post(
                 f"{settings.API_V1_STR}/inspections/{sample_inspection}/images",
-                cookies={"officer_session": token},
+                headers=session_headers(token),
                 files=files
             )

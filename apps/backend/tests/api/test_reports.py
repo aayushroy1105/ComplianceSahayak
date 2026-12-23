@@ -1,4 +1,5 @@
 import pytest
+from conftest import session_headers
 from httpx import AsyncClient
 from sqlalchemy.ext.asyncio import AsyncSession
 from uuid import uuid4
@@ -62,7 +63,7 @@ async def test_generate_report_authorized(client: AsyncClient, setup_test_users,
     
     res = await client.post(
         f"{settings.API_V1_STR}/inspections/{i_id}/report",
-        cookies={"officer_session": token}
+        headers=session_headers(token)
     )
     assert res.status_code == 201
     data = res.json()
@@ -75,7 +76,7 @@ async def test_generate_report_authorized(client: AsyncClient, setup_test_users,
 async def test_generate_report_unauthorized(client: AsyncClient, setup_test_users, setup_report_data):
     response = await client.post(
         f"{settings.API_V1_STR}/inspections/{setup_report_data[0].id}/report",
-        cookies={"officer_session": setup_test_users["user_token"]},
+        headers=session_headers(setup_test_users["user_token"]),
     )
     assert response.status_code == 403
 
@@ -86,14 +87,14 @@ async def test_generate_report_content(client: AsyncClient, setup_test_users, se
     
     res = await client.post(
         f"{settings.API_V1_STR}/inspections/{i_id}/report",
-        cookies={"officer_session": token}
+        headers=session_headers(token)
     )
     assert res.status_code == 201
     
     # Generate again to test versioning
     res2 = await client.post(
         f"{settings.API_V1_STR}/inspections/{i_id}/report",
-        cookies={"officer_session": token}
+        headers=session_headers(token)
     )
     assert res2.status_code == 201
     data2 = res2.json()
@@ -102,7 +103,7 @@ async def test_generate_report_content(client: AsyncClient, setup_test_users, se
     # Get latest report
     res3 = await client.get(
         f"{settings.API_V1_STR}/inspections/{i_id}/report",
-        cookies={"officer_session": token}
+        headers=session_headers(token)
     )
     assert res3.status_code == 200
     assert res3.json()["version"] == 2
@@ -120,12 +121,12 @@ async def test_generate_report_content(client: AsyncClient, setup_test_users, se
     assert "OCR_UNCERTAIN" in content
 
     path = f"{settings.API_V1_STR}/inspections/{i_id}"
-    edited = await client.patch(f"{path}/declarations", cookies={"officer_session": token}, json={
+    edited = await client.patch(f"{path}/declarations", headers=session_headers(token), json={
         "revision": 1, "field": "MRP", "value": "₹105",
     })
     assert edited.status_code == 204
-    current = await client.get(f"{path}/report/download", cookies={"officer_session": token})
-    archived = await client.get(f"{path}/report/download?version=2", cookies={"officer_session": token})
+    current = await client.get(f"{path}/report/download", headers=session_headers(token))
+    archived = await client.get(f"{path}/report/download?version=2", headers=session_headers(token))
     assert current.status_code == archived.status_code == 200
     assert "₹105" in current.text
     assert "₹105" not in archived.text

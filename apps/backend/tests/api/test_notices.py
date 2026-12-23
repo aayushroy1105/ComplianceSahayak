@@ -1,4 +1,5 @@
 import pytest
+from conftest import session_headers
 from httpx import AsyncClient
 from app.core.config import settings
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -26,7 +27,7 @@ async def test_issue_notice(client: AsyncClient, setup_test_users, db: AsyncSess
     res = await client.post(
         f"{settings.API_V1_STR}/inspections/{inspection_id}/notice",
         json={"remarks": "Test notice"},
-        cookies={"officer_session": user_token}
+        headers=session_headers(user_token)
     )
     assert res.status_code == 403
 
@@ -34,7 +35,7 @@ async def test_issue_notice(client: AsyncClient, setup_test_users, db: AsyncSess
     res = await client.post(
         f"{settings.API_V1_STR}/inspections/{inspection_id}/notice",
         json={"remarks": "Test notice"},
-        cookies={"officer_session": officer_token}
+        headers=session_headers(officer_token)
     )
     assert res.status_code == 200
     data = res.json()
@@ -44,7 +45,7 @@ async def test_issue_notice(client: AsyncClient, setup_test_users, db: AsyncSess
     # Retrieve notices
     res = await client.get(
         f"{settings.API_V1_STR}/inspections/{inspection_id}/notices",
-        cookies={"officer_session": officer_token}
+        headers=session_headers(officer_token)
     )
     assert res.status_code == 200
     notices = res.json()

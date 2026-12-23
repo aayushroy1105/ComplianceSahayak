@@ -1,4 +1,5 @@
 import pytest
+from conftest import session_headers
 from httpx import AsyncClient
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
@@ -17,11 +18,11 @@ from datetime import datetime
 
 @pytest.mark.asyncio
 async def test_local_delete_dossier_removes_assessment_decision_and_file(client, db, setup_test_users, monkeypatch, tmp_path):
-    cookies = {"officer_session": setup_test_users["officer_token"]}
+    headers = session_headers(setup_test_users["officer_token"])
     url = f"{settings.API_V1_STR}/inspections"
-    ids = [uuid.UUID((await client.post(url, cookies=cookies, json={})).json()["id"]) for _ in range(2)]
+    ids = [uuid.UUID((await client.post(url, headers=headers, json={})).json()["id"]) for _ in range(2)]
     target, other = ids
-    assert (await client.delete(f"{url}/{target}", cookies=cookies)).status_code == 404
+    assert (await client.delete(f"{url}/{target}", headers=headers)).status_code == 404
     monkeypatch.setattr(settings, "DEMO_DOSSIER_DELETE_ENABLED", True)
     monkeypatch.setattr(settings, "UPLOAD_DIR", str(tmp_path))
     monkeypatch.setattr(storage_service, "upload_dir", tmp_path)
@@ -39,11 +40,11 @@ async def test_local_delete_dossier_removes_assessment_decision_and_file(client,
                            officer_id=setup_test_users["officer_profile"].id, sequence=1, outcome="COMPLIANT"))
     await db.commit()
 
-    rows = (await client.get(url, cookies=cookies)).json()["items"]
+    rows = (await client.get(url, headers=headers)).json()["items"]
     assert [(row["id"], row["can_delete"]) for row in rows] == [(str(target), True)]
-    assert (await client.delete(f"{url}/{other}", cookies=cookies)).status_code == 404
-    assert (await client.delete(f"{url}/{target}", cookies=cookies)).status_code == 204
-    assert (await client.delete(f"{url}/{target}", cookies=cookies)).status_code == 404
+    assert (await client.delete(f"{url}/{other}", headers=headers)).status_code == 404
+    assert (await client.delete(f"{url}/{target}", headers=headers)).status_code == 204
+    assert (await client.delete(f"{url}/{target}", headers=headers)).status_code == 404
     for model, key in ((Inspection, target), (Assessment, assessment_id), (OfficerDecision, decision_id),
                        (DeclarationRevision, revision_id), (InspectionImage, image_id)):
         assert await db.scalar(select(model.id).where(model.id == key)) is None
@@ -56,7 +57,7 @@ async def test_1_create_inspection_returns_code_and_location(client: AsyncClient
     token = setup_test_users["officer_token"]
     res = await client.post(
         f"{settings.API_V1_STR}/inspections",
-        cookies={"officer_session": token},
+        headers=session_headers(token),
         json={"latitude": 19.0, "longitude": 72.0, "location_text": "Mumbai"}
     )
     assert res.status_code == 201
@@ -70,7 +71,7 @@ async def test_2_authenticated_officer_creates_inspection(client: AsyncClient, s
     token = setup_test_users["officer_token"]
     res = await client.post(
         f"{settings.API_V1_STR}/inspections",
-        cookies={"officer_session": token},
+        headers=session_headers(token),
         json={"latitude": 20.0, "longitude": 73.0, "officer_notes": "test notes"}
     )
     assert res.status_code == 201
@@ -87,14 +88,14 @@ async def test_3_unauthorized_request_fails(client: AsyncClient):
 @pytest.mark.asyncio
 async def test_4_unique_inspection_code(client: AsyncClient, setup_test_users):
     token = setup_test_users["officer_token"]
-    res1 = await client.post(f"{settings.API_V1_STR}/inspections", cookies={"officer_session": token}, json={})
-    res2 = await client.post(f"{settings.API_V1_STR}/inspections", cookies={"officer_session": token}, json={})
+    res1 = await client.post(f"{settings.API_V1_STR}/inspections", headers=session_headers(token), json={})
+    res2 = await client.post(f"{settings.API_V1_STR}/inspections", headers=session_headers(token), json={})
     assert res1.json()["inspection_code"] != res2.json()["inspection_code"]
 
 @pytest.mark.asyncio
 async def test_6_inspection_persisted(client: AsyncClient, setup_test_users, db: AsyncSession):
     token = setup_test_users["officer_token"]
-    res = await client.post(f"{settings.API_V1_STR}/inspections", cookies={"officer_session": token}, json={})
+    res = await client.post(f"{settings.API_V1_STR}/inspections", headers=session_headers(token), json={})
     ins_id = res.json()["id"]
     
     # Check DB directly
@@ -105,7 +106,7 @@ async def test_6_inspection_persisted(client: AsyncClient, setup_test_users, db:
 @pytest.mark.asyncio
 async def test_7_user_relationship_persisted(client: AsyncClient, setup_test_users, db: AsyncSession):
     token = setup_test_users["officer_token"]
-    res = await client.post(f"{settings.API_V1_STR}/inspections", cookies={"officer_session": token}, json={})
+    res = await client.post(f"{settings.API_V1_STR}/inspections", headers=session_headers(token), json={})
     ins_id = res.json()["id"]
     result = await db.execute(select(Inspection).where(Inspection.id == ins_id))
     ins = result.scalars().first()
@@ -115,7 +116,7 @@ async def test_7_user_relationship_persisted(client: AsyncClient, setup_test_use
 @pytest.mark.asyncio
 async def test_8_officer_relationship_persisted_when_applicable(client: AsyncClient, setup_test_users, db: AsyncSession):
     token = setup_test_users["officer_token"]
-    res = await client.post(f"{settings.API_V1_STR}/inspections", cookies={"officer_session": token}, json={})
+    res = await client.post(f"{settings.API_V1_STR}/inspections", headers=session_headers(token), json={})
     ins_id = res.json()["id"]
     result = await db.execute(select(Inspection).where(Inspection.id == ins_id))
     ins = result.scalars().first()
@@ -125,31 +126,31 @@ async def test_8_officer_relationship_persisted_when_applicable(client: AsyncCli
 @pytest.mark.asyncio
 async def test_11_valid_latitude(client: AsyncClient, setup_test_users):
     token = setup_test_users["officer_token"]
-    res = await client.post(f"{settings.API_V1_STR}/inspections", cookies={"officer_session": token}, json={"latitude": 90.0})
+    res = await client.post(f"{settings.API_V1_STR}/inspections", headers=session_headers(token), json={"latitude": 90.0})
     assert res.status_code == 201
 
 @pytest.mark.asyncio
 async def test_12_invalid_latitude(client: AsyncClient, setup_test_users):
     token = setup_test_users["officer_token"]
-    res = await client.post(f"{settings.API_V1_STR}/inspections", cookies={"officer_session": token}, json={"latitude": 91.0})
+    res = await client.post(f"{settings.API_V1_STR}/inspections", headers=session_headers(token), json={"latitude": 91.0})
     assert res.status_code == 422
 
 @pytest.mark.asyncio
 async def test_13_valid_longitude(client: AsyncClient, setup_test_users):
     token = setup_test_users["officer_token"]
-    res = await client.post(f"{settings.API_V1_STR}/inspections", cookies={"officer_session": token}, json={"longitude": 180.0})
+    res = await client.post(f"{settings.API_V1_STR}/inspections", headers=session_headers(token), json={"longitude": 180.0})
     assert res.status_code == 201
 
 @pytest.mark.asyncio
 async def test_14_invalid_longitude(client: AsyncClient, setup_test_users):
     token = setup_test_users["officer_token"]
-    res = await client.post(f"{settings.API_V1_STR}/inspections", cookies={"officer_session": token}, json={"longitude": 181.0})
+    res = await client.post(f"{settings.API_V1_STR}/inspections", headers=session_headers(token), json={"longitude": 181.0})
     assert res.status_code == 422
 
 @pytest.mark.asyncio
 async def test_16_audit_log_created(client: AsyncClient, setup_test_users, db: AsyncSession):
     token = setup_test_users["officer_token"]
-    res = await client.post(f"{settings.API_V1_STR}/inspections", cookies={"officer_session": token}, json={})
+    res = await client.post(f"{settings.API_V1_STR}/inspections", headers=session_headers(token), json={})
     ins_id = res.json()["id"]
     result = await db.execute(select(AuditLog).where(AuditLog.inspection_id == ins_id, AuditLog.action == "INSPECTION_CREATED"))
     audit = result.scalars().first()
@@ -160,32 +161,32 @@ async def test_16_audit_log_created(client: AsyncClient, setup_test_users, db: A
 async def test_17_user_cannot_access_unauthorized_inspection(client: AsyncClient, setup_test_users):
     # Officer creates one
     officer_token = setup_test_users["officer_token"]
-    res = await client.post(f"{settings.API_V1_STR}/inspections", cookies={"officer_session": officer_token}, json={})
+    res = await client.post(f"{settings.API_V1_STR}/inspections", headers=session_headers(officer_token), json={})
     ins_id = res.json()["id"]
     
     # User tries to access it
     user_token = setup_test_users["user_token"]
-    res2 = await client.get(f"{settings.API_V1_STR}/inspections/{ins_id}", cookies={"officer_session": user_token})
+    res2 = await client.get(f"{settings.API_V1_STR}/inspections/{ins_id}", headers=session_headers(user_token))
     assert res2.status_code == 403
 
 @pytest.mark.asyncio
 async def test_18_officer_can_access_permitted_inspection(client: AsyncClient, setup_test_users):
     officer_token = setup_test_users["officer_token"]
-    res = await client.post(f"{settings.API_V1_STR}/inspections", cookies={"officer_session": officer_token}, json={})
+    res = await client.post(f"{settings.API_V1_STR}/inspections", headers=session_headers(officer_token), json={})
     ins_id = res.json()["id"]
     
     # Officer accesses it
     officer_token = setup_test_users["officer_token"]
-    res2 = await client.get(f"{settings.API_V1_STR}/inspections/{ins_id}", cookies={"officer_session": officer_token})
+    res2 = await client.get(f"{settings.API_V1_STR}/inspections/{ins_id}", headers=session_headers(officer_token))
     assert res2.status_code == 200
 
 @pytest.mark.asyncio
 async def test_19_inspection_detail_retrieval(client: AsyncClient, setup_test_users):
     token = setup_test_users["officer_token"]
-    res1 = await client.post(f"{settings.API_V1_STR}/inspections", cookies={"officer_session": token}, json={"latitude": 10.0})
+    res1 = await client.post(f"{settings.API_V1_STR}/inspections", headers=session_headers(token), json={"latitude": 10.0})
     ins_id = res1.json()["id"]
     
-    res2 = await client.get(f"{settings.API_V1_STR}/inspections/{ins_id}", cookies={"officer_session": token})
+    res2 = await client.get(f"{settings.API_V1_STR}/inspections/{ins_id}", headers=session_headers(token))
     assert res2.status_code == 200
     assert res2.json()["latitude"] == 10.0
     assert "inspection_code" in res2.json()
@@ -193,10 +194,10 @@ async def test_19_inspection_detail_retrieval(client: AsyncClient, setup_test_us
 @pytest.mark.asyncio
 async def test_20_inspection_list(client: AsyncClient, setup_test_users):
     token = setup_test_users["officer_token"]
-    await client.post(f"{settings.API_V1_STR}/inspections", cookies={"officer_session": token}, json={})
-    await client.post(f"{settings.API_V1_STR}/inspections", cookies={"officer_session": token}, json={})
+    await client.post(f"{settings.API_V1_STR}/inspections", headers=session_headers(token), json={})
+    await client.post(f"{settings.API_V1_STR}/inspections", headers=session_headers(token), json={})
     
-    res = await client.get(f"{settings.API_V1_STR}/inspections", cookies={"officer_session": token})
+    res = await client.get(f"{settings.API_V1_STR}/inspections", headers=session_headers(token))
     assert res.status_code == 200
     data = res.json()
     assert "items" in data
@@ -206,9 +207,9 @@ async def test_20_inspection_list(client: AsyncClient, setup_test_users):
 async def test_21_pagination(client: AsyncClient, setup_test_users):
     token = setup_test_users["officer_token"]
     for _ in range(5):
-        await client.post(f"{settings.API_V1_STR}/inspections", cookies={"officer_session": token}, json={})
+        await client.post(f"{settings.API_V1_STR}/inspections", headers=session_headers(token), json={})
         
-    res = await client.get(f"{settings.API_V1_STR}/inspections?page=1&page_size=2", cookies={"officer_session": token})
+    res = await client.get(f"{settings.API_V1_STR}/inspections?page=1&page_size=2", headers=session_headers(token))
     assert res.status_code == 200
     data = res.json()
     assert len(data["items"]) == 2

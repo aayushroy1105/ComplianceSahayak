@@ -11,7 +11,7 @@ from uuid import UUID
 
 from app.core.config import settings
 from app.core.security import get_password_hash
-from conftest import issue_fixture_session
+from conftest import issue_fixture_session, session_headers
 from app.models.user import User
 from app.models.officer import Officer
 from app.models.inspection import Inspection
@@ -43,7 +43,7 @@ async def mock_ai_client():
 @pytest.fixture
 async def sample_inspection_with_image(client: AsyncClient, setup_test_users, db: AsyncSession):
     token = setup_test_users["officer_token"]
-    res = await client.post(f"{settings.API_V1_STR}/inspections", cookies={"officer_session": token}, json={"latitude": 10.0, "longitude": 10.0})
+    res = await client.post(f"{settings.API_V1_STR}/inspections", headers=session_headers(token), json={"latitude": 10.0, "longitude": 10.0})
     inspection_id = res.json()["id"]
     
     # Upload image
@@ -52,7 +52,7 @@ async def sample_inspection_with_image(client: AsyncClient, setup_test_users, db
     data = {'image_type': 'FRONT'}
     img_res = await client.post(
         f"{settings.API_V1_STR}/inspections/{inspection_id}/images",
-        cookies={"officer_session": token},
+        headers=session_headers(token),
         data=data,
         files=files
     )
@@ -72,7 +72,7 @@ async def test_extraction_ignores_premature_compliant_verdict(client: AsyncClien
     with patch.object(mock_ai_client, 'analyze', new_callable=AsyncMock, return_value=mock_response):
         res = await client.post(
             f"{settings.API_V1_STR}/inspections/{sample_inspection_with_image}/analyze",
-            cookies={"officer_session": token}
+            headers=session_headers(token)
         )
         assert res.status_code == 200
         data = res.json()
@@ -88,7 +88,7 @@ async def test_extraction_persists_ocr_and_ignores_premature_findings(client: As
     with patch.object(mock_ai_client, 'analyze', new_callable=AsyncMock, return_value=mock_response):
         res = await client.post(
             f"{settings.API_V1_STR}/inspections/{sample_inspection_with_image}/analyze",
-            cookies={"officer_session": token}
+            headers=session_headers(token)
         )
         assert res.status_code == 200
         
@@ -116,7 +116,7 @@ async def test_analyze_ai_error(client: AsyncClient, setup_test_users, sample_in
     with patch.object(mock_ai_client, 'analyze', new_callable=AsyncMock, side_effect=Exception("Simulated AI Failure")):
         res = await client.post(
             f"{settings.API_V1_STR}/inspections/{sample_inspection_with_image}/analyze",
-            cookies={"officer_session": token}
+            headers=session_headers(token)
         )
         assert res.status_code == 502
         
@@ -139,7 +139,7 @@ async def test_extraction_does_not_depend_on_llm(client: AsyncClient, setup_test
     with patch.object(mock_ai_client, 'analyze', new_callable=AsyncMock, return_value=mock_response):
         res = await client.post(
             f"{settings.API_V1_STR}/inspections/{sample_inspection_with_image}/analyze",
-            cookies={"officer_session": token}
+            headers=session_headers(token)
         )
         assert res.status_code == 200
         
@@ -160,7 +160,7 @@ async def test_analyze_idempotency_cleans_up(client: AsyncClient, setup_test_use
         # Run first time
         res1 = await client.post(
             f"{settings.API_V1_STR}/inspections/{sample_inspection_with_image}/analyze",
-            cookies={"officer_session": token}
+            headers=session_headers(token)
         )
         assert res1.status_code == 200
         
@@ -172,7 +172,7 @@ async def test_analyze_idempotency_cleans_up(client: AsyncClient, setup_test_use
         # Run second time
         res2 = await client.post(
             f"{settings.API_V1_STR}/inspections/{sample_inspection_with_image}/analyze",
-            cookies={"officer_session": token}
+            headers=session_headers(token)
         )
         assert res2.status_code == 200
         
@@ -189,7 +189,7 @@ async def test_analyze_audit_logs(client: AsyncClient, setup_test_users, sample_
     with patch.object(mock_ai_client, 'analyze', new_callable=AsyncMock, return_value=mock_response):
         res = await client.post(
             f"{settings.API_V1_STR}/inspections/{sample_inspection_with_image}/analyze",
-            cookies={"officer_session": token}
+            headers=session_headers(token)
         )
         assert res.status_code == 200
         
@@ -246,7 +246,7 @@ async def test_analyze_owner_by_inspection_code(
     with patch.object(mock_ai_client, "analyze", new_callable=AsyncMock, return_value=mock_response):
         res = await client.post(
             f"{settings.API_V1_STR}/inspections/{inspection.inspection_code}/analyze",
-            cookies={"officer_session": token},
+            headers=session_headers(token),
         )
         assert res.status_code == 200
         data = res.json()
@@ -282,7 +282,7 @@ async def test_analyze_denied_for_other_user_no_side_effects(
         for identifier in (sample_inspection_with_image, inspection.inspection_code):
             res = await client.post(
                 f"{settings.API_V1_STR}/inspections/{identifier}/analyze",
-                cookies={"officer_session": other_token},
+                headers=session_headers(other_token),
             )
             assert res.status_code == 404
 
@@ -315,8 +315,7 @@ async def test_analyze_frontend_supplied_user_id_ignored(
     ):
         res = await client.post(
             f"{settings.API_V1_STR}/inspections/{sample_inspection_with_image}/analyze?user_id={owner_id}",
-            cookies={"officer_session": other_token},
-            headers={"X-User-Id": owner_id},
+            headers={**session_headers(other_token), "X-User-Id": owner_id},
             json={"user_id": owner_id},
         )
         assert res.status_code == 404
@@ -392,14 +391,14 @@ async def test_analyze_allowed_only_for_assigned_officer(
     with patch.object(mock_ai_client, "analyze", new_callable=AsyncMock, return_value=mock_response):
         res_officer = await client.post(
             f"{settings.API_V1_STR}/inspections/{sample_inspection_with_image}/analyze",
-            cookies={"officer_session": setup_test_users["officer_token"]},
+            headers=session_headers(setup_test_users["officer_token"]),
         )
         assert res_officer.status_code == 200
         assert res_officer.json()["processing_status"] == "COMPLETED"
 
         res_admin = await client.post(
             f"{settings.API_V1_STR}/inspections/{sample_inspection_with_image}/analyze",
-            cookies={"officer_session": additional_test_users["admin_token"]},
+            headers=session_headers(additional_test_users["admin_token"]),
         )
         assert res_admin.status_code == 403
 
@@ -431,7 +430,7 @@ async def test_analyze_locked_inspection_blocked(
         # Unauthorized user is denied with 404 before status checks
         res_other = await client.post(
             f"{settings.API_V1_STR}/inspections/{sample_inspection_with_image}/analyze",
-            cookies={"officer_session": additional_test_users["user_b_token"]},
+            headers=session_headers(additional_test_users["user_b_token"]),
         )
         assert res_other.status_code == 404
 
@@ -442,7 +441,7 @@ async def test_analyze_locked_inspection_blocked(
         ):
             res = await client.post(
                 f"{settings.API_V1_STR}/inspections/{sample_inspection_with_image}/analyze",
-                cookies={"officer_session": token},
+                headers=session_headers(token),
             )
             if token == setup_test_users["officer_token"]:
                 assert res.status_code == 409
@@ -473,7 +472,7 @@ async def test_analyze_already_processing_inspection_blocked(
         # Unauthorized user is denied with 404 before status checks
         res_other = await client.post(
             f"{settings.API_V1_STR}/inspections/{sample_inspection_with_image}/analyze",
-            cookies={"officer_session": additional_test_users["user_b_token"]},
+            headers=session_headers(additional_test_users["user_b_token"]),
         )
         assert res_other.status_code == 404
 
@@ -481,7 +480,7 @@ async def test_analyze_already_processing_inspection_blocked(
         for token in (setup_test_users["officer_token"], additional_test_users["admin_token"]):
             res = await client.post(
                 f"{settings.API_V1_STR}/inspections/{sample_inspection_with_image}/analyze",
-                cookies={"officer_session": token},
+                headers=session_headers(token),
             )
             if token == setup_test_users["officer_token"]:
                 assert res.status_code == 409
@@ -512,7 +511,7 @@ async def test_analyze_reanalysis_returns_updated_declarations(
     with patch.object(mock_ai_client, "analyze", new_callable=AsyncMock, side_effect=[first_response, second_response]):
         res1 = await client.post(
             f"{settings.API_V1_STR}/inspections/{sample_inspection_with_image}/analyze",
-            cookies={"officer_session": token},
+            headers=session_headers(token),
         )
         assert res1.status_code == 200
         assert res1.json()["compliance_status"] is None
@@ -520,7 +519,7 @@ async def test_analyze_reanalysis_returns_updated_declarations(
 
         res2 = await client.post(
             f"{settings.API_V1_STR}/inspections/{sample_inspection_with_image}/analyze",
-            cookies={"officer_session": token},
+            headers=session_headers(token),
         )
         assert res2.status_code == 200
         data2 = res2.json()
@@ -529,34 +528,34 @@ async def test_analyze_reanalysis_returns_updated_declarations(
         assert [d["raw_value"] for d in data2["declarations"]] == ["Rs 99"]
 
     path = f"{settings.API_V1_STR}/inspections/{sample_inspection_with_image}"
-    cookies = {"officer_session": token}
-    view = (await client.get(f"{path}/workflow", cookies=cookies)).json()
+    headers = session_headers(token)
+    view = (await client.get(f"{path}/workflow", headers=headers)).json()
     assert view["revision"] == 2
-    assert (await client.patch(f"{path}/declarations", cookies=cookies, json={
+    assert (await client.patch(f"{path}/declarations", headers=headers, json={
         "revision": 2, "field": "MRP", "value": "Rs 105",
     })).status_code == 204
-    active = (await client.get(path, cookies=cookies)).json()
+    active = (await client.get(path, headers=headers)).json()
     empty = second_response.model_copy(update={"declarations": [], "evidence": [], "raw_ocr_blocks": [],
                                                "review_reason": "OCR_UNCERTAIN"})
     with patch.object(mock_ai_client, "analyze", return_value=empty):
-        assert (await client.post(f"{path}/extract", cookies=cookies)).status_code == 502
-    detail = (await client.get(path, cookies=cookies)).json()
+        assert (await client.post(f"{path}/extract", headers=headers)).status_code == 502
+    detail = (await client.get(path, headers=headers)).json()
     assert detail["processing_status"] == "COMPLETED"
     assert [d["raw_value"] for d in detail["declarations"]] == ["Rs 99"]
     assert detail["evidence"] == active["evidence"]
     assert detail["declarations"] == active["declarations"]
-    view = (await client.get(f"{path}/workflow", cookies=cookies)).json()
+    view = (await client.get(f"{path}/workflow", headers=headers)).json()
     assert view["revision"] == 3
     assert any(a["status"] == "FAILED" and a["details"]["reason"] == "OCR_UNCERTAIN" for a in view["attempts"])
     partial = empty.model_copy(update={"extraction_outcome": "PARTIAL", "review_reason": None})
     with patch.object(mock_ai_client, "analyze", return_value=partial):
-        assert (await client.post(f"{path}/extract", cookies=cookies)).status_code == 422
+        assert (await client.post(f"{path}/extract", headers=headers)).status_code == 422
     success = second_response.model_copy(deep=True)
     success.declarations[0].raw_value = "Rs 101"
     with patch.object(mock_ai_client, "analyze", return_value=success):
-        assert (await client.post(f"{path}/extract", cookies=cookies)).status_code == 200
-        assert (await client.post(f"{path}/extract", cookies=cookies)).status_code == 200
-    view = (await client.get(f"{path}/workflow", cookies=cookies)).json()
+        assert (await client.post(f"{path}/extract", headers=headers)).status_code == 200
+        assert (await client.post(f"{path}/extract", headers=headers)).status_code == 200
+    view = (await client.get(f"{path}/workflow", headers=headers)).json()
     assert view["revision"] == 4
     assert view["fields"]["MRP"]["value"] == "Rs 105"
     assert view["fields"]["MRP"]["source"] == "OFFICER"
@@ -576,7 +575,7 @@ async def test_multi_image_provenance_propagation_and_serialization(
     token = setup_test_users["officer_token"]
     create_res = await client.post(
         f"{settings.API_V1_STR}/inspections",
-        cookies={"officer_session": token},
+        headers=session_headers(token),
         json={"latitude": 12.0, "longitude": 77.0, "location_text": "Retail Store"},
     )
     assert create_res.status_code == 201
@@ -584,7 +583,7 @@ async def test_multi_image_provenance_propagation_and_serialization(
 
     img1_res = await client.post(
         f"{settings.API_V1_STR}/inspections/{inspection_id}/images",
-        cookies={"officer_session": token},
+        headers=session_headers(token),
         data={"image_type": "FRONT"},
         files={"image": ("front.jpg", create_dummy_image(), "image/jpeg")},
     )
@@ -593,7 +592,7 @@ async def test_multi_image_provenance_propagation_and_serialization(
 
     img2_res = await client.post(
         f"{settings.API_V1_STR}/inspections/{inspection_id}/images",
-        cookies={"officer_session": token},
+        headers=session_headers(token),
         data={"image_type": "BACK"},
         files={"image": ("back.jpg", create_dummy_image(size=(11, 10)), "image/jpeg")},
     )
@@ -663,7 +662,7 @@ async def test_multi_image_provenance_propagation_and_serialization(
     with patch.object(mock_ai_client, "analyze", new_callable=AsyncMock, return_value=mock_response) as mock_analyze:
         res = await client.post(
             f"{settings.API_V1_STR}/inspections/{inspection_id}/analyze",
-            cookies={"officer_session": token},
+            headers=session_headers(token),
         )
         assert res.status_code == 200
         mock_analyze.assert_awaited_once()
@@ -693,7 +692,7 @@ async def test_multi_image_provenance_propagation_and_serialization(
     # Verify GET inspection detail response serializes source_image_id and image_id
     detail_res = await client.get(
         f"{settings.API_V1_STR}/inspections/{inspection_id}",
-        cookies={"officer_session": token},
+        headers=session_headers(token),
     )
     assert detail_res.status_code == 200
     detail = detail_res.json()
@@ -756,7 +755,7 @@ async def test_multi_image_ocr_result_and_evidence_consistency_fail_closed(
     token = setup_test_users["officer_token"]
     create_res = await client.post(
         f"{settings.API_V1_STR}/inspections",
-        cookies={"officer_session": token},
+        headers=session_headers(token),
         json={"latitude": 12.0, "longitude": 77.0},
     )
     assert create_res.status_code == 201
@@ -764,7 +763,7 @@ async def test_multi_image_ocr_result_and_evidence_consistency_fail_closed(
 
     img1_res = await client.post(
         f"{settings.API_V1_STR}/inspections/{inspection_id}/images",
-        cookies={"officer_session": token},
+        headers=session_headers(token),
         data={"image_type": "FRONT"},
         files={"image": ("front.jpg", create_dummy_image(), "image/jpeg")},
     )
@@ -773,7 +772,7 @@ async def test_multi_image_ocr_result_and_evidence_consistency_fail_closed(
 
     img2_res = await client.post(
         f"{settings.API_V1_STR}/inspections/{inspection_id}/images",
-        cookies={"officer_session": token},
+        headers=session_headers(token),
         data={"image_type": "BACK"},
         files={"image": ("back.jpg", create_dummy_image(size=(11, 10)), "image/jpeg")},
     )
@@ -831,7 +830,7 @@ async def test_multi_image_ocr_result_and_evidence_consistency_fail_closed(
     with patch.object(mock_ai_client, "analyze", new_callable=AsyncMock, return_value=resp1):
         res1 = await client.post(
             f"{settings.API_V1_STR}/inspections/{inspection_id}/analyze",
-            cookies={"officer_session": token},
+            headers=session_headers(token),
         )
         assert res1.status_code == 200
 
@@ -884,7 +883,7 @@ async def test_multi_image_ocr_result_and_evidence_consistency_fail_closed(
     with patch.object(mock_ai_client, "analyze", new_callable=AsyncMock, return_value=resp2):
         res2 = await client.post(
             f"{settings.API_V1_STR}/inspections/{inspection_id}/analyze",
-            cookies={"officer_session": token},
+            headers=session_headers(token),
         )
         assert res2.status_code == 200
 
@@ -918,7 +917,7 @@ async def test_single_image_ocr_result_backward_compatibility(
     with patch.object(mock_ai_client, "analyze", new_callable=AsyncMock, return_value=mock_response):
         res = await client.post(
             f"{settings.API_V1_STR}/inspections/{sample_inspection_with_image}/analyze",
-            cookies={"officer_session": token},
+            headers=session_headers(token),
         )
         assert res.status_code == 200
 

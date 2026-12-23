@@ -1,4 +1,5 @@
 import pytest
+from conftest import session_headers
 from httpx import AsyncClient
 from sqlalchemy.ext.asyncio import AsyncSession
 from uuid import UUID
@@ -11,7 +12,7 @@ async def sample_inspection_with_data(client: AsyncClient, setup_test_users, db:
     # 1. Create inspection
     res = await client.post(
         f"{settings.API_V1_STR}/inspections", 
-        cookies={"officer_session": token}, 
+        headers=session_headers(token),
         json={"latitude": 10.0, "longitude": 10.0}
     )
     inspection_id = res.json()["id"]
@@ -29,7 +30,7 @@ async def sample_inspection_with_data(client: AsyncClient, setup_test_users, db:
     data = {'image_type': 'FRONT'}
     await client.post(
         f"{settings.API_V1_STR}/inspections/{inspection_id}/images",
-        cookies={"officer_session": token},
+        headers=session_headers(token),
         data=data,
         files=files
     )
@@ -44,7 +45,7 @@ async def sample_inspection_with_data(client: AsyncClient, setup_test_users, db:
         with patch.object(mock_ai_client, 'analyze', new_callable=AsyncMock, return_value=mock_response):
             response = await client.post(
                 f"{settings.API_V1_STR}/inspections/{inspection_id}/extract",
-                cookies={"officer_session": token}
+                headers=session_headers(token)
             )
             assert response.status_code == 200
             
@@ -56,7 +57,7 @@ async def test_get_inspection_full_result(client: AsyncClient, setup_test_users,
     token = setup_test_users["officer_token"]
     res = await client.get(
         f"{settings.API_V1_STR}/inspections/{sample_inspection_with_data}",
-        cookies={"officer_session": token}
+        headers=session_headers(token)
     )
     assert res.status_code == 200
     data = res.json()
@@ -73,7 +74,7 @@ async def test_extraction_alone_creates_no_violations(client: AsyncClient, setup
     token = setup_test_users["officer_token"]
     res = await client.get(
         f"{settings.API_V1_STR}/inspections/{sample_inspection_with_data}/violations",
-        cookies={"officer_session": token}
+        headers=session_headers(token)
     )
     assert res.status_code == 200
     assert res.json() == []
@@ -83,7 +84,7 @@ async def test_get_inspection_evidence(client: AsyncClient, setup_test_users, sa
     token = setup_test_users["officer_token"]
     res = await client.get(
         f"{settings.API_V1_STR}/inspections/{sample_inspection_with_data}/evidence",
-        cookies={"officer_session": token}
+        headers=session_headers(token)
     )
     assert res.status_code == 200
     data = res.json()

@@ -6,7 +6,7 @@ from app.models.officer import Officer
 from app.core.security import get_password_hash, create_access_token
 from app.models.auth_session import AuthSession
 from app.services.session_service import CSRF_COOKIE, SESSION_COOKIE, SESSION_HEADER, digest
-from conftest import issue_fixture_session
+from conftest import issue_fixture_session, session_headers
 from app.core.config import settings
 
 @pytest.fixture
@@ -96,7 +96,7 @@ async def test_5_valid_token_authentication(client: AsyncClient, setup_users, db
     token = await issue_fixture_session(db, "officer@example.com")
     response = await client.get(
         f"{settings.API_V1_STR}/users/me",
-        cookies={SESSION_COOKIE: token}
+        headers=session_headers(token)
     )
     assert response.status_code == 200
     data = response.json()
@@ -107,7 +107,7 @@ async def test_5_valid_token_authentication(client: AsyncClient, setup_users, db
 async def test_6_invalid_token(client: AsyncClient, setup_users):
     response = await client.get(
         f"{settings.API_V1_STR}/users/me",
-        cookies={SESSION_COOKIE: "invalidtoken"}
+        headers=session_headers("invalidtoken")
     )
     assert response.status_code == 401
 
@@ -121,7 +121,7 @@ async def test_7_expired_token(client: AsyncClient, setup_users, db):
                      .values(expires_at=datetime.now(timezone.utc) - timedelta(minutes=1)))
     response = await client.get(
         f"{settings.API_V1_STR}/users/me",
-        cookies={SESSION_COOKIE: token}
+        headers=session_headers(token)
     )
     assert response.status_code == 401
 
@@ -152,35 +152,35 @@ app.include_router(auth_router, prefix="/test")
 async def test_9_user_authorization(client: AsyncClient, setup_users, db):
     token = await issue_fixture_session(db, "user@example.com")
     # User can access require_user
-    res = await client.get("/test/test-user", cookies={SESSION_COOKIE: token})
+    res = await client.get("/test/test-user", headers=session_headers(token))
     assert res.status_code == 403
     # User cannot access require_officer or require_admin
-    res2 = await client.get("/test/test-officer", cookies={SESSION_COOKIE: token})
+    res2 = await client.get("/test/test-officer", headers=session_headers(token))
     assert res2.status_code == 403
-    res3 = await client.get("/test/test-admin", cookies={SESSION_COOKIE: token})
+    res3 = await client.get("/test/test-admin", headers=session_headers(token))
     assert res3.status_code == 403
 
 @pytest.mark.asyncio
 async def test_10_officer_authorization(client: AsyncClient, setup_users, db):
     token = await issue_fixture_session(db, "officer@example.com")
     # Officer can access require_user and require_officer
-    assert (await client.get("/test/test-user", cookies={SESSION_COOKIE: token})).status_code == 200
-    assert (await client.get("/test/test-officer", cookies={SESSION_COOKIE: token})).status_code == 200
+    assert (await client.get("/test/test-user", headers=session_headers(token))).status_code == 200
+    assert (await client.get("/test/test-officer", headers=session_headers(token))).status_code == 200
     # Officer cannot access require_admin
-    assert (await client.get("/test/test-admin", cookies={SESSION_COOKIE: token})).status_code == 403
+    assert (await client.get("/test/test-admin", headers=session_headers(token))).status_code == 403
 
 @pytest.mark.asyncio
 async def test_11_admin_authorization(client: AsyncClient, setup_users, db):
     token = await issue_fixture_session(db, "admin@example.com")
     # Admin can access all
-    assert (await client.get("/test/test-user", cookies={SESSION_COOKIE: token})).status_code == 200
-    assert (await client.get("/test/test-officer", cookies={SESSION_COOKIE: token})).status_code == 200
-    assert (await client.get("/test/test-admin", cookies={SESSION_COOKIE: token})).status_code == 200
+    assert (await client.get("/test/test-user", headers=session_headers(token))).status_code == 200
+    assert (await client.get("/test/test-officer", headers=session_headers(token))).status_code == 200
+    assert (await client.get("/test/test-admin", headers=session_headers(token))).status_code == 200
 
 @pytest.mark.asyncio
 async def test_12_role_escalation_attempt(client: AsyncClient, setup_users, db):
     token = await issue_fixture_session(db, "officer@example.com")
-    response = await client.get("/test/test-admin", cookies={SESSION_COOKIE: token})
+    response = await client.get("/test/test-admin", headers=session_headers(token))
     assert response.status_code == 403
     assert response.json()["detail"] == "Not enough permissions"
 

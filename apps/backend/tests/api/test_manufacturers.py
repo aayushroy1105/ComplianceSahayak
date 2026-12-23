@@ -1,4 +1,5 @@
 import pytest
+from conftest import session_headers
 from httpx import AsyncClient
 from sqlalchemy.ext.asyncio import AsyncSession
 from uuid import uuid4
@@ -24,7 +25,7 @@ async def test_list_manufacturers(client: AsyncClient, setup_test_users, sample_
     token = setup_test_users["officer_token"]
     res = await client.get(
         f"{settings.API_V1_STR}/manufacturers",
-        cookies={"officer_session": token}
+        headers=session_headers(token)
     )
     assert res.status_code == 200
     data = res.json()
@@ -36,7 +37,7 @@ async def test_search_manufacturers(client: AsyncClient, setup_test_users, sampl
     token = setup_test_users["officer_token"]
     res = await client.get(
         f"{settings.API_V1_STR}/manufacturers?search=manufacturer a",
-        cookies={"officer_session": token}
+        headers=session_headers(token)
     )
     assert res.status_code == 200
     data = res.json()
@@ -49,7 +50,7 @@ async def test_get_manufacturer_detail(client: AsyncClient, setup_test_users, sa
     m_id = str(sample_manufacturers[0].id)
     res = await client.get(
         f"{settings.API_V1_STR}/manufacturers/{m_id}",
-        cookies={"officer_session": token}
+        headers=session_headers(token)
     )
     assert res.status_code == 200
     data = res.json()
@@ -78,7 +79,7 @@ async def test_get_manufacturer_history(client: AsyncClient, setup_test_users, s
     
     res = await client.get(
         f"{settings.API_V1_STR}/manufacturers/{m.id}/history",
-        cookies={"officer_session": token}
+        headers=session_headers(token)
     )
     assert res.status_code == 200
     data = res.json()

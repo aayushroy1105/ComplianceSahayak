@@ -1,4 +1,5 @@
 import pytest
+from conftest import session_headers
 from httpx import AsyncClient
 from sqlalchemy.ext.asyncio import AsyncSession
 from uuid import uuid4
@@ -50,7 +51,7 @@ async def test_repeat_offenders_analytics_authorization(client: AsyncClient, set
     token = setup_test_users["user_token"]
     res = await client.get(
         f"{settings.API_V1_STR}/analytics/repeat-offenders",
-        cookies={"officer_session": token}
+        headers=session_headers(token)
     )
     assert res.status_code == 403
     
@@ -58,7 +59,7 @@ async def test_repeat_offenders_analytics_authorization(client: AsyncClient, set
     token_officer = setup_test_users["officer_token"]
     res = await client.get(
         f"{settings.API_V1_STR}/analytics/repeat-offenders",
-        cookies={"officer_session": token_officer}
+        headers=session_headers(token_officer)
     )
     assert res.status_code == 200
 
@@ -67,7 +68,7 @@ async def test_repeat_offenders_analytics_data(client: AsyncClient, setup_test_u
     token_officer = setup_test_users["officer_token"]
     res = await client.get(
         f"{settings.API_V1_STR}/analytics/repeat-offenders",
-        cookies={"officer_session": token_officer}
+        headers=session_headers(token_officer)
     )
     assert res.status_code == 200
     data = res.json()

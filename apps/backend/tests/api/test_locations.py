@@ -1,4 +1,5 @@
 import pytest
+from conftest import session_headers
 from httpx import AsyncClient
 from sqlalchemy.ext.asyncio import AsyncSession
 from uuid import uuid4
@@ -12,7 +13,7 @@ async def test_create_inspection_invalid_latitude(client: AsyncClient, setup_tes
     token = setup_test_users["officer_token"]
     res = await client.post(
         f"{settings.API_V1_STR}/inspections",
-        cookies={"officer_session": token},
+        headers=session_headers(token),
         json={"latitude": 91.0, "longitude": 10.0}
     )
     assert res.status_code == 422 # Pydantic Field validation catches this
@@ -22,7 +23,7 @@ async def test_create_inspection_invalid_longitude(client: AsyncClient, setup_te
     token = setup_test_users["officer_token"]
     res = await client.post(
         f"{settings.API_V1_STR}/inspections",
-        cookies={"officer_session": token},
+        headers=session_headers(token),
         json={"latitude": 10.0, "longitude": -181.0}
     )
     assert res.status_code == 422
@@ -32,7 +33,7 @@ async def test_create_inspection_valid_coordinates(client: AsyncClient, setup_te
     token = setup_test_users["officer_token"]
     res = await client.post(
         f"{settings.API_V1_STR}/inspections",
-        cookies={"officer_session": token},
+        headers=session_headers(token),
         json={"latitude": 45.0, "longitude": 90.0, "location_text": "Store front"}
     )
     assert res.status_code == 201
@@ -46,7 +47,7 @@ async def test_create_inspection_no_coordinates(client: AsyncClient, setup_test_
     token = setup_test_users["officer_token"]
     res = await client.post(
         f"{settings.API_V1_STR}/inspections",
-        cookies={"officer_session": token},
+        headers=session_headers(token),
         json={}
     )
     assert res.status_code == 201
@@ -72,10 +73,10 @@ async def setup_location_data(db: AsyncSession, setup_test_users):
 @pytest.mark.asyncio
 async def test_get_inspection_locations_authorization(client: AsyncClient, setup_test_users, setup_location_data):
     path = f"{settings.API_V1_STR}/inspections/locations"
-    denied = await client.get(path, cookies={"officer_session": setup_test_users["user_token"]})
+    denied = await client.get(path, headers=session_headers(setup_test_users["user_token"]))
     assert denied.status_code == 403
 
-    scoped = await client.get(path, cookies={"officer_session": setup_test_users["officer_token"]})
+    scoped = await client.get(path, headers=session_headers(setup_test_users["officer_token"]))
     assert scoped.status_code == 200
     assert [item["latitude"] for item in scoped.json()["items"]] == [30.0]
 
@@ -86,7 +87,7 @@ async def test_get_inspection_locations_filtering(client: AsyncClient, setup_tes
     # Filter by compliance_status
     res = await client.get(
         f"{settings.API_V1_STR}/inspections/locations?compliance_status=NON_COMPLIANT",
-        cookies={"officer_session": token_officer}
+        headers=session_headers(token_officer)
     )
     assert res.status_code == 200
     data = res.json()

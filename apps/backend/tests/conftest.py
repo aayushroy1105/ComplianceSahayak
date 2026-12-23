@@ -18,6 +18,13 @@ from app.services.session_service import CSRF_COOKIE, SESSION_COOKIE, SESSION_HE
 _fixture_bindings: dict[str, tuple[str, str]] = {}
 
 
+def session_headers(token: str) -> dict[str, str]:
+    """Send a fixture session for one request without changing the client jar."""
+    cookie = SimpleCookie()
+    cookie[SESSION_COOKIE] = token
+    return {"Cookie": cookie[SESSION_COOKIE].OutputString()}
+
+
 async def issue_fixture_session(db, email):
     user = await get_user_by_email(db, email)
     session, secret, csrf = new_session(user.id, "test")
