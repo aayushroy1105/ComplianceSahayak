@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import List, Optional
+from typing import Optional
 from schemas.base import Product, PackageContext
 from schemas.applicability import ApplicabilityResult, RuleEvaluation, RuleApplicabilityStatus
 from services.applicability.catalogue import LegalRuleCatalogue

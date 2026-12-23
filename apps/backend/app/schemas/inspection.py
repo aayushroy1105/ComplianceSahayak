@@ -1,7 +1,7 @@
 from pydantic import BaseModel, ConfigDict, Field
 from datetime import datetime
 from uuid import UUID
-from typing import Optional, List, Dict, Any, Union
+from typing import Optional, List, Union
 
 class InspectionImageResponse(BaseModel):
     id: UUID

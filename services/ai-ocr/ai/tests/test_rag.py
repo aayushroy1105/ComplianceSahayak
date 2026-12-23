@@ -1,13 +1,12 @@
 import pytest
 import os
-import hashlib
-from unittest.mock import MagicMock, patch
+from unittest.mock import MagicMock
 
-from schemas.rag import RetrievalMode, RetrievedChunk, RetrievalResult
+from schemas.rag import RetrievalMode
 from schemas.applicability import ApplicabilityResult
 from services.applicability.catalogue import LegalRuleCatalogue, LegalRule
 from services.rag.embeddings import EmbeddingService
-from services.rag.indexer import LegalIndexer, COLLECTION_NAME, CHUNKING_VERSION
+from services.rag.indexer import LegalIndexer, COLLECTION_NAME
 from services.rag.retriever import Retriever
 
 @pytest.fixture

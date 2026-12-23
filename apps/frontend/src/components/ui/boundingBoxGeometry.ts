@@ -7,7 +7,7 @@ export interface ImageRenderMetrics {
   naturalHeight: number;
 }
 
-export interface ContainedImageRect {
+interface ContainedImageRect {
   scale: number;
   contentWidth: number;
   contentHeight: number;
@@ -15,7 +15,7 @@ export interface ContainedImageRect {
   offsetY: number;
 }
 
-export interface OverlayRect {
+interface OverlayRect {
   left: number;
   top: number;
   width: number;
@@ -31,7 +31,7 @@ export interface OverlayBoxItem {
   status?: string | null;
 }
 
-export function isValidBbox(
+function isValidBbox(
   bbox: number[] | null | undefined,
 ): bbox is [number, number, number, number] {
   if (!Array.isArray(bbox) || bbox.length !== 4) {

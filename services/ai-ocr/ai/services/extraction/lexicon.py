@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
-from typing import Dict, List, Optional, Tuple
+from typing import List, Optional, Tuple
 
 
 @dataclass(frozen=True)
@@ -588,7 +588,7 @@ def detect_leading_label(text: str) -> Optional[LabelMatch]:
     best = leading[0]
 
     stripped = text.strip()
-    for tag, pat in OTHER_SECTION_PATTERNS:
+    for _, pat in OTHER_SECTION_PATTERNS:
         m = pat.search(stripped)
         if m and _leading_offset_ok(stripped, m.start()):
             # Non-declaration header starts at same position or covers longer prefix

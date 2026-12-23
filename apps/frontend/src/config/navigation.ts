@@ -9,7 +9,7 @@ import {
 import type { LucideIcon } from 'lucide-react';
 
 
-export interface NavItem {
+interface NavItem {
   name: string;
   path: string;
   icon: LucideIcon;

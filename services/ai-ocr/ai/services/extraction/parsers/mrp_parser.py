@@ -1,5 +1,5 @@
 import re
-from typing import Any, Dict, Optional, Tuple
+from typing import Any, Dict
 
 _MRP_EXCLUDE_RE = re.compile(
     r"\b(?:colou?rs?|warning|schedule|caution|buy\s*-?\s*back(?:\s+price)?|paise)\b",
@@ -245,17 +245,3 @@ def parse_mrp_detailed(text: str, norm_text: str) -> Dict[str, Any]:
         "completeness": 0.0,
         "reason": "ambiguous_mrp_token" if ambiguous else "no_mrp_match",
     }
-
-
-def parse_mrp(text: str, norm_text: str) -> Tuple[str, Any, Optional[str], Optional[str]]:
-    """Extracts MRP using strict currency/label regex.
-
-    Returns: (status, normalized_value, normalized_unit, exact_raw_value)
-    """
-    res = parse_mrp_detailed(text, norm_text)
-    return (
-        res["status"],
-        res["normalized_value"],
-        res["normalized_unit"],
-        res["raw_value"],
-    )

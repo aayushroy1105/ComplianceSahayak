@@ -2,7 +2,7 @@ import datetime
 import re
 from typing import Any, Dict, List, Optional, Tuple
 
-from services.extraction.lexicon import get_field_label_matches, match_field_labels
+from services.extraction.lexicon import match_field_labels
 
 _MONTHS: Dict[str, int] = {
     "jan": 1, "january": 1,
@@ -524,17 +524,3 @@ def is_date_reliable(
             return False, f"implausible_future_year({yr},conf={confidence:.2f})"
 
     return True, None
-
-
-def parse_date(text: str, norm_text: str, field_name: str) -> Tuple[str, Any, Optional[str], Optional[str]]:
-    """Extracts Manufacturing or Expiry Date.
-
-    Returns: (status, normalized_value, normalized_unit, exact_raw_value)
-    """
-    res = parse_date_detailed(text, norm_text, field_name)
-    return (
-        res["status"],
-        res["normalized_value"],
-        res["normalized_unit"],
-        res["raw_value"],
-    )

@@ -779,7 +779,7 @@ def _can_stack_brand_and_title(top: TextLine, bottom: TextLine, med_h: float, ma
     return True
 
 
-def _can_attach_title_qualifier(base: TextLine, qual: TextLine, med_h: float) -> bool:
+def _can_attach_title_qualifier(base: TextLine, qual: TextLine) -> bool:
     """Return True if *qual* is a prominent strength/concentration token directly below *base*."""
     if (
         base.is_vertical or qual.is_vertical
@@ -1001,7 +1001,7 @@ def extract_product_name_candidates(
             )
             continue
 
-        bad, bad_reason = is_identifier_or_noise(val_raw)
+        bad, _ = is_identifier_or_noise(val_raw)
         if bad:
             continue
 
@@ -1075,7 +1075,6 @@ def extract_product_name_candidates(
                 if not bad_v and not _is_promotional_tagline(vt):
                     c_raw, c_norm = _clean_product_title(vt)
                     vw = max(1.0, line.x2 - line.x1)
-                    vh = max(1.0, line.y2 - line.y1)
                     candidates.append(
                         Candidate(
                             field_name="PRODUCT_NAME",
@@ -1266,7 +1265,7 @@ def extract_product_name_candidates(
                             if i + offset >= len(img_doc.lines):
                                 break
                             qual = img_doc.lines[i + offset]
-                            if _can_attach_title_qualifier(line, qual, med_h):
+                            if _can_attach_title_qualifier(line, qual):
                                 q_raw, q_norm = _clean_product_title(f"{clean_raw} {qual.text.strip()}")
                                 qualifier_attached = True
                                 candidates.append(

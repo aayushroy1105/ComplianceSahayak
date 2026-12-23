@@ -2,7 +2,6 @@ import pytest
 from conftest import session_headers
 from httpx import AsyncClient
 from sqlalchemy.ext.asyncio import AsyncSession
-from uuid import uuid4
 
 from app.core.config import settings
 from app.services.manufacturer_service import get_or_create_manufacturer, normalize_manufacturer_name

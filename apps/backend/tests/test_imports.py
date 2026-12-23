@@ -1,4 +1,3 @@
-import pytest
 import sys
 import os
 
@@ -10,12 +9,12 @@ def test_app_import():
 
 def test_models_import():
     from app.models import Base, User, Inspection
-    assert Base is not None
+    assert Base is not None and User is not None and Inspection is not None
 
 def test_schemas_import():
     from app.schemas.ai_result import AIAnalyzeResponse
     from app.schemas.inspection import InspectionCreateResponse
-    assert AIAnalyzeResponse is not None
+    assert AIAnalyzeResponse is not None and InspectionCreateResponse is not None
 
 def test_ai_client_import():
     from app.clients.ai_client import AIServiceClient

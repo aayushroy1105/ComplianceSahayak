@@ -1,4 +1,3 @@
-from typing import List, Optional
 from schemas.rag import RetrievalResult, RetrievedChunk, RetrievalMode
 from services.rag.embeddings import EmbeddingService
 from services.rag.indexer import LegalIndexer, COLLECTION_NAME

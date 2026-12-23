@@ -1,5 +1,4 @@
 import pytest
-from sqlalchemy.ext.asyncio import create_async_engine
 from sqlalchemy.engine import make_url
 from app.core.config import Settings
 from app.models import Base

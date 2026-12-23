@@ -4,12 +4,9 @@ from httpx import AsyncClient
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
 from app.core.config import settings
-from app.models.user import User
-from app.models.inspection import Inspection
 from app.models.inspection_image import InspectionImage
 from app.models.audit_log import AuditLog
 import io
-import os
 from PIL import Image
 from unittest.mock import patch
 

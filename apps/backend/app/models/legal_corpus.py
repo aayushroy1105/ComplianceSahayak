@@ -1,7 +1,7 @@
 """Immutable corpus tables. Record kinds share the same release-scoped identity."""
 
 from sqlalchemy import (BigInteger, Boolean, CheckConstraint, Column, DateTime, ForeignKey, ForeignKeyConstraint,
-                        Integer, String, Table, Text, UniqueConstraint, false, func)
+                        String, Table, Text, UniqueConstraint, false, func)
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 
 from app.db.base import Base

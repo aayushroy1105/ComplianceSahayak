@@ -1,6 +1,4 @@
-import time
 from fastapi import APIRouter, Form, UploadFile, File, HTTPException
-from typing import Optional
 from ocr_api.schemas import ExtractResponse, TextBlock
 from ocr_api.paddle_engine import ocr_engine
 
@@ -31,7 +29,6 @@ async def extract_text(
         image_bytes = await image.read()
         detailed = ocr_engine.extract_text_detailed(image_bytes)
         
-        # Convert dictionary blocks to Pydantic objects
         text_blocks = [TextBlock(**b) for b in detailed["blocks"]]
         
         return ExtractResponse(
@@ -40,29 +37,19 @@ async def extract_text(
             text_blocks=text_blocks,
             ocr_model_version=ocr_engine.version,
             processing_time_ms=detailed["processing_time_ms"],
-            mock=False,
             quality_warnings=detailed.get("quality_warnings", []),
             ocr_metrics=detailed.get("metrics"),
         )
     except ValueError as e:
-        # Invalid image processing failure
-        return ExtractResponse(
-            success=False,
-            image_id=ident,
-            text_blocks=[],
-            ocr_model_version="error",
-            processing_time_ms=0,
-            mock=False,
-            error_message=str(e)
-        )
+        message = str(e)
     except Exception as e:
-        # General Inference failure
-        return ExtractResponse(
-            success=False,
-            image_id=ident,
-            text_blocks=[],
-            ocr_model_version="error",
-            processing_time_ms=0,
-            mock=False,
-            error_message=f"OCR Inference failed: {str(e)}"
-        )
+        message = f"OCR Inference failed: {str(e)}"
+
+    return ExtractResponse(
+        success=False,
+        image_id=ident,
+        text_blocks=[],
+        ocr_model_version="error",
+        processing_time_ms=0,
+        error_message=message,
+    )

@@ -11,7 +11,6 @@ import os
 logger = logging.getLogger(__name__)
 
 from app.models.inspection import Inspection
-from app.models.inspection_image import InspectionImage
 from app.models.declaration import Declaration
 from app.models.violation import Violation
 from app.models.evidence import Evidence

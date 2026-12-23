@@ -1,4 +1,4 @@
-export interface OfficerProfile {
+interface OfficerProfile {
   id: string;
   badge_number: string | null;
   department: string | null;
@@ -59,14 +59,14 @@ export interface DeclarationResponse {
   source_image_id?: string | null;
 }
 
-export interface CorrectiveActionResponse {
+interface CorrectiveActionResponse {
   id: string;
   violation_reference: string;
   action_text: string;
   status: string;
 }
 
-export interface ViolationResponse {
+interface ViolationResponse {
   id: string;
   violation_code: string;
   rule_id: string;
@@ -140,7 +140,7 @@ export interface WorkflowCounts {
   dossiers_with_history: number;
 }
 
-export interface Pagination {
+interface Pagination {
   page: number;
   page_size: number;
   total_items: number;
@@ -177,103 +177,4 @@ export interface InspectionListItem extends DecisionSummary {
 export interface InspectionListResponse {
   items: InspectionListItem[];
   pagination: Pagination;
-}
-
-export interface LocationMarker extends DecisionSummary {
-  inspection_id: string;
-  latitude: number;
-  longitude: number;
-  inspection_date: string | null;
-  manufacturer: string | null;
-  manufacturer_source?: string | null;
-  inspection_code?: string | null;
-  product_name_ai?: string | null;
-  compliance_status: string | null;
-  assessment_state: 'PENDING' | 'CURRENT' | 'STALE' | 'LEGACY';
-  processing_status: string;
-}
-
-export interface LocationMarkersResponse {
-  items: LocationMarker[];
-  pagination: Pagination;
-}
-
-export interface ProductResponse {
-  id: string;
-  product_name: string;
-  category: string | null;
-  created_at: string;
-}
-
-export interface ManufacturerResponse {
-  id: string;
-  name: string;
-  normalized_name: string;
-  created_at: string;
-  updated_at: string;
-}
-
-export interface ManufacturerListResponse {
-  items: ManufacturerResponse[];
-  pagination: Pagination;
-}
-
-export interface ManufacturerDetailResponse {
-  id: string;
-  name: string;
-  normalized_name: string;
-  created_at: string;
-  updated_at: string;
-  products: ProductResponse[];
-}
-
-export interface ManufacturerHistoryItem extends DecisionSummary {
-  id: string;
-  inspection_code: string;
-  inspection_date: string | null;
-  processing_status: string;
-  compliance_status: string | null;
-  assessment_state: 'PENDING' | 'CURRENT' | 'STALE' | 'LEGACY';
-  product_name_ai: string | null;
-  violation_count: number;
-  created_at: string;
-}
-
-export interface ManufacturerHistoryResponse {
-  items: ManufacturerHistoryItem[];
-  pagination: Pagination;
-}
-
-export interface ManufacturerAnalytics {
-  manufacturer_id: string;
-  manufacturer_name: string;
-  total_inspections: number;
-  total_violations: number;
-  repeat_violation_count: number;
-  top_violation_codes: string[];
-  latest_inspection: string | null;
-  confirmed_violations: number;
-  assessed_inspections: number;
-  unassessed_inspections: number;
-  inconclusive_inspections: number;
-  pending_inspections: number;
-  stale_inspections: number;
-  legacy_inspections: number;
-  inspections_with_current_decision: number;
-  inspections_with_historical_decisions: number;
-  assessment_coverage: number;
-}
-
-export interface AnalyticsRepeatOffendersResponse {
-  offenders: ManufacturerAnalytics[];
-}
-
-export interface ReportResponse {
-  id: string;
-  inspection_id: string;
-  report_path: string;
-  report_type: string;
-  version: number;
-  generated_by: string | null;
-  generated_at: string;
 }

@@ -1,4 +1,3 @@
-import pytest
 from services.classification.product_classifier import ProductClassifier
 from services.classification.context_classifier import ContextClassifier
 from schemas.base import Declaration

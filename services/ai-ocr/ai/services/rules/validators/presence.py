@@ -1,6 +1,5 @@
 from typing import List, Optional, Tuple
 from ai.schemas.base import Declaration, Evidence
-import ai.services.rules.reason_codes as rc
 
 def check_presence(
     declarations: List[Declaration],

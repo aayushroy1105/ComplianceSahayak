@@ -3,17 +3,13 @@ from conftest import session_headers
 from httpx import AsyncClient
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
-from app.core.security import get_password_hash
 from app.core.config import settings
-from app.models.user import User
-from app.models.officer import Officer
 from app.models.inspection import Inspection
 from app.models.audit_log import AuditLog
 from app.models import Assessment, DeclarationRevision, InspectionImage, OfficerDecision
 from app.services.storage_service import storage_service
 from app.services.workflow import revision_data
 import uuid
-from datetime import datetime
 
 
 @pytest.mark.asyncio

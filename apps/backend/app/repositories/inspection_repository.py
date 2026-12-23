@@ -21,7 +21,7 @@ def generate_inspection_code() -> str:
 
 async def create_inspection(db: AsyncSession, inspection: Inspection) -> Inspection:
     max_retries = 3
-    for attempt in range(max_retries):
+    for _ in range(max_retries):
         if not inspection.inspection_code:
             inspection.inspection_code = generate_inspection_code()
         

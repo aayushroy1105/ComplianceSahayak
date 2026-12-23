@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 from typing import List, Optional, Dict, Union, Any
 
 class Product(BaseModel):
@@ -78,12 +78,6 @@ class ModelInfo(BaseModel):
     rag_version: str
     rule_engine_version: str
     legal_corpus_version: str
-
-# Note: The request model is no longer used directly in the route for validation since we use multipart/form-data.
-# We keep it as a logical representation if needed.
-class AnalyzeRequest(BaseModel):
-    scan_id: str
-    metadata: Optional[Dict[str, Any]] = None
 
 class AnalyzeResponse(BaseModel):
     success: bool

@@ -1,5 +1,5 @@
 import re
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Tuple
 
 from services.extraction.lexicon import get_field_label_matches, is_non_declaration_label, strip_after_label
 
@@ -398,17 +398,3 @@ def parse_quantity_detailed(
         "completeness": comp,
         "reason": f"qty_role={role},label_tier={best_tier}",
     }
-
-
-def parse_quantity(text: str, norm_text: str) -> Tuple[str, Any, Optional[str], Optional[str]]:
-    """Extracts Net Quantity.
-
-    Returns: (status, normalized_value, normalized_unit, exact_raw_value)
-    """
-    res = parse_quantity_detailed(text, norm_text)
-    return (
-        res["status"],
-        res["normalized_value"],
-        res["normalized_unit"],
-        res["raw_value"],
-    )

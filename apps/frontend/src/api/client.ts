@@ -1,4 +1,4 @@
-export const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api/v1';
+const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api/v1';
 
 const SESSION_KEY = 'officer-session-binding';
 
@@ -45,8 +45,8 @@ export class ApiClient {
     return response;
   }
 
-  static async getBlob(endpoint: string, headers?: HeadersInit): Promise<Blob> {
-    return (await this.send(endpoint, { headers })).blob();
+  static async getBlob(endpoint: string): Promise<Blob> {
+    return (await this.send(endpoint)).blob();
   }
 
   static async getPdf(endpoint: string): Promise<Blob> {
@@ -84,15 +84,11 @@ export class ApiClient {
     return this.request<T>('POST', endpoint, data, headers);
   }
 
-  static put<T>(endpoint: string, data?: unknown, headers?: HeadersInit): Promise<T> {
-    return this.request<T>('PUT', endpoint, data, headers);
+  static patch<T>(endpoint: string, data: unknown): Promise<T> {
+    return this.request<T>('PATCH', endpoint, data);
   }
 
-  static patch<T>(endpoint: string, data?: unknown, headers?: HeadersInit): Promise<T> {
-    return this.request<T>('PATCH', endpoint, data, headers);
-  }
-
-  static delete<T>(endpoint: string, data?: unknown, headers?: HeadersInit): Promise<T> {
-    return this.request<T>('DELETE', endpoint, data, headers);
+  static delete<T>(endpoint: string): Promise<T> {
+    return this.request<T>('DELETE', endpoint);
   }
 }

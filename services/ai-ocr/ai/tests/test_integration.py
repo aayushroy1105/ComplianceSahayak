@@ -1,7 +1,6 @@
-import os
 import io
 import pytest
-from unittest.mock import patch, AsyncMock, MagicMock
+from unittest.mock import patch, AsyncMock
 from fastapi.testclient import TestClient
 from PIL import Image, ImageDraw
 

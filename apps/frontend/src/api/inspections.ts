@@ -5,7 +5,6 @@ import type {
   InspectionDetailResponse,
   InspectionImageResponse,
   InspectionListResponse,
-  LocationMarkersResponse,
   WorkflowCounts,
 } from './types';
 
@@ -49,10 +48,6 @@ export const inspectionsApi = {
   },
 
   getWorkflowCounts: () => ApiClient.get<WorkflowCounts>('/inspections/summary'),
-
-  getLocations: async (params?: Record<string, any>): Promise<LocationMarkersResponse> => {
-    return ApiClient.get<LocationMarkersResponse>('/inspections/locations', params);
-  },
 
   issueNotice: async (inspectionId: string, remarks?: string): Promise<any> => {
     return ApiClient.post<any>(`/inspections/${inspectionId}/notice`, { remarks });

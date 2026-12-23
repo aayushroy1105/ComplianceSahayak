@@ -20,10 +20,8 @@ from app.models.audit_log import AuditLog
 from app.models.declaration import Declaration
 from app.models.violation import Violation
 from app.models.evidence import Evidence
-from app.models.legal_reference import LegalReference
 from app.models.corrective_action import CorrectiveAction
-from app.schemas.ai_result import AIAnalyzeResponse
-from app.clients.ai_client import AIServiceClient, AIAnalysisError
+from app.clients.ai_client import AIServiceClient
 from app.services.analysis_service import process_inspection_analysis
 import io
 from PIL import Image
@@ -275,7 +273,7 @@ async def test_analyze_denied_for_other_user_no_side_effects(
         return real_open(file, *args, **kwargs)
 
     with (
-        patch.object(mock_ai_client, "check_health", new_callable=AsyncMock) as mock_health,
+        patch.object(mock_ai_client, "health_check", new_callable=AsyncMock) as mock_health,
         patch.object(mock_ai_client, "analyze", new_callable=AsyncMock) as mock_analyze,
         patch("builtins.open", side_effect=tracking_open),
     ):
@@ -310,7 +308,7 @@ async def test_analyze_frontend_supplied_user_id_ignored(
     other_token = additional_test_users["user_b_token"]
 
     with (
-        patch.object(mock_ai_client, "check_health", new_callable=AsyncMock) as mock_health,
+        patch.object(mock_ai_client, "health_check", new_callable=AsyncMock) as mock_health,
         patch.object(mock_ai_client, "analyze", new_callable=AsyncMock) as mock_analyze,
     ):
         res = await client.post(
@@ -335,7 +333,7 @@ async def test_analyze_unauthenticated_rejected(
     client: AsyncClient, sample_inspection_with_image, db: AsyncSession, mock_ai_client
 ):
     with (
-        patch.object(mock_ai_client, "check_health", new_callable=AsyncMock) as mock_health,
+        patch.object(mock_ai_client, "health_check", new_callable=AsyncMock) as mock_health,
         patch.object(mock_ai_client, "analyze", new_callable=AsyncMock) as mock_analyze,
     ):
         res = await client.post(
@@ -360,7 +358,7 @@ async def test_process_inspection_analysis_service_enforces_ownership(
     other_user = additional_test_users["user_b"]
 
     with (
-        patch.object(mock_ai_client, "check_health", new_callable=AsyncMock) as mock_health,
+        patch.object(mock_ai_client, "health_check", new_callable=AsyncMock) as mock_health,
         patch.object(mock_ai_client, "analyze", new_callable=AsyncMock) as mock_analyze,
     ):
         with pytest.raises(HTTPException) as exc_info:
@@ -424,7 +422,7 @@ async def test_analyze_locked_inspection_blocked(
     await db.commit()
 
     with (
-        patch.object(mock_ai_client, "check_health", new_callable=AsyncMock) as mock_health,
+        patch.object(mock_ai_client, "health_check", new_callable=AsyncMock) as mock_health,
         patch.object(mock_ai_client, "analyze", new_callable=AsyncMock) as mock_analyze,
     ):
         # Unauthorized user is denied with 404 before status checks
@@ -466,7 +464,7 @@ async def test_analyze_already_processing_inspection_blocked(
     await db.commit()
 
     with (
-        patch.object(mock_ai_client, "check_health", new_callable=AsyncMock) as mock_health,
+        patch.object(mock_ai_client, "health_check", new_callable=AsyncMock) as mock_health,
         patch.object(mock_ai_client, "analyze", new_callable=AsyncMock) as mock_analyze,
     ):
         # Unauthorized user is denied with 404 before status checks

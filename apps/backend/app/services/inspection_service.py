@@ -2,7 +2,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from fastapi import HTTPException
 from uuid import UUID
 from datetime import datetime, timezone
-from typing import Optional, Tuple, Sequence, Union
+from typing import Optional
 from app.models.inspection import Inspection
 from app.models.user import User
 from app.schemas.inspection import InspectionCreateRequest

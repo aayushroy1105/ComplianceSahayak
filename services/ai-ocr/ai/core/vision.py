@@ -2,7 +2,6 @@ import os
 import filetype
 import numpy as np
 from PIL import Image, ImageOps, ImageFilter, ImageEnhance, UnidentifiedImageError
-from typing import Tuple
 from schemas.vision import (
     ImageFormat, ImageQualityStatus, ImageQualityMetrics, 
     ImageValidationResult, PreprocessingConfig, PreprocessingResult

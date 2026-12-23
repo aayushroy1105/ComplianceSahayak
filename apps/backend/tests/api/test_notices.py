@@ -3,8 +3,6 @@ from conftest import session_headers
 from httpx import AsyncClient
 from app.core.config import settings
 from sqlalchemy.ext.asyncio import AsyncSession
-from app.models.notice import EnforcementNotice
-from sqlalchemy import select
 
 @pytest.mark.asyncio
 async def test_issue_notice(client: AsyncClient, setup_test_users, db: AsyncSession):

@@ -7,7 +7,6 @@ bbox, and index reversibly for full provenance and traceability.
 
 from __future__ import annotations
 
-import math
 import re
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Sequence, Tuple
@@ -383,7 +382,6 @@ def _same_baseline(a: OCRBlock, b: OCRBlock, max_gap_x: float) -> bool:
 def _build_lines_for_image(
     img_id: str,
     clean_blocks: List[OCRBlock],
-    med_h: float,
     est_width: float,
     start_line_idx: int,
 ) -> List[TextLine]:
@@ -983,7 +981,7 @@ def build_structured_document(
         est_w = max((b.x2 for b in clean if b.has_valid_bbox), default=0.0)
         est_h = max((b.y2 for b in clean if b.has_valid_bbox), default=0.0)
 
-        lines = _build_lines_for_image(img_id, clean, med_h, est_w, line_idx)
+        lines = _build_lines_for_image(img_id, clean, est_w, line_idx)
         line_idx += len(lines)
         _propagate_nutrition_context(lines)
         _propagate_ingredients_context(lines)

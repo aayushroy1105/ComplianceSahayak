@@ -190,7 +190,7 @@ async def recover_dot_matrix_blocks(
         by_norm.setdefault(k, []).append(h)
 
     recovered: List[Dict[str, Any]] = []
-    for k, group in by_norm.items():
+    for group in by_norm.values():
         agree_variants = len({g["ocr_variant"] for g in group})
         best = max(group, key=lambda g: g["confidence"])
         best_out = {

@@ -1,7 +1,7 @@
 import io
 from fastapi.testclient import TestClient
 from ocr_api.server import app
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 
 client = TestClient(app)
 
@@ -33,11 +33,7 @@ def test_extract_success():
     response = client.post("/extract", data=payload, files=files)
     assert response.status_code == 200
     data = response.json()
-    
-    if not data["success"]:
-        print(f"FAILED OCR RESPONSE: {data}")
-        
-    assert data["success"] is True
+    assert data["success"] is True, data
     assert data["image_id"] == "TEST-123"
     assert data["mock"] is False
     assert data["processing_time_ms"] > 0

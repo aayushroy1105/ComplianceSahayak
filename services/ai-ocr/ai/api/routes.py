@@ -7,7 +7,7 @@ import shutil
 from fastapi import APIRouter, Depends, Form, UploadFile, File, Request
 from typing import Optional, List, Sequence
 from PIL import Image, ImageEnhance, ImageOps
-from schemas.base import AnalyzeResponse, Declaration, ModelInfo, Product, PackageContext, Applicability, Compliance, Violation, Evidence
+from schemas.base import AnalyzeResponse, Declaration, ModelInfo, Product, PackageContext, Applicability, Compliance, Evidence
 from core.config import settings
 from core.logging import log_event
 from api.errors import AIAPIException
@@ -218,7 +218,7 @@ async def health_check(request: Request):
         try:
             # Perform a lightweight query or status check to confirm index is alive and queryable
             legal_index_ready = app.state.indexer.health_check()
-        except Exception as e:
+        except Exception:
             legal_index_ready = False
             
     log_event("health_check", status="OK", legal_index_ready=legal_index_ready)

@@ -1,6 +1,6 @@
 import os
 import chromadb
-from typing import List, Dict, Any, Tuple
+from typing import List
 from services.applicability.catalogue import LegalRuleCatalogue, LegalRule
 from services.rag.embeddings import EmbeddingService
 from core.logging import log_event

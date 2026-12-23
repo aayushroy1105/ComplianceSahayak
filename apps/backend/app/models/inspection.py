@@ -78,7 +78,7 @@ class Inspection(Base):
     manufacturer = relationship("Manufacturer", back_populates="inspections")
     
     @property
-    def manufacturer_name(self) -> Optional[str]:
+    def manufacturer_name(self) -> str:
         return self.manufacturer.name if self.manufacturer else "Unknown Manufacturer"
     
     images = relationship("InspectionImage", back_populates="inspection")

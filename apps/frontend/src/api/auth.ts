@@ -19,8 +19,4 @@ export const authApi = {
   logout: async (): Promise<void> => {
     return ApiClient.post<void>('/auth/logout');
   },
-
-  checkHealth: async (): Promise<{ status: string; database: string; ai_service: string }> => {
-    return ApiClient.get('/health');
-  },
 };

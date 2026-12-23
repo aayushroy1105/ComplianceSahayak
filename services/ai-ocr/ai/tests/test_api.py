@@ -3,7 +3,6 @@ from fastapi.testclient import TestClient
 import pytest
 
 from extraction_api import app
-from core.config import settings
 
 @pytest.fixture(scope="module")
 def client():

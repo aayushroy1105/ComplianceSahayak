@@ -18,7 +18,6 @@ from services.extraction.lexicon import (
     has_field_label,
     is_consumer_sublabel,
     is_non_declaration_label,
-    match_field_labels,
 )
 from services.extraction.normalizer import normalize_ocr_text
 from services.extraction.parsers.date_parser import (
@@ -34,7 +33,6 @@ from services.extraction.parsers.date_parser import (
 from services.extraction.parsers.entity_parser import (
     ENTITY_ALIASES,
     _DOMESTIC_INDIA_RE,
-    _ENTITY_ALIAS_PATTERNS,
     can_continue_entity_name,
     ends_with_corporate_suffix,
     extract_entity_address,
@@ -145,11 +143,6 @@ _UNLABELED_CORP_SUFFIX_CI_RE = re.compile(
     re.IGNORECASE,
 )
 
-_IMPORT_TRADING_CUE_RE = re.compile(
-    r"\b(?:trading|importer|imported|importing|imports|diimport|dimport|nhap\s*khau)\b",
-    re.IGNORECASE,
-)
-
 _PKG_PRINTER_RE = re.compile(
     r"\b(?:pkg|packaging|pouch|laminate|carton|box|wrapper|label)\s*\.?\s*(?:mtrl|material|matl)\.?\s*(?:mfd|manufactured|printed)\b",
     re.IGNORECASE,
@@ -209,19 +202,6 @@ def _blocks_can_pair(block1: Dict[str, Any], block2: Dict[str, Any]) -> bool:
     if (img1 is not None or img2 is not None) and img1 != img2:
         return False
     return is_spatially_close(block1.get("bbox"), block2.get("bbox"))
-
-
-def _merge_bboxes(bboxes: List[Optional[List[float]]]) -> Optional[List[float]]:
-    """Compute the outer XYXY bounding box over non-empty coordinate boxes."""
-    valid = [b for b in bboxes if b and len(b) == 4]
-    if not valid:
-        return None
-    return [
-        min(b[0] for b in valid),
-        min(b[1] for b in valid),
-        max(b[2] for b in valid),
-        max(b[3] for b in valid),
-    ]
 
 
 def _spatial_pair_distance(bbox1, bbox2) -> float:
@@ -350,7 +330,7 @@ def _collect_same_image_entity_pairs(
     candidates: List[Candidate] = []
     blocks = img_doc.clean_blocks
 
-    for i, label_blk in enumerate(blocks):
+    for label_blk in blocks:
         if not has_entity_alias(label_blk.norm_text, ent_type):
             continue
         if _CODED_UNIT_PTR_RE.search(label_blk.text):
@@ -985,7 +965,7 @@ def _collect_scalar_spatial_pairs(
             if len(lbl_mrp_cands) >= 2:
                 to_drop = set()
                 for c_hi in lbl_mrp_cands:
-                    for idx_c, c_lo in enumerate(candidates):
+                    for c_lo in candidates:
                         if c_lo not in lbl_mrp_cands or c_lo is c_hi or not c_lo.bounding_box or not c_hi.bounding_box:
                             continue
                         if (
@@ -2606,8 +2586,8 @@ class DeclarationExtractor:
 
             # 4. NET_QUANTITY
             for line_i, line in enumerate(img_doc.lines):
-                has_explicit_qty = has_field_label(line.text, "NET_QUANTITY")
-                if has_explicit_qty:
+                lbls = get_field_label_matches(line.text, "NET_QUANTITY")
+                if lbls:
                     explicit_seen["NET_QUANTITY"][0] = True
                 res = parse_quantity_detailed(
                     line.text,
@@ -2649,11 +2629,10 @@ class DeclarationExtractor:
                             or line.is_nutrition
                             or getattr(line, "is_ingredients", False)
                         )
-                        if is_nutr_or_ingr and not is_explicit_qty:
+                        if is_nutr_or_ingr:
                             continue
                         if not (is_eu_est or is_hero_qty) and _line_has_local_nutrition_context(img_doc.lines, line_i):
                             continue
-                    lbls = get_field_label_matches(line.text, "NET_QUANTITY")
                     lbl_end = lbls[0].end if lbls else 0
                     bbox, conf, b_idx = self._attribute_line_value(line, res["raw_value"], after_pos=lbl_end)
                     field_candidates["NET_QUANTITY"].append(

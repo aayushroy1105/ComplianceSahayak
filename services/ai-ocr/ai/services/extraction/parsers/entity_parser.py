@@ -645,17 +645,3 @@ def extract_entity_address(text: str, entity_type: str) -> Optional[str]:
     if len(re.findall(r"[A-Za-z]", joined)) < 4:
         return None
     return joined
-
-
-def parse_entity(text: str, norm_text: str, entity_type: str) -> Tuple[str, Any, Optional[str], Optional[str]]:
-    """
-    Extracts Entities (manufacturer and importer).
-    Returns: (status, normalized_value, normalized_unit, exact_raw_value)
-    """
-    res = parse_entity_detailed(text, norm_text, entity_type)
-    return (
-        res["status"],
-        res["normalized_value"],
-        res["normalized_unit"],
-        res["raw_value"],
-    )

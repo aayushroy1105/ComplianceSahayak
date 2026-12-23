@@ -2,7 +2,6 @@ import pytest
 from conftest import session_headers
 from httpx import AsyncClient
 from sqlalchemy.ext.asyncio import AsyncSession
-from uuid import UUID
 
 from app.core.config import settings
 

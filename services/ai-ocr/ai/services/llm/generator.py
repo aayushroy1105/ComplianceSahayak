@@ -1,6 +1,6 @@
 import json
 import logging
-from typing import List, Optional
+from typing import List
 from ai.schemas.base import Violation, CorrectiveAction
 from ai.schemas.rag import RetrievalResult, RetrievalMode
 from ai.services.llm.prompts import SYSTEM_PROMPT, build_prompt

@@ -1,6 +1,5 @@
 """Unit and coordinate-provenance tests for W1 enhanced OCR preprocessing (ocr_api/enhance.py & engine.py)."""
 
-import math
 import os
 import re
 
@@ -8,7 +7,7 @@ import cv2
 import numpy as np
 import pytest
 
-from ocr_api.paddle_engine import OCREngine, _parse_paddle_result
+from ocr_api.paddle_engine import OCREngine
 from ocr_api.enhance import (
     apply_unsharp_enhance,
     assess_quality,
@@ -18,7 +17,7 @@ from ocr_api.enhance import (
     plan_rois,
     plan_tiles,
 )
-from ocr_api.geometry import apply_affine, bbox_iou, bbox_to_corners, clamp_bbox, invert_polygon, polygon_to_bbox
+from ocr_api.geometry import apply_affine, bbox_iou, bbox_to_corners, invert_polygon, polygon_to_bbox
 
 
 def _encode_png(img_bgr: np.ndarray) -> bytes:
@@ -66,7 +65,6 @@ def test_enhanced_mocked_multi_pass_coordinate_provenance():
     gt_full = [100, 100, 460, 180]
     gt_vert = [1800, 250, 1840, 620]      # vertical box (h >= 2*w) in right strip
     gt_inv = [300, 1200, 520, 1230]       # tiny low-conf coding string
-    gt_roi = [300, 1200, 520, 1230]
 
     p1_blks = [
         {"text": "BRAND HERO", "confidence": 0.99, "bbox": gt_full},

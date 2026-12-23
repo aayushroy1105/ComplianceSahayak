@@ -3,10 +3,6 @@ from uuid import UUID
 from datetime import datetime
 from typing import List, Optional
 
-class ViolationFrequency(BaseModel):
-    violation_code: str
-    count: int
-
 class ManufacturerAnalytics(BaseModel):
     manufacturer_id: UUID
     manufacturer_name: str

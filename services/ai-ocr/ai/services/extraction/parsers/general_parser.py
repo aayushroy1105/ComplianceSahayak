@@ -474,16 +474,6 @@ _ADDRESS_REF_RE = re.compile(
 )
 
 
-_CARE_WRAPPER_NOISE_RE = re.compile(
-    r"\b(?:"
-    r"contact\s+(?:with\s+)?(?:our\s+)?(?:customer|consumer)\s+care\s+ex\w*(?:\s+at\s+(?:the\s+)?(?:'?marketed\s+by'?\s*address|above\s+address))?"
-    r"|suggestion\s*,?\s*p?lease\s+call"
-    r"|address\s*[:.\-]?\s*\(?\s*same\s+as\s+(?:mentioned\s+)?above\s*\)?"
-    r"|\(?same\s+as\s+above\)?"
-    r"|\b\d{1,2}M\b"
-    r")\b",
-    re.IGNORECASE,
-)
 
 
 def _has_genuine_postal_address(addr: Optional[str]) -> bool:
@@ -793,17 +783,3 @@ def parse_general_detailed(
         "completeness": 0.0,
         "reason": "unsupported_general_field",
     }
-
-
-def parse_general(text: str, norm_text: str, field_name: str) -> Tuple[str, Any, Optional[str], Optional[str]]:
-    """
-    Extracts Country of Origin and Consumer Care.
-    Returns: (status, normalized_value, normalized_unit, exact_raw_value)
-    """
-    res = parse_general_detailed(text, norm_text, field_name)
-    return (
-        res["status"],
-        res["normalized_value"],
-        res["normalized_unit"],
-        res["raw_value"],
-    )

@@ -1,7 +1,5 @@
 import pytest
-from datetime import date
 from schemas.base import Product, PackageContext
-from schemas.applicability import RuleApplicabilityStatus, ApplicabilityResult
 from services.applicability.catalogue import LegalRuleCatalogue, LegalRule
 from services.applicability.applicability_engine import ApplicabilityEngine
 

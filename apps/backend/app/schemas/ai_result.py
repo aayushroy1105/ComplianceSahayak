@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 from typing import List, Optional, Any, Dict, Union
 
 class ModelInfo(BaseModel):
@@ -91,8 +91,3 @@ class AIAnalyzeResponse(BaseModel):
     raw_ocr_blocks: Optional[List[Dict[str, Any]]] = None
     extraction_outcome: Optional[str] = None
     extraction_diagnostics: Optional[Dict[str, Any]] = None
-
-class AIErrorResponse(BaseModel):
-    success: bool
-    error_category: str
-    error_detail: str

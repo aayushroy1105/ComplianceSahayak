@@ -5,7 +5,7 @@ from typing import Optional, Dict, Any, List
 from pydantic import ValidationError
 
 from app.core.config import settings
-from app.schemas.ai_result import AIAnalyzeResponse, AIErrorResponse
+from app.schemas.ai_result import AIAnalyzeResponse
 
 class AIClientError(Exception):
     pass
@@ -37,27 +37,8 @@ class AIServiceClient:
         self.base_url = base_url
         self.mock_mode = mock_mode
         self.connect_timeout = connect_timeout
-        self.read_timeout = read_timeout
         self.max_retries = min(2, max(0, max_retries))
         self.timeout = httpx.Timeout(connect=connect_timeout, read=read_timeout, write=10.0, pool=10.0)
-
-    async def check_health(self) -> bool:
-        if self.mock_mode:
-            return True
-        try:
-            import logging
-            logger = logging.getLogger(__name__)
-            async with httpx.AsyncClient(timeout=self.timeout) as client:
-                response = await client.get(f"{self.base_url}/health")
-                if response.status_code == 200:
-                    data = response.json()
-                    if not data.get("legal_index_ready", False):
-                        logger.error("AI service healthy but LEGAL INDEX NOT READY")
-                        return False
-                    return True
-                return False
-        except Exception:
-            return False
 
     async def analyze(
         self,
@@ -92,7 +73,7 @@ class AIServiceClient:
                     await asyncio.sleep(2 ** attempt)
                     continue
                 raise AIServiceUnavailableError("Connection to AI service failed after retries") from e
-            except httpx.ReadTimeout as e:
+            except httpx.ReadTimeout:
                 raise AIServiceUnavailableError("Read timeout while waiting for AI service")
         
         raise AIServiceUnavailableError("Max retries exceeded")

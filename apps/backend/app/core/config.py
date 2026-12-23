@@ -1,5 +1,5 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
-from typing import List, Optional
+from typing import List
 from urllib.parse import urlsplit
 from sqlalchemy.engine import URL
 
@@ -53,7 +53,6 @@ class Settings(BaseSettings):
     UPLOAD_DIR: str = "uploads"
     @property
     def ABSOLUTE_UPLOAD_DIR(self) -> str:
-        import os
         from pathlib import Path
         base_dir = Path(__file__).resolve().parent.parent.parent
         return str(base_dir / self.UPLOAD_DIR)
