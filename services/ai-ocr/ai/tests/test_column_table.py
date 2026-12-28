@@ -41,3 +41,13 @@ def test_nothing_is_returned_when_unsure():
     # Text in a sentence is not a label.
     assert read(block("see MRP and use by date below", 100, 100), block("Use By", 100, 140),
                 block("05/2031", 300, 140)) == {}
+
+
+def test_a_weak_recovered_date_in_a_table_stays_with_the_officer():
+    from services.extraction.extractor import DeclarationExtractor
+    weak = {"confidence": 0.6, "is_dot_matrix_recovery": True, "variant_agreement": 1}
+    blocks = [block("Mfg Date", 100, 100), block("Use By", 100, 140),
+              {**block("04/2031", 300, 100), **weak}, {**block("04/2033", 300, 140), **weak}]
+    found = {d.field_name: d for d in DeclarationExtractor().extract(blocks)}
+    for field in ("MANUFACTURING_DATE", "EXPIRY_DATE"):
+        assert found[field].extraction_status != "FOUND" or found[field].selection_reason != "label_and_value_columns"

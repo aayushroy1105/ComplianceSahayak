@@ -1007,3 +1007,20 @@ def test_a_title_naming_the_commodity_beats_a_larger_brand():
     found = {d.field_name: d for d in DeclarationExtractor().extract(
         [block("Vitamin C 10%", 100, 60), block("Face Serum", 165, 40), *body])}["PRODUCT_NAME"]
     assert "Vitamin C 10%" in found.raw_value and "Face Serum" in found.raw_value
+
+
+def test_a_labelled_product_name_is_not_replaced_by_a_noun_headline():
+    blocks = [{"text": "SOAP", "bbox": [60, 40, 700, 220], "confidence": 0.95},
+              {"text": "Product Name: Zorvia Classic", "bbox": [60, 400, 500, 425], "confidence": 0.95},
+              *({"text": f"small printed line number {i}", "bbox": [60, 600 + 30 * i, 500, 620 + 30 * i],
+                 "confidence": 0.95} for i in range(5))]
+    found = {d.field_name: d for d in DeclarationExtractor().extract(blocks)}["PRODUCT_NAME"]
+    assert found.normalized_value and "Zorvia Classic" in str(found.normalized_value)
+
+
+def test_a_period_after_opening_is_not_an_expiry():
+    for first, second in (("Best before", "3 months after opening"), ("Use within", "3 months of opening")):
+        blocks = [{"text": first, "bbox": [100, 500, 420, 540], "confidence": 0.9},
+                  {"text": second, "bbox": [100, 545, 520, 585], "confidence": 0.9}]
+        found = {d.field_name: d for d in DeclarationExtractor().extract(blocks)}["EXPIRY_DATE"]
+        assert found.selection_reason != "shelf_life_across_two_lines"

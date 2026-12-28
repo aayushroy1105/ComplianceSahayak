@@ -2438,16 +2438,26 @@ def _apply_column_table(blocks: List[Dict[str, Any]], image_id: str, results: Li
         if decl.extraction_status == "FOUND" and str(decl.normalized_value) == normalized:
             continue
         box = [value.x1, value.y1, value.x2, value.y2]
+        block = image_blocks[value.index]
+        confidence = float(block.get("confidence", 0.0))
+        reliable = decl.field_name not in ("MANUFACTURING_DATE", "EXPIRY_DATE") or is_date_reliable(
+            normalized, confidence, bool(block.get("is_dot_matrix_recovery")), int(block.get("variant_agreement", 1)))[0]
+        replaces = decl.extraction_status == "FOUND"
+        if not reliable and replaces:
+            continue
         results[position] = Declaration(
             field_name=decl.field_name, raw_value=parsed["raw_value"], normalized_value=parsed["normalized_value"],
             normalized_unit=parsed.get("normalized_unit"),
-            confidence=float(image_blocks[value.index].get("confidence", 0.0)), source_image_id=source,
+            confidence=confidence, source_image_id=source,
             bounding_box=box, value_bounding_box=box, source_text=f"{label.text} {value.text}",
-            extraction_status="FOUND", selection_reason="label_and_value_columns",
+            extraction_status="FOUND" if reliable else "UNCERTAIN",
+            review_status=None if reliable and not replaces else "NEEDS_REVIEW",
+            selection_reason="label_and_value_columns",
             structured_value=parsed.get("structured_value"))
 
 
-_SHELF_LIFE_LEAD_RE = re.compile(r"\b(?:best\s+before|use\s+before|use\s+within|shelf\s+life)\b", re.IGNORECASE)
+_SHELF_LIFE_LEAD_RE = re.compile(r"\b(?:best\s+before|use\s+before|shelf\s+life)\b", re.IGNORECASE)
+_AFTER_OPENING_RE = re.compile(r"\bopen(?:ing|ed)?\b", re.IGNORECASE)
 _DURATION_UNIT_RE = re.compile(r"\b(?:days?|weeks?|months?|years?)\b", re.IGNORECASE)
 
 
@@ -2470,6 +2480,8 @@ def _apply_split_shelf_life(blocks: List[Dict[str, Any]], image_id: str, results
                     or other[0] >= box[2] or other[2] <= box[0]):
                 continue
             joined = f"{text} {line.get('text') or ''}"
+            if _AFTER_OPENING_RE.search(joined):
+                continue
             parsed = parse_date_detailed(joined, normalize_ocr_text(joined), "EXPIRY_DATE")
             details = parsed.get("structured_value") or {}
             if parsed.get("status") != "FOUND" or details.get("date_type") != "relative_shelf_life":
@@ -3105,7 +3117,8 @@ class DeclarationExtractor:
                 decl.address = extract_postal_address(decl.source_text or "", str(decl.raw_value or ""))
             results.append(decl)
 
-        _apply_generic_name_title(doc, results)
+        if not explicit_seen["PRODUCT_NAME"][0]:
+            _apply_generic_name_title(doc, results)
         _apply_column_table(blocks, image_id, results)
         _apply_split_shelf_life(blocks, image_id, results)
         _apply_usp_mrp_consistency_gate(doc, results)
