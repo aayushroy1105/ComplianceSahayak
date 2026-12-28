@@ -1,3 +1,4 @@
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from typing import List
 from urllib.parse import urlsplit
@@ -11,14 +12,14 @@ class Settings(BaseSettings):
     DEBUG: bool = False
     
     # Authentication
-    SECRET_KEY: str = "a-very-secret-key-change-in-production"
+    SECRET_KEY: str = Field(min_length=1)  # environment or .env; there is no default
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24 * 8  # 8 days
     
     # PostgreSQL
     POSTGRES_SERVER: str = "localhost"
     POSTGRES_USER: str = "postgres"
-    POSTGRES_PASSWORD: str = "raghav"
+    POSTGRES_PASSWORD: str = Field(min_length=1)  # environment or .env; there is no default
     POSTGRES_DB: str = "sih_db"
     POSTGRES_PORT: int = 5432
     
@@ -64,15 +65,13 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", case_sensitive=True, extra="ignore")
 
     def validate_production(self):
-        fields = type(self).model_fields
         if self.DEMO_DOSSIER_DELETE_ENABLED:
             raise RuntimeError("Dossier deletion is restricted to the local demo")
-        if (len(self.SECRET_KEY) < 32 or self.SECRET_KEY == fields["SECRET_KEY"].default
+        # The first value is a former built-in default, still readable in git history.
+        if (len(self.SECRET_KEY) < 32 or self.SECRET_KEY == "a-very-secret-key-change-in-production"
                 or self.SECRET_KEY.startswith("your-")):
             raise RuntimeError("Configure a unique production SECRET_KEY")
-        if not self.POSTGRES_PASSWORD or self.POSTGRES_PASSWORD in {
-            fields["POSTGRES_PASSWORD"].default, "your-secure-password",
-        }:
+        if self.POSTGRES_PASSWORD == "your-secure-password":
             raise RuntimeError("Configure a production database password")
         if self.DEBUG or self.MOCK_AI:
             raise RuntimeError("Disable DEBUG and MOCK_AI in production")

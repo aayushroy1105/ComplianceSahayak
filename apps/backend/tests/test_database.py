@@ -29,7 +29,9 @@ async def test_metadata_tables():
 
 
 def test_production_settings_fail_closed_without_echoing_configuration():
-    invalid = Settings(_env_file=None, SECRET_KEY="")
+    with pytest.raises(ValueError):  # empty secrets are refused outright
+        Settings(_env_file=None, SECRET_KEY="")
+    invalid = Settings(_env_file=None, SECRET_KEY="short", POSTGRES_PASSWORD="isolated-fixture")
     with pytest.raises(RuntimeError, match="Configure a unique production SECRET_KEY"):
         invalid.validate_production()
     valid = Settings(_env_file=None, SECRET_KEY="fixture-" * 5, POSTGRES_PASSWORD="isolated-fixture",
@@ -50,3 +52,10 @@ async def test_readiness_reports_dependency_state(client, monkeypatch):
     monkeypatch.setattr(AIServiceClient, "health_check", probe)
     assert (await client.get("/api/v1/ready")).status_code == 503
     assert (await client.get("/api/v1/ready")).json() == {"status": "ready"}
+
+
+def test_secrets_have_no_built_in_default(monkeypatch):
+    for name in ("SECRET_KEY", "POSTGRES_PASSWORD"):
+        monkeypatch.delenv(name, raising=False)
+    with pytest.raises(ValueError):
+        Settings(_env_file=None)
