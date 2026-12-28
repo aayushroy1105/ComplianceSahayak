@@ -30,6 +30,8 @@ class Declaration(BaseModel):
     review_status: Optional[str] = None
     value_bounding_box: Optional[List[float]] = None
     address: Optional[str] = None  # postal address following a manufacturer or importer name
+    # Read by the optional vision model only, not found in the OCR text. Never a value.
+    suggested_value: Optional[str] = None
 
 class Applicability(BaseModel):
     status: str

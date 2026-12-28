@@ -6,6 +6,7 @@ import RemediationReview from './RemediationReview';
 
 type Field = {
   value: string | number | null; applicability: string; source: string | null; uncertain: boolean;
+  suggestion?: string;
   ocr?: {
     raw_value?: string | null; normalized_value?: string | number | null; normalized_unit?: string | null;
     confidence?: number; extraction_status?: string; review_status?: string; source_image_id?: string | null;
@@ -244,6 +245,8 @@ export default function DeclarationReview({id, onLocked, onUpdated}: {id:string;
       {writable && !drafts && editing!==key && (conditional || f.applicability!=='NOT_APPLICABLE') && <button className={button} onClick={()=>{
         setEditing(key);setValue(String(f.value??''));setStatus(f.applicability);
       }}>Edit {label}</button>}
+      {f.suggestion && <p className="min-w-0 break-words rounded bg-amber-50 p-2 text-sm text-amber-950 xl:col-start-2">
+        Officer must verify: the vision model suggests “{f.suggestion}”. This is not a detected value.</p>}
       {f.ocr && !draft && editing !== key && <details className="text-sm text-slate-600 xl:col-start-2">
         <summary>OCR provenance</summary>
         <dl className="mt-2 break-words">

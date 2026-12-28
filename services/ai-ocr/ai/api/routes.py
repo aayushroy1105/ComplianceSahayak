@@ -19,6 +19,7 @@ from api.dependencies import (
     get_retriever, get_rule_engine, get_llm_generator
 )
 from services.extraction.dot_matrix import recover_dot_matrix_blocks
+from services.extraction.vision import read_with_vision
 
 router = APIRouter()
 
@@ -335,6 +336,7 @@ async def analyze_package(
     temp_paths = []
     processed_paths = []
     all_ocr_blocks = []
+    read_photos = {}
     valid_images = 0
     ocr_versions = set()
     failed_images = []
@@ -477,6 +479,8 @@ async def analyze_package(
                     b["source_image_id"] = current_image_id
 
                 all_ocr_blocks.extend(blocks)
+                if blocks:
+                    read_photos[current_image_id] = temp_path
                 if not any(str(block.get("text") or "").strip() for block in blocks):
                     failed_images.append({"image_id": current_image_id, "reason": "NO_READABLE_TEXT"})
             except AIAPIException as e:
@@ -497,6 +501,9 @@ async def analyze_package(
             
         # C. Extraction & Classification (Phase 4 & 5)
         declarations = extractor.extract(all_ocr_blocks, image_id=scan_id)
+        vision = None
+        if extraction_only:
+            declarations, vision = await read_with_vision(declarations, all_ocr_blocks, read_photos, deadline)
         product = product_classifier.classify(declarations, all_ocr_blocks)
         package_context = context_classifier.classify(declarations, all_ocr_blocks)
         
@@ -504,7 +511,7 @@ async def analyze_package(
             result = _build_inconclusive_response(scan_id, "AWAITING_ASSESSMENT")
             useful = any(d.extraction_status == "FOUND" and d.raw_value for d in declarations)
             result.extraction_outcome = "SUCCESS" if useful and not failed_images else "PARTIAL"
-            result.extraction_diagnostics = {"images": failed_images}
+            result.extraction_diagnostics = {"images": failed_images, **({"vision": vision} if vision else {})}
             result.product = Product.model_validate(product.model_dump())
             result.package_context = PackageContext.model_validate(package_context.model_dump())
             result.declarations = [Declaration.model_validate(d.model_dump()) for d in declarations]
@@ -523,7 +530,8 @@ async def analyze_package(
                 ocr_version=", ".join(sorted(ocr_versions)) if ocr_versions else "unknown",
                 classification_model_version=product.classification_method or "unknown",
                 embedding_model_version="not_run",
-                llm_version="not_run",
+                llm_version=(f"vision:{os.path.basename(settings.VLM_MODEL_DIR.rstrip('/'))}"
+                             if vision and vision["status"] == "ran" else "not_run"),
                 rag_version="not_run",
                 rule_engine_version="not_run",
                 legal_corpus_version="not_used",

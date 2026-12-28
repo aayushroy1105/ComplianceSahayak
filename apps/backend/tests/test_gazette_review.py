@@ -119,3 +119,16 @@ def test_each_rule_reports_detected_not_detected_or_officer_verify():
 
     data["ocr"] = {}  # stale reading
     assert {f["finding"] for f in statuses(data).values()} == {"OFFICER_MUST_VERIFY"}
+
+
+def test_a_vision_suggestion_is_shown_but_never_used():
+    data = revision_data(None)
+    data.update(imported="NO", ocr={"package_context": {"package_context": "RETAIL"}, "declarations": [
+        {"field_name": "MRP", "raw_value": None, "extraction_status": "MISSING", "suggested_value": "3549.00"}]})
+    fields = effective_fields(data)
+    assert fields["MRP"]["value"] is None and fields["MRP"]["source"] is None
+    assert fields["MRP"]["suggestion"] == "3549.00"
+    found = {f["provision_id"]: f for f in review(data, date(2026, 12, 1), fields)["findings"]}
+    assert found["retail-price"]["finding"] == "NOT_DETECTED_IN_PHOTOS"
+    data["overrides"] = {"MRP": "549.00"}
+    assert "suggestion" not in effective_fields(data)["MRP"]

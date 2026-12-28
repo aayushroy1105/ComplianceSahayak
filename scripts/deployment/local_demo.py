@@ -236,6 +236,10 @@ class Demo:
         cache = self.models / "official_models"
         onnx = all((cache / f"{name}_onnx" / "inference.onnx").is_file() for name in MODEL_NAMES)
         self.env["OCR_ENGINE"] = "onnxruntime" if onnx else "paddle"
+        # The vision model is optional: on only when its files and its venv are both there.
+        vision = self.models / "vision"
+        if (vision / "config.json").is_file() and (ROOT / "services/ai-ocr/vlm/venv/bin/python").is_file():
+            self.env["VLM_MODEL_DIR"] = str(vision)
         suffix, files = ("_onnx", ("inference.onnx", "inference.yml")) if onnx else (
             "", ("inference.pdiparams", "inference.json", "inference.yml"))
         for name in MODEL_NAMES:

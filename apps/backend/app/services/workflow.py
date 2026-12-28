@@ -76,6 +76,9 @@ def effective_fields(data):
                        "source": "OFFICER" if manual else "OCR" if value else None,
                        "uncertain": not manual and (raw.get("extraction_status") in ("UNCERTAIN", "CONFLICTING")
                                                      or raw.get("review_status") == "NEEDS_REVIEW")}
+        # Read by the optional vision model only. Shown to the officer; no rule or value uses it.
+        if raw.get("suggested_value") and not manual:
+            fields[key]["suggestion"] = raw["suggested_value"]
     return fields
 
 
