@@ -440,6 +440,7 @@ const DossierDetail: React.FC<{ id: string }> = ({ id }) => {
           {inspection.violations.length > 0 && (
           <details className="portal-card p-4 space-y-2">
             <summary>Historical findings</summary>
+            <p className="text-xs text-slate-600">Recorded by an earlier system version. These are not a current verdict.</p>
             {               inspection.violations.map(v => (
                 <div key={v.id} className="bg-rose-50/60 border border-rose-200/80 rounded-xl p-3.5 space-y-2">
                   <div className="flex items-start justify-between gap-2">
@@ -447,7 +448,7 @@ const DossierDetail: React.FC<{ id: string }> = ({ id }) => {
                       <Icon name="error" className="text-[17px] text-rose-600" />
                       <span className="text-xs font-bold text-rose-950">Rule {v.rule_id}</span>
                     </div>
-                    <span className="bg-rose-100 text-rose-800 text-[11px] font-bold px-2 py-0.5 rounded font-mono">NON-COMPLIANT</span>
+                    <span className="bg-rose-100 text-rose-800 text-[11px] font-bold px-2 py-0.5 rounded font-mono">Historical</span>
                   </div>
                   <p className="text-xs text-rose-900 leading-relaxed">
                     <strong>{v.violation_code}:</strong> {v.description}
@@ -590,6 +591,7 @@ const DossierDetail: React.FC<{ id: string }> = ({ id }) => {
       {canOperate && <dialog ref={noticeDialog} className="portal-dialog" aria-labelledby="notice-title"
         onCancel={event => { if (isIssuingNotice) event.preventDefault(); }}>
         <h2 id="notice-title" className="text-xl font-semibold">Issue enforcement notice</h2>
+        <p className="mt-2 text-sm text-slate-600">A notice needs a current assessment and your current non-compliant decision on it.</p>
         <label className="mt-4 grid gap-1 text-sm font-medium">Remarks
           <textarea autoFocus className="portal-control w-full" rows={4} value={noticeRemarks}
             disabled={isIssuingNotice} onChange={event => setNoticeRemarks(event.target.value)} />

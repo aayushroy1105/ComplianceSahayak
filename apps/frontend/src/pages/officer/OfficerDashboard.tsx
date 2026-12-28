@@ -138,7 +138,7 @@ const OfficerDashboard: React.FC = () => {
                         {insp.violation_count > 0 && (
                           <>
                             <span>•</span>
-                            <span className="text-rose-600 font-medium">{insp.violation_count} Violations Detected</span>
+                            <span className="text-rose-600 font-medium">{insp.violation_count} historical findings</span>
                           </>
                         )}
                       </div>

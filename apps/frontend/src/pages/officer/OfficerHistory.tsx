@@ -86,7 +86,7 @@ const OfficerHistory: React.FC = () => {
   const filteredInspections = matching.slice((currentPage - 1) * 10, currentPage * 10);
 
   const exportHistoryCSV = () => {
-    const headers = ['Docket ID', 'Product', 'Manufacturer', 'Timestamp', 'System assessment', 'Current officer decision', 'Historical officer decisions', 'Violations'];
+    const headers = ['Docket ID', 'Product', 'Manufacturer', 'Timestamp', 'System assessment', 'Current officer decision', 'Historical officer decisions', 'Historical findings'];
     const rows = matching.map(i => [
       i.inspection_code,
       i.product_name_ai || '',

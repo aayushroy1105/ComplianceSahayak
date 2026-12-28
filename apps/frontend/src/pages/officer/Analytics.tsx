@@ -43,7 +43,7 @@ const Analytics: React.FC = () => {
   const recentInspections = filteredInspections.slice(0, 10);
 
   const exportCSV = () => {
-    const headers = ['Inspection Code', 'Product Name', 'Manufacturer', 'Category', 'Date', 'System assessment', 'Current officer decision', 'Historical officer decisions', 'Violations'];
+    const headers = ['Inspection Code', 'Product Name', 'Manufacturer', 'Category', 'Date', 'System assessment', 'Current officer decision', 'Historical officer decisions', 'Historical findings'];
     const rows = filteredInspections.map(i => [
       i.inspection_code,
       i.product_name_ai || '',

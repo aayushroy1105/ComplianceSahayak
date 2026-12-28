@@ -1,11 +1,11 @@
-# LEGAL METROLOGY — VERIFIED SOURCE CORPUS
+# LEGAL METROLOGY — SOURCE CORPUS (UNVERIFIED TRANSCRIPTION)
 
 See [the November 2026 source review](legal_review_2026.md) for later instruments,
 dated applicability, and the Officer Portal's assessment coverage.
 
 ## Corpus Metadata
 
-- **Corpus title:** Legal Metrology — Verified Source Corpus
+- **Corpus title:** Legal Metrology — Source Corpus (unverified transcription)
 - **Extraction date:** 2026-09-04
 - **Source files:** 40 Legal Metrology source PDFs (files 1–40) plus the supplied extraction-instruction Markdown file.
 - **Document organization:** one preserved section per source PDF; source boundaries are not silently merged.
