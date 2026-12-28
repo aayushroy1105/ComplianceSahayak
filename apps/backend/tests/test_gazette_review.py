@@ -2,7 +2,7 @@ from datetime import date
 
 import pytest
 
-from app.services.gazette_review import CATALOGUE, CATALOGUE_SHA256, V3_VERSION, VERSION, review
+from app.services.gazette_review import CATALOGUE, CATALOGUE_SHA256, V3_VERSION, V4_VERSION, VERSION, review
 from app.services.workflow import effective_fields, revision_data
 
 
@@ -93,7 +93,7 @@ def test_each_rule_reports_detected_not_detected_or_officer_verify():
         declaration("MRP", "MRP 50.00"), declaration("PRODUCT_NAME", "Lamp", extraction_status="UNCERTAIN")]})
 
     def statuses(values):
-        result = review(values, date(2026, 12, 1), effective_fields(values))
+        result = review(values, date(2026, 12, 1), effective_fields(values), version=V4_VERSION)
         assert result["status"] == "INCONCLUSIVE"
         assert not any(f["finding"] in {"PASS", "FAIL"} or f["requirement_outcome"] in {"PASS", "FAIL"}
                        for f in result["findings"])
@@ -129,6 +129,91 @@ def test_a_vision_suggestion_is_shown_but_never_used():
     assert fields["MRP"]["value"] is None and fields["MRP"]["source"] is None
     assert fields["MRP"]["suggestion"] == "3549.00"
     found = {f["provision_id"]: f for f in review(data, date(2026, 12, 1), fields)["findings"]}
-    assert found["retail-price"]["finding"] == "NOT_DETECTED_IN_PHOTOS"
+    assert found["retail-price-currency"]["finding"] == "NOT_DETECTED_IN_PHOTOS"
     data["overrides"] = {"MRP": "549.00"}
     assert "suggestion" not in effective_fields(data)["MRP"]
+
+
+def found(data, when, version=VERSION):
+    result = review(data, when, effective_fields(data), version=version)
+    assert result["status"] == "INCONCLUSIVE"
+    assert not any(f["requirement_outcome"] in {"PASS", "FAIL"} or f["finding"] in {"PASS", "FAIL"}
+                   for f in result["findings"])
+    return {f["provision_id"]: f for f in result["findings"]}
+
+
+def retail(*declarations, imported="NO", category="UNKNOWN", context="RETAIL"):
+    data = revision_data(None)
+    data.update(imported=imported, ocr={"product": {"product_category": category},
+                                        "package_context": {"package_context": context},
+                                        "declarations": list(declarations)})
+    return data
+
+
+def read(field, value, **extra):
+    return {"field_name": field, "raw_value": value, "extraction_status": "FOUND", **extra}
+
+
+BOUNDARIES = [(p["supersedes"], p["id"], date.fromisoformat(p["effective"])) for p in CATALOGUE if p["supersedes"]]
+
+
+@pytest.mark.parametrize("old, new, day", BOUNDARIES, ids=[b[1] for b in BOUNDARIES])
+def test_each_replacement_changes_over_on_its_day(old, new, day):
+    data = retail(imported="YES", category="ELECTRONICS")
+    before, after = found(data, date.fromordinal(day.toordinal() - 1)), found(data, day)
+    assert old in before and new not in before
+    assert new in after and old not in after
+
+
+def test_an_omitted_rule_stops_applying_on_its_day():
+    data = retail(category="COSMETIC")
+    assert "cosmetic-dot-required" not in found(data, date(2014, 6, 30))
+    assert "cosmetic-dot-required" in found(data, date(2014, 7, 1))
+    before, after = found(data, date(2026, 9, 20)), found(data, date(2026, 9, 21))
+    assert "cosmetic-dot-required" in before and "cosmetic-mark" not in before
+    assert "cosmetic-dot-required" not in after and "cosmetic-mark" in after
+
+
+@pytest.mark.parametrize("identifier, day", [
+    ("tobacco-no-exemption", date(2016, 1, 1)), ("pan-masala-no-exemption", date(2026, 2, 1)),
+    ("exempt-thread", date(2014, 12, 4)), ("gm-marking", date(2013, 1, 1))])
+def test_exemptions_and_later_duties_start_on_their_day(identifier, day):
+    assert identifier not in found(retail(), date.fromordinal(day.toordinal() - 1))
+    assert found(retail(), day)[identifier]["finding"] == "OFFICER_MUST_VERIFY"
+
+
+def test_checklist_items_are_always_for_the_officer():
+    data = retail(read("MRP", "50.00"), read("PRODUCT_NAME", "Lamp"))
+    checklist = [f for f in found(data, date(2026, 12, 29)).values() if f["kind"] == "checklist"]
+    assert len(checklist) > 20 and {f["finding"] for f in checklist} == {"OFFICER_MUST_VERIFY"}
+    assert found(data, date(2026, 12, 29))["letter-height-2018"]["applicability"] == "REVIEW_REQUIRED"
+    unknown = found(retail(context="UNKNOWN"), date(2026, 12, 29))
+    assert unknown["letter-height-2018"]["applicability"] == "UNRESOLVED"
+    assert unknown["registration"]["applicability"] == "UNRESOLVED"
+
+
+@pytest.mark.parametrize("identifier, field, value, extra, status, words", [
+    ("format-price-wording", "MRP", "50.00", {"source_text": "MRP 50.00 (incl. of all taxes)"}, "OBSERVATION",
+     "inclusion of taxes was read"),
+    ("format-price-wording", "MRP", "50.00", {"source_text": "MRP 50.00"}, "OFFICER_MUST_VERIFY", "not read"),
+    ("format-si-units", "NET_QUANTITY", "30 ml / 1.01 fl. oz", {}, "OBSERVATION", "outside the SI system was read"),
+    ("format-si-units", "NET_QUANTITY", "200 gm", {}, "OBSERVATION", "No unit outside"),
+    ("format-quantity-words", "NET_QUANTITY", "approx. 200 g", {}, "OBSERVATION", "approx"),
+    ("format-contact-channels", "CONSUMER_CARE", "1800 000 0000, care@example.in", {}, "OBSERVATION", "both read"),
+    ("format-contact-channels", "CONSUMER_CARE", "care@example.in", {}, "OFFICER_MUST_VERIFY", "not both read"),
+    ("format-address-pin", "MANUFACTURER", "Sunvale Foods, Pune 411001", {}, "OBSERVATION", "PIN code was read"),
+    ("format-address-pin", "MANUFACTURER", "Sunvale Foods, Pune", {}, "OFFICER_MUST_VERIFY", "not read")])
+def test_format_checks_only_observe(identifier, field, value, extra, status, words):
+    finding = found(retail(read(field, value, **extra)), date(2026, 12, 29))[identifier]
+    assert finding["finding"] == status and words in finding["description"]
+    assert "not a finding about compliance" in finding["description"]
+    # An uncertain reading is never looked at.
+    unsure = found(retail(read(field, value, review_status="NEEDS_REVIEW", **extra)), date(2026, 12, 29))[identifier]
+    assert unsure["finding"] == "OFFICER_MUST_VERIFY" and "No certain reading" in unsure["description"]
+
+
+def test_general_value_checks_come_first_and_every_entry_has_a_type():
+    assert {p["kind"] for p in CATALOGUE} == {"value", "format", "checklist"}
+    assert all((p["kind"] == "checklist") == (p["field"] is None) for p in CATALOGUE)
+    groups = [f["group"] for f in found(retail(), date(2026, 12, 29)).values()]
+    assert groups == sorted(groups) and groups[0] == 0

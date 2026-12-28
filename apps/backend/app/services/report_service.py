@@ -11,7 +11,7 @@ from app.repositories.audit_repository import create_audit_log
 from app.services.storage_service import storage_service
 
 PHOTO_STATUS_LABELS = {"DETECTED": "Detected", "NOT_DETECTED_IN_PHOTOS": "Not detected in these photos",
-                       "OFFICER_MUST_VERIFY": "Officer must verify"}
+                       "OFFICER_MUST_VERIFY": "Officer must verify", "OBSERVATION": "Observation"}
 
 async def generate_markdown_report(db, inspection) -> bytes:
     md = []
@@ -179,7 +179,10 @@ async def workflow_summary(db, inspection):
                 lines.append("Approved legal scope is incomplete. Counts cover recorded findings only.")
         if reason := current['result'].get('outcome_reason'):
             lines.append(f"Assessment rationale: {reason}")
-        for finding in current['result'].get('findings', []):
+        findings = current['result'].get('findings', [])
+        if checklist := [f for f in findings if f.get("kind") == "checklist"]:
+            findings = [f for f in findings if f.get("kind") != "checklist"]
+        for finding in findings:
             reference, source = finding.get('reference'), finding.get('source')
             citation = f" [{reference}]({source})" if reference and source else f" {reference}" if reference else ""
             if filename := finding.get("source_document"):
@@ -190,6 +193,10 @@ async def workflow_summary(db, inspection):
             lines.append(f"- {finding.get('title') or finding.get('field') or 'Finding'}: {label}{status}{citation}")
             if explanation := finding.get("description"):
                 lines.append(f"  - Applicability review: {explanation}")
+        if checklist:
+            lines.append("Officer checklist. Photos cannot settle these; check them on the package or in records:")
+            lines.extend(f"- {f['title']}: {f['reference']} ({f['source_document']}, PDF page {f['pdf_page']})"
+                         for f in checklist)
     elif view["assessments"]:
         previous = view["assessments"][0]
         lines.append(f"Previous system assessment: {previous['result']['status']} (revision {previous['revision']}, "
