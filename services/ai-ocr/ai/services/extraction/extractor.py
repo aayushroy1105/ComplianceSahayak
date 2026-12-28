@@ -30,7 +30,7 @@ from services.extraction.parsers.date_parser import (
     joined_stamp_dates,
     parse_date_detailed,
 )
-from services.extraction.column_table import read_table
+from services.extraction.column_table import holds_amount, read_table
 from services.extraction.parsers.entity_parser import (
     ENTITY_ALIASES,
     _DOMESTIC_INDIA_RE,
@@ -2444,6 +2444,10 @@ def _apply_column_table(blocks: List[Dict[str, Any]], image_id: str, results: Li
             normalized, confidence, bool(block.get("is_dot_matrix_recovery")), int(block.get("variant_agreement", 1)))[0]
         replaces = decl.extraction_status == "FOUND"
         if not reliable and replaces:
+            continue
+        # A price the table cannot see among its own cells is not a row mix-up. Keep it rather than
+        # put another figure, often the unit sale price, in its place.
+        if replaces and decl.field_name == "MRP" and not holds_amount(image_blocks, decl.normalized_value):
             continue
         results[position] = Declaration(
             field_name=decl.field_name, raw_value=parsed["raw_value"], normalized_value=parsed["normalized_value"],

@@ -51,3 +51,17 @@ def test_a_weak_recovered_date_in_a_table_stays_with_the_officer():
     found = {d.field_name: d for d in DeclarationExtractor().extract(blocks)}
     for field in ("MANUFACTURING_DATE", "EXPIRY_DATE"):
         assert found[field].extraction_status != "FOUND" or found[field].selection_reason != "label_and_value_columns"
+
+
+def test_a_price_the_table_cannot_see_is_not_replaced_by_the_unit_price():
+    from services.extraction.extractor import DeclarationExtractor
+
+    def mrp(price, shift):
+        blocks = [block("Mfg. Date", 100, 100), block("Use By", 100, 140), block("USP", 100, 180),
+                  block("M.R.P.", 100, 220), block("01/06/31", 420, 100 + shift), block("09/e?", 420, 140 + shift),
+                  block("1.50", 420, 180 + shift), block(price, 420, 220 + shift)]
+        found = {d.field_name: d for d in DeclarationExtractor().extract(blocks)}["MRP"]
+        return float(found.normalized_value)
+
+    for price in ("150/-", "150"):  # "150" alone is in a form the table does not read
+        assert mrp(price, -25) == 150

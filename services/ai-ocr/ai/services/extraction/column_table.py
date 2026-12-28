@@ -39,8 +39,8 @@ _VALUES = {
         rf"(?:0?[1-9]|[12]\d|3[01])\s*[/.\-]\s*(?:0?[1-9]|1[0-2])\s*[/.\-]\s*(?:20)?\d\d"
         rf"|(?:0?[1-9]|1[0-2])\s*(?:[/\-]\s*(?:20)?\d\d|\.\s*20\d\d)"
         rf"|(?:(?:0?[1-9]|[12]\d|3[01])[\s./\-]*)?{_MONTH}[\s./'\-]*(?:20)?\d\d", re.IGNORECASE),
-    "price": re.compile(r"(?:(?:rs\.?|₹|inr)\s*)?\d{1,6}\.\d{2}(?:\s*/-)?|(?:rs\.?|₹)\s*\d{1,6}(?:\s*/-)?",
-                        re.IGNORECASE),
+    "price": re.compile(r"(?:(?:rs\.?|₹|inr)\s*)?\d{1,6}\.\d{2}(?:\s*/-)?|(?:rs\.?|₹)\s*\d{1,6}(?:\s*/-)?"
+                        r"|\d{1,6}\s*/-", re.IGNORECASE),
     "quantity": re.compile(r"\d{1,5}(?:\.\d+)?\s*(?:kg|g|gm|ml|l|litres?|n|u|units?|pcs?|capsules?|tablets?)",
                            re.IGNORECASE),
 }
@@ -71,6 +71,12 @@ def _cells(blocks):
                     and box[1] < seen.y2 for seen in values):
                 values.append(Cell(kind, text, index, *box))
     return labels, values
+
+
+def holds_amount(blocks: List[dict], amount) -> bool:
+    """Whether one of the photo's price cells prints this amount."""
+    return any(value.field == "price" and float(re.search(r"\d+(?:\.\d+)?", value.text).group()) == float(amount)
+               for value in _cells(blocks)[1])
 
 
 def _assign(labels: List[Cell], values: List[Cell], shift: float, height: float):
