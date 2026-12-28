@@ -291,7 +291,7 @@ const DossierDetail: React.FC<{ id: string }> = ({ id }) => {
           {inspection.location_text && (
             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-slate-100 border border-slate-200 text-slate-800">
               <Icon name="storefront" className="text-[15px] text-slate-500" />
-              Context: <strong className="uppercase">{inspection.location_text}</strong>
+              Location: <strong>{inspection.location_text}</strong>
             </span>
           )}
         </div>

@@ -25,7 +25,7 @@ const NewInspection: React.FC = () => {
   
   const [latitude, setLatitude] = useState<number | null>(null);
   const [longitude, setLongitude] = useState<number | null>(null);
-  const [locationText, setLocationText] = useState('retail');
+  const [locationText, setLocationText] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
