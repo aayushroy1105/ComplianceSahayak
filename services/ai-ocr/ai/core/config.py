@@ -10,9 +10,10 @@ class Settings(BaseSettings):
     
     # OCR Integration
     OCR_SERVICE_URL: str = "http://localhost:8001"
-    # Each outer limit must exceed the inner worst case:
-    # OCR pass 1 plus its 25 s recovery budget < OCR_TIMEOUT
-    # < AI_REQUEST_BUDGET_S + OCR_TIMEOUT < backend AI_READ_TIMEOUT < demo proxy timeout.
+    # OCR pass 1 plus its 25 s recovery budget fits inside OCR_TIMEOUT, and the backend
+    # AI_READ_TIMEOUT and demo proxy timeout are longer than AI_REQUEST_BUDGET_S. The budget is
+    # checked before each photo and recovery stage, not inside one, so a stage of several OCR
+    # calls that starts late can still overrun the backend timeout on very large dossiers.
     OCR_TIMEOUT: int = 90
     AI_REQUEST_BUDGET_S: int = 480  # no new photo or recovery stage starts after this
     
