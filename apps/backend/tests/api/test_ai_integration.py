@@ -627,6 +627,12 @@ async def test_manufacturer_address_reaches_the_review_view_but_not_the_list_nam
         assert (await client.post(f"{path}/extract", headers=headers)).status_code == 200
     view = (await client.get(f"{path}/workflow", headers=headers)).json()
     assert view["fields"]["MANUFACTURER"]["value"] == "Nimbus Orchard Pvt. Ltd., Plot 7, Testpur - 560001"
+    detail = (await client.get(path, headers=headers)).json()
+    assert [(d["raw_value"], d["address"]) for d in detail["declarations"]] == [
+        ("Nimbus Orchard Pvt. Ltd.", "Plot 7, Testpur - 560001")]
+    assert (await client.post(f"{path}/report", headers=headers)).status_code in (200, 201)
+    report = (await client.get(f"{path}/report/download", headers=headers)).text
+    assert "**MANUFACTURER**: Nimbus Orchard Pvt. Ltd., Plot 7, Testpur - 560001" in report
     listed = (await client.get(f"{settings.API_V1_STR}/inspections", headers=headers)).json()["items"]
     assert [row["manufacturer_name"] for row in listed] == ["Nimbus Orchard Pvt. Ltd."]
     assert (await client.patch(f"{path}/declarations", headers=headers, json={

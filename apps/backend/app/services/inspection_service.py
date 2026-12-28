@@ -3,6 +3,7 @@ from fastapi import HTTPException
 from uuid import UUID
 from datetime import datetime, timezone
 from typing import Optional
+from app.services.workflow import current_revision
 from app.models.inspection import Inspection
 from app.models.user import User
 from app.schemas.inspection import InspectionCreateRequest
@@ -89,7 +90,17 @@ async def get_inspection(
     if inspection is None:
         raise HTTPException(404, "Inspection not found")
     authorize_inspection_access(current_user, inspection)
+    await _attach_addresses(db, inspection)
     return inspection
+
+
+async def _attach_addresses(db: AsyncSession, inspection: Inspection) -> None:
+    """The postal address lives with the declaration revision, not in the declaration row."""
+    revision = await current_revision(db, inspection)
+    addresses = {entry["field_name"]: entry.get("address")
+                 for entry in (revision.data.get("ocr", {}).get("declarations", []) if revision else [])}
+    for declaration in inspection.declarations:
+        declaration.address = addresses.get(declaration.field_name)
 
 
 async def list_inspections(

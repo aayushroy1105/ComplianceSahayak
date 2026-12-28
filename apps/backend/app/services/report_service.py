@@ -54,7 +54,9 @@ async def generate_markdown_report(db, inspection) -> bytes:
     md.append("\n## 4. Extracted Declarations")
     if inspection.active_declarations:
         for d in inspection.active_declarations:
-            md.append(f"- **{d.field_name}**: {d.raw_value} (Confidence: {d.confidence})")
+            address = getattr(d, "address", None)
+            value = f"{str(d.raw_value).rstrip(' ,')}, {address}" if d.raw_value and address else d.raw_value
+            md.append(f"- **{d.field_name}**: {value} (Confidence: {d.confidence})")
     else:
         md.append("*No declarations extracted.*")
         

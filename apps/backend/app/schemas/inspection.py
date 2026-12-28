@@ -107,6 +107,7 @@ class DeclarationResponse(BaseModel):
     extraction_status: str
     bounding_box: Optional[List[float]] = None
     source_image_id: Optional[UUID] = None
+    address: Optional[str] = None
     
     model_config = ConfigDict(from_attributes=True)
 
