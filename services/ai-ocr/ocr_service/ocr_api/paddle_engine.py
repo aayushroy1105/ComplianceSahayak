@@ -502,8 +502,9 @@ class OCREngine:
             
         start_time = time.time()
         logger.info("Initializing PaddleOCR model (this may take a moment)...")
-        self.ocr = PaddleOCR(use_textline_orientation=True, lang='en')
-        self.version = "paddleocr_v2.6+_enhanced"
+        options = {"engine": "onnxruntime"} if settings.OCR_ENGINE == "onnxruntime" else {}
+        self.ocr = PaddleOCR(use_textline_orientation=True, lang='en', **options)
+        self.version = f"paddleocr_ppocrv6_medium_{settings.OCR_ENGINE}_enhanced"
         self.enhanced = settings.OCR_ENHANCED
         self.init_time_ms = int((time.time() - start_time) * 1000)
         logger.info(f"PaddleOCR initialized in {self.init_time_ms} ms.")

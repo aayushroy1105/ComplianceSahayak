@@ -5,6 +5,7 @@ class Settings(BaseSettings):
     VERSION: str = "0.1.0"
     PORT: int = 8001
 
+    OCR_ENGINE: str = "onnxruntime"  # "paddle" selects Paddle inference; both use PP-OCRv6 medium
     OCR_ENHANCED: bool = True
     OCR_PASS1_MAX_SIDE: int = 1280
     OCR_CROP_MAX_DIM: int = 1280

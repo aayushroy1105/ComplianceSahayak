@@ -231,10 +231,15 @@ class Demo:
     def start(self):
         if self.postgres_running() or any(self.pids.iterdir()):
             raise RuntimeError("Demo has running or recorded processes. Run status or stop first")
+        # ONNX Runtime is about 2.5 times faster. A cache that only holds Paddle weights still works.
+        cache = self.models / "official_models"
+        onnx = all((cache / f"{name}_onnx" / "inference.onnx").is_file() for name in MODEL_NAMES)
+        self.env["OCR_ENGINE"] = "onnxruntime" if onnx else "paddle"
+        suffix, files = ("_onnx", ("inference.onnx", "inference.yml")) if onnx else (
+            "", ("inference.pdiparams", "inference.json", "inference.yml"))
         for name in MODEL_NAMES:
-            directory = self.models / "official_models" / name
-            if not all((directory / name).is_file() for name in ("inference.pdiparams", "inference.json", "inference.yml")):
-                raise RuntimeError(f"Missing offline Paddle model: {name}")
+            if not all((cache / f"{name}{suffix}" / file).is_file() for file in files):
+                raise RuntimeError(f"Missing offline Paddle model: {name}{suffix}")
         for project in (BACKEND, AI, OCR):
             if not (project / "venv/bin/python").is_file():
                 raise RuntimeError(f"Missing project virtual environment: {project}")

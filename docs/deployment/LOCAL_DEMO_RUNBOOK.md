@@ -62,7 +62,16 @@ test -d "$approved_model_cache/official_models" && test ! -e "$demo_state/models
 
 The tested cache contains `PP-LCNet_x1_0_doc_ori`, `PP-LCNet_x1_0_textline_ori`,
 `PP-OCRv6_medium_det`, `PP-OCRv6_medium_rec`, and `UVDoc`. The controller checks
-for their inference weights and metadata. Supply the same model package versions
+for their inference weights and metadata. If the cache also holds all five as
+`<name>_onnx` directories, the controller runs OCR with ONNX Runtime, which is
+about 2.5 times faster; otherwise it uses Paddle inference. To download the ONNX
+copies into an existing cache (this needs network access once):
+
+```sh
+PADDLE_PDX_CACHE_HOME="$demo_state/models" PYTHONPATH=services/ai-ocr/ocr_service \
+  services/ai-ocr/ocr_service/venv/bin/python -c \
+  "from ocr_api.paddle_engine import ocr_engine; ocr_engine.initialize()"
+``` Supply the same model package versions
 as your OCR environment. Preserve the cache between runs. The model-source check
 is disabled in this profile. Provision missing model files separately before
 starting if external downloads are approved.
