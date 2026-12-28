@@ -10,6 +10,9 @@ from app.services.workflow import history
 from app.repositories.audit_repository import create_audit_log
 from app.services.storage_service import storage_service
 
+PHOTO_STATUS_LABELS = {"DETECTED": "Detected", "NOT_DETECTED_IN_PHOTOS": "Not detected in these photos",
+                       "OFFICER_MUST_VERIFY": "Officer must verify"}
+
 async def generate_markdown_report(db, inspection) -> bytes:
     md = []
     md.append(f"# Inspection Report: {inspection.inspection_code}")
@@ -89,7 +92,7 @@ async def generate_markdown_report(db, inspection) -> bytes:
     md.append("\n## 7. Inspection Images")
     if inspection.active_images:
         for img in inspection.active_images:
-            md.append(f"- {img.image_type} Image: `{img.original_filename}` ({img.storage_path})")
+            md.append(f"- {img.image_type} Image: `{img.original_filename}` ({img.id})")  # no server paths
     else:
         md.append("*No images uploaded.*")
         
@@ -181,7 +184,8 @@ async def workflow_summary(db, inspection):
                 citation += f" ({filename}, PDF page {finding['pdf_page']})"
             outcome = finding.get("requirement_outcome")
             label = f"{outcome} · " if outcome else ""
-            lines.append(f"- {finding.get('field') or 'Finding'}: {label}{finding.get('finding', 'REVIEW')}{citation}")
+            status = PHOTO_STATUS_LABELS.get(finding.get("finding"), finding.get("finding", "REVIEW"))
+            lines.append(f"- {finding.get('title') or finding.get('field') or 'Finding'}: {label}{status}{citation}")
             if explanation := finding.get("description"):
                 lines.append(f"  - Applicability review: {explanation}")
     elif view["assessments"]:
