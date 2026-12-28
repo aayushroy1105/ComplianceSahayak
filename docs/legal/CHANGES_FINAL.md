@@ -1,6 +1,70 @@
-# Ruleset changes: provisional catalogue version 4
+# Ruleset changes: provisional catalogue versions 4 and 5
 
-Checked 28 December 2026. **No rule here is legally approved.** The system reports what it read from the photos. It never states that a package complies or does not comply.
+Checked 28 and 29 December 2026. **No rule here is legally approved.** The system reports what it read from the photos. It never states that a package complies or does not comply.
+
+## Version 5 (29 December 2026)
+
+`apps/backend/app/legal/gazette_review_v5.json` is the catalogue a fresh demo activates. Version 4 and older are unchanged and give the same results as before. Sources: the 41 documents in [RULES_MANIFEST.md](RULES_MANIFEST.md); wording and history in [CONSOLIDATED_RETAIL_PROVISIONS.md](CONSOLIDATED_RETAIL_PROVISIONS.md).
+
+It has 60 entries of three types:
+
+| Type | Entries | What it shows |
+| --- | --: | --- |
+| Value check | 17 | Detected, not detected in these photos, or officer must verify |
+| Format check | 5 | An observation about certain OCR text (price wording, units, quantity words, contact channels, PIN code). Never a finding of breach |
+| Officer checklist | 38 | Always "officer must verify": size, placement, legibility, stickers, GM and dot marks, exemptions, e-commerce, wholesale, registration |
+
+An omitted provision can now carry an end date. The screen and the report list checklist items separately.
+
+### Errors found in version 4 and corrected
+
+- Consumer care quoted the 2011 words ("E-mail address, if available"). G.S.R. 385(E) replaced them from 1 January 2016.
+- Retail sale price quoted only the 2011 words. There are now dated entries for 2018 and 2024.
+- The cosmetics dot entry dropped the opening words of Rule 6(4A), which make the dot permitted rather than required from 21 September 2026. The mandatory Rule 6(8), in force 1 July 2014 to 20 September 2026, was missing.
+- The tobacco exception to the small-package exemption (from 1 January 2016) was missing.
+
+### Entries changed or added in version 5
+
+| Entry | Type | Rule | Instrument and PDF page | In force | Change |
+| --- | --- | --- | --- | --- | --- |
+| `cosmetic-mark` | checklist | Rule 6(4A)(d) | G.S.R. 826(E), p. 2 | 2026-09-21 | Corrected |
+| `original-retail-date` | value | Rule 6(1)(d), opening text | G.S.R. 202(E), p. 43 | 2011-04-01 | Corrected |
+| `retail-manufacture-amendment` | value | G.S.R. 779(E), paragraph 5(i), amending Rule 6(1)(d) | G.S.R. 779(E), p. 3 | 2024-01-01 | Corrected |
+| `small-package-exemption` | checklist | Rule 26(a) | G.S.R. 202(E), p. 68 | 2011-04-01 | Corrected |
+| `cosmetic-dot-required` | checklist | Rule 6(8) | G.S.R. 137, p. 2 | 2014-07-01 to before 2026-09-21 | Added |
+| `retail-price-inclusive` | value | Rule 6(1)(e), as amended | G.S.R. 629(E), p. 10 | 2018-01-01 | Added |
+| `retail-price-currency` | value | Rule 6(1)(e), as amended | G.S.R. 779(E), p. 3 | 2024-01-01 | Added |
+| `retail-contact-2016` | value | Rule 6(2), as substituted | G.S.R. 385(E), p. 4 | 2016-01-01 | Added |
+| `tobacco-no-exemption` | checklist | Rule 26(a), proviso | G.S.R. 385(E), p. 5 | 2016-01-01 | Added |
+| `format-price-wording` | format | Rule 6(1)(e) | G.S.R. 629(E), p. 10 | 2018-01-01 | Added |
+| `format-si-units` | format | Rule 13(5)(i) | G.S.R. 202(E), p. 55 | 2011-04-01 | Added |
+| `format-quantity-words` | format | Rule 12(6) | G.S.R. 784(E), p. 2 | 2012-07-01 | Added |
+| `format-contact-channels` | format | Rule 6(2) | G.S.R. 385(E), p. 4 | 2016-01-01 | Added |
+| `format-address-pin` | format | Rule 10(1), Explanation 1 | G.S.R. 629(E), p. 12 | 2018-01-01 | Added |
+| `letter-height` | checklist | Rule 7(2) and (3) | G.S.R. 202(E), p. 47 | 2011-04-01 | Added |
+| `letter-height-2018` | checklist | Rule 7(2) and (3), Table-I | G.S.R. 629(E), p. 11 | 2018-01-01 | Added |
+| `display-panel` | checklist | Rule 8(1) | G.S.R. 202(E), p. 48 | 2011-04-01 | Added |
+| `legibility` | checklist | Rule 9(1) and (2) | G.S.R. 202(E), p. 49 | 2011-04-01 | Added |
+| `outer-container` | checklist | Rule 9(3) | G.S.R. 202(E), p. 49 | 2011-04-01 | Added |
+| `language` | checklist | Rule 9(4) | G.S.R. 202(E), p. 50 | 2011-04-01 | Added |
+| `stickers` | checklist | Rule 6(3) | G.S.R. 202(E), p. 46 | 2011-04-01 | Added |
+| `dimensions` | checklist | Rules 6(1)(f) and 14 to 17 | G.S.R. 202(E), p. 55 | 2011-04-01 | Added |
+| `quantity-unit-choice` | checklist | Rule 12(2), Fourth Schedule | G.S.R. 202(E), p. 52 | 2011-04-01 | Added |
+| `number-word` | checklist | Rule 13(5)(ii) | G.S.R. 779(E), p. 3 | 2024-01-01 | Added |
+| `multi-piece-quantity` | checklist | Rule 13(6) | G.S.R. 385(E), p. 5 | 2015-05-14 | Added |
+| `promotional-group` | checklist | Rule 5(2) | G.S.R. 427(E), p. 6 | 2012-06-05 | Added |
+| `promotional-group-2024` | checklist | Rule 4(2) | G.S.R. 779(E), p. 3 | 2024-01-01 | Added |
+| `price-not-altered` | checklist | Rule 18(2) and (5) | G.S.R. 202(E), p. 58 | 2011-04-01 | Added |
+| `dual-price` | checklist | Rule 18(2A) | G.S.R. 629(E), p. 12 | 2018-01-01 | Added |
+| `gm-marking` | checklist | Rule 6(7) | G.S.R. 427(E), p. 6 | 2013-01-01 | Added |
+| `exempt-fast-food` | checklist | Rule 26(b) | G.S.R. 202(E), p. 68 | 2011-04-01 | Added |
+| `exempt-drugs` | checklist | Rule 26(c) | G.S.R. 202(E), p. 68 | 2011-04-01 | Added |
+| `exempt-drugs-2018` | checklist | Rule 26(c) | G.S.R. 629(E), p. 13 | 2018-01-01 | Added |
+| `exempt-thread` | checklist | Rule 26(e) | G.S.R. 870(E), p. 2 | 2014-12-04 | Added |
+| `exempt-loose-ecommerce` | checklist | Rule 26(g) | G.S.R. 722(E), p. 4 | 2023-10-06 | Added |
+| `ecommerce-declarations` | checklist | Rule 6(10) | G.S.R. 629(E), p. 10 | 2018-01-01 | Added |
+| `wholesale-package` | checklist | Rule 24 | G.S.R. 202(E), p. 67 | 2011-04-01 | Added |
+| `registration` | checklist | Rule 27 | G.S.R. 202(E), p. 68 | 2011-04-01 | Added |
 
 ## Sources checked
 
@@ -9,9 +73,9 @@ Checked 28 December 2026. **No rule here is legally approved.** The system repor
 - Pages with a text layer were read from it; scanned pages were read with local OCR or viewed. 25 pages had neither an English text layer nor OCR. They are Hindi halves of bilingual notifications, plus two one-page advisories that were viewed. The Hindi text was not compared with the English. The pages cited by new entries were viewed as images.
 - Not checked: state enforcement rules, sector laws (food, drugs, medical devices, excise, customs), court decisions, and whether each PDF on the Department's site equals the e-Gazette copy.
 
-## What changed in the application
+## Version 4 (28 December 2026)
 
-Version 4 (`apps/backend/app/legal/gazette_review_v4.json`) is the catalogue a fresh demo activates. Versions 2 and 3 and the earlier research catalogue are unchanged, so stored assessments keep their meaning.
+Version 4 (`apps/backend/app/legal/gazette_review_v4.json`). Versions 2 and 3 and the earlier research catalogue are unchanged, so stored assessments keep their meaning.
 
 Each rule now shows one of:
 
@@ -61,9 +125,14 @@ The 2011 to 2024 commencement chain: G.S.R. 779(E) named 1 April 2022. G.S.R. 22
 
 ## Still needs a lawyer
 
-1. **Rule 26(a) provisos.** G.S.R. 784(E) omitted "the proviso" from 1 July 2012. G.S.R. 881(E) inserts text "after the first proviso". No notification restoring a proviso was found.
-2. **Commencement of the 2021 and 2022 amendments.** The later extension notices amend the date of the 2022 Rules (G.S.R. 226(E)). Whether the 2021 changes to Rule 6(1)(d) and (e) also waited until 1 January 2024 is an interpretation.
-3. **Scope of each rule for a given package.** Food, cosmetics, drugs, medical devices, electronics, garments and imported goods change which rules apply. The system does not decide this.
-4. **Departmental advisories, which are not rules:** the [6 March 2023 advisory](https://consumeraffairs.gov.in/public/upload/files/2023.3.6%20farm%20produce%20upto%2050%20kg%20as%20per%20PCR_1732871747.pdf) says agricultural farm produce up to 50 kg is covered, although Rule 3(a) excludes packages above 25 kg. The [10 July 2023 advisory](https://consumeraffairs.gov.in/public/upload/files/2023.7.10%20Medical%20Devices%20revision%20of%20prices_1733228304.pdf) recalls that medical devices declared as drugs get no exemption under Rule 26(c).
-5. **Exemptions and other provisions not encoded:** restaurant fast food and price-controlled drug formulations (Rule 26(b) and (c)), the "GM" marking for genetically modified food (Rule 6(7), inserted from 1 January 2013 by G.S.R. 427(E); later changes not traced), letter and numeral height, placement on the principal display panel, standard units, wholesale packages, registration, e-commerce listing duties beyond the two import filter entries, and everything under state enforcement.
-6. **Approval.** Each v4 entry needs a qualified reviewer's sign-off before anyone relies on it.
+1. **Commencement of the 2021 amendments (G.S.R. 779(E)).** G.S.R. 226(E) says it moves 779's date by amending rule 1(2) of the **2011 Rules**, replacing "1st day of April, 2022". That rule reads 1 April 2011. Later notices move only the date of the 2022 Rules. The catalogue uses 1 January 2024; 1 April 2022 is the other reading. 226 also bars prosecution for early compliance from 1 April 2022. Affects the retail date, price wording, items sold by number and grouped packages.
+2. **Cosmetics dot.** From 21 September 2026 the dot sits in Rule 6(4A), which begins "Nothing in this rule shall preclude". Rule 6(8), which required it, was omitted. Is the dot still compulsory under any rule?
+3. **Ice cream units (Fourth Schedule, item 15).** G.S.R. 427(E) made it "weight or volume" in June 2012. G.S.R. 784(E), in force 1 July 2012, then replaces "volume" with "weight".
+4. **PIN code.** Rule 10(1) Explanation 1 names the PIN code "in any other case". Is it required for a factory or registered office address?
+5. **Price wording.** Since G.S.R. 779(E) removed the worded examples, is any particular wording beyond "clearly indicate" required?
+6. **Scope of each rule for a given package.** Food, cosmetics, drugs, medical devices, electronics, garments and imported goods change which rules apply. The system does not decide this.
+7. **Departmental advisories, which are not rules:** the 6 March 2023 advisory says agricultural farm produce up to 50 kg is covered, although Rule 3(a) excludes packages above 25 kg. The 10 July 2023 advisory recalls that medical devices declared as drugs get no exemption under Rule 26(c).
+8. **Not encoded:** Rules 19 to 23 (inspection and error testing), the First and Fifth to Ninth Schedules, the standard quantities of the omitted Second Schedule for past inspections, the Legal Metrology Act and all state enforcement rules.
+9. **Approval.** Every entry needs a qualified reviewer's sign-off before anyone relies on it.
+
+The earlier question on the Rule 26(a) provisos is answered: G.S.R. 385(E) inserted a tobacco proviso from 1 January 2016, which is the "first proviso" that G.S.R. 881(E) refers to.
