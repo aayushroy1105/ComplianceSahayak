@@ -685,8 +685,8 @@ test('uses real officer sessions and locks a dossier at tablet width', { skip: !
     assert.equal((await admin.request.post(`${origin}/api/v1/inspections/unlock`, {
       data: { identifier: dossier, reason: 'Verify admin policy' }, headers: { 'X-Officer-Session': adminBinding, 'X-CSRF-Token': adminCsrf },
     })).status(), 403);
-    assert.equal((await admin.request.patch(`${origin}/api/v1/inspections/${dossier}/review-status`, {
-      data: { status: 'LOCKED' }, headers: { 'X-Officer-Session': adminBinding, 'X-CSRF-Token': adminCsrf },
+    assert.equal((await admin.request.post(`${origin}/api/v1/inspections/${dossier}/lock`, {
+      headers: { 'X-Officer-Session': adminBinding, 'X-CSRF-Token': adminCsrf },
     })).status(), 403);
   }
   await page.goto(`${origin}/app/inspection/${dossier}`);
