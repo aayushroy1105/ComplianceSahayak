@@ -253,3 +253,22 @@ async def test_existing_sessions_respect_live_account_changes(plain_client, setu
     officer.is_active = False
     await db.flush()
     assert (await plain_client.get(base + "/users/me", headers=headers)).status_code == 401
+
+
+@pytest.mark.asyncio
+async def test_repeated_wrong_passwords_are_slowed_but_never_locked_out(client: AsyncClient, setup_test_users):
+    from app.services import login_throttle
+
+    async def attempt(email):
+        return await client.post("/api/v1/auth/login", data={"username": email, "password": "wrong"})
+
+    for _ in range(login_throttle.FREE_ATTEMPTS):
+        assert (await attempt("officer@example.com")).status_code == 400
+    slowed = await attempt("OFFICER@example.com")
+    assert slowed.status_code == 429 and int(slowed.headers["Retry-After"]) >= 1
+    assert (await attempt("user@example.com")).status_code == 400  # another account is unaffected
+    login_throttle.reset()
+    for _ in range(200):
+        login_throttle.record_failure("officer@example.com", now=0.0)
+    assert login_throttle.seconds_to_wait("officer@example.com", now=0.0) == login_throttle.MAX_WAIT_SECONDS
+    assert login_throttle.seconds_to_wait("officer@example.com", now=31.0) == 0

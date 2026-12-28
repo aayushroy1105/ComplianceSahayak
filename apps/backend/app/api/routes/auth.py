@@ -8,6 +8,7 @@ from app.core.config import settings
 from app.models.auth_session import AuthSession
 from app.schemas.auth import SessionLogin
 from app.schemas.user import UserResponse
+from app.services import login_throttle
 from app.services.auth_service import authenticate
 from app.services.session_service import (
     CSRF_COOKIE, SECURE_COOKIES, SESSION_COOKIE, authority, digest, new_session, revoke_session,
@@ -24,9 +25,13 @@ async def login(
     form_data: Annotated[OAuth2PasswordRequestForm, Depends()],
 ) -> SessionLogin:
     portal = authority(request)
+    if wait := login_throttle.seconds_to_wait(form_data.username):
+        raise HTTPException(429, f"Too many attempts. Try again in {wait} seconds.", headers={"Retry-After": str(wait)})
     user = await authenticate(db, email=form_data.username, password=form_data.password)
     if user is None:
+        login_throttle.record_failure(form_data.username)
         raise HTTPException(400, "Incorrect email or password")
+    login_throttle.reset(form_data.username)
     if user.role not in {"ADMIN", "OFFICER"} or not user.is_active:
         raise HTTPException(400, "Inactive user")
 

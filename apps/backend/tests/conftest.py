@@ -13,6 +13,7 @@ from app.models.user import User
 from app.models.officer import Officer
 from app.core.security import get_password_hash
 from app.repositories.user_repository import get_user_by_email
+from app.services import login_throttle
 from app.services.session_service import CSRF_COOKIE, SESSION_COOKIE, SESSION_HEADER, new_session
 
 _fixture_bindings: dict[str, tuple[str, str]] = {}
@@ -43,6 +44,11 @@ async def bind_fixture_session(request):
         request.headers.setdefault("X-CSRF-Token", csrf)
         cookies[CSRF_COOKIE] = csrf
         request.headers["cookie"] = "; ".join(item.OutputString() for item in cookies.values())
+
+
+@pytest.fixture(autouse=True)
+def reset_login_throttle():
+    login_throttle.reset()
 
 
 @pytest.fixture(scope="function")
