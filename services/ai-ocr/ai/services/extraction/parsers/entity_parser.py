@@ -647,7 +647,8 @@ def extract_entity_address(text: str, entity_type: str) -> Optional[str]:
     return joined
 
 
-_POSTAL_PIN_RE = re.compile(r"(?<!\d)\d{3}\s?\d{3}(?!\d)")
+# Six digits, optionally split 3+3, that are not part of a longer spaced number such as a phone.
+_POSTAL_PIN_RE = re.compile(r"(?<!\d)(?<!\d{3}\s)[1-9]\d{2}\s?\d{3}(?!\s?\d)")
 _ADDRESS_STOP_RE = re.compile(
     r"www\.|https?:|@|\bfollow\s+us\b|\bfssai\b|\b(?:lic|licen[cs]e)\b|\bm\.?\s?l\.?\s*no|"
     r"\b(?:customer|consumer)\b|\bfor\s+(?:any|feedback|queries)\b|\btrade\s?marks?\b",
@@ -658,7 +659,7 @@ _ADDRESS_STOP_RE = re.compile(
 def extract_postal_address(text: str, name: str) -> Optional[str]:
     """Return the postal address printed directly after a company name, or None when unsure.
 
-    An address is accepted only if it carries a PIN code or names a country, so that a
+    An address is accepted only if it carries a PIN code or names India, so that a
     sentence following the name is never stored as an address.
     """
     start = (text or "").find(name or "")
@@ -672,7 +673,7 @@ def extract_postal_address(text: str, name: str) -> Optional[str]:
             continue
         if pin_seen and not (len(line) <= 30 and re.search(r"\bindia\b", line, re.IGNORECASE)):
             break
-        if kept and (detect_leading_label(line) is not None or is_non_declaration_label(line) is not None):
+        if detect_leading_label(line) is not None or is_non_declaration_label(line) is not None:
             break
         stop = _ADDRESS_STOP_RE.search(line)
         if stop:
@@ -684,6 +685,6 @@ def extract_postal_address(text: str, name: str) -> Optional[str]:
             break
     # A printed line break is not a comma: keep only the punctuation on the package.
     address = re.sub(r"\s+", " ", " ".join(kept)).strip(" .,")
-    if not (_POSTAL_PIN_RE.search(address) or re.search(r"\b(?:india|china)\b", address, re.IGNORECASE)):
+    if not (_POSTAL_PIN_RE.search(address) or re.search(r"\bindia\b", address, re.IGNORECASE)):
         return None
     return address

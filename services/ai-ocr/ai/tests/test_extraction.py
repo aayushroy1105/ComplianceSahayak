@@ -960,6 +960,10 @@ def test_manufacturer_keeps_the_postal_address_without_changing_the_name():
             "Follow Us: @nimbus")
     assert extract_postal_address(text, "Nimbus Orchard Pvt. Ltd.") == "Plot 7, Sample Estate, Testpur - 560001, Karnataka"
     assert extract_postal_address("Mfd by Nimbus Orchard Pvt. Ltd. Shake well before use", "Nimbus Orchard Pvt. Ltd.") is None
+    name = "Nimbus Orchard Pvt. Ltd."
+    assert extract_postal_address(f"Mfd by {name}\nMade in India", name) is None
+    assert extract_postal_address(f"Mfd by {name}\nCall 987 654 3210 today", name) is None
+    assert extract_postal_address(f"Mfd by {name}\nUnit 4, Phase 2 560001", name) == "Unit 4, Phase 2 560001"
     blocks = [{"text": line, "bbox": [10, 10 + 30 * i, 400, 34 + 30 * i], "confidence": 0.95}
               for i, line in enumerate(text.split("\n"))]
     found = {d.field_name: d for d in DeclarationExtractor().extract(blocks)}["MANUFACTURER"]

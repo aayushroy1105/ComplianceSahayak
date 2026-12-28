@@ -599,6 +599,11 @@ async def test_manufacturer_address_reaches_the_review_view_but_not_the_list_nam
     assert view["fields"]["MANUFACTURER"]["value"] == "Nimbus Orchard Pvt. Ltd., Plot 7, Testpur - 560001"
     listed = (await client.get(f"{settings.API_V1_STR}/inspections", headers=headers)).json()["items"]
     assert [row["manufacturer_name"] for row in listed] == ["Nimbus Orchard Pvt. Ltd."]
+    assert (await client.patch(f"{path}/declarations", headers=headers, json={
+        "revision": view["revision"], "field": "MANUFACTURER",
+        "value": "Nimbus Orchard Pvt. Ltd., Plot 9, Testpur - 560001"})).status_code == 204
+    listed = (await client.get(f"{settings.API_V1_STR}/inspections", headers=headers)).json()["items"]
+    assert [row["manufacturer_name"] for row in listed] == ["Nimbus Orchard Pvt. Ltd."]
 
 
 @pytest.mark.asyncio

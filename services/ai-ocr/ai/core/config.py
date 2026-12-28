@@ -14,7 +14,7 @@ class Settings(BaseSettings):
     # OCR pass 1 plus its 25 s recovery budget < OCR_TIMEOUT
     # < AI_REQUEST_BUDGET_S + OCR_TIMEOUT < backend AI_READ_TIMEOUT < demo proxy timeout.
     OCR_TIMEOUT: int = 90
-    AI_REQUEST_BUDGET_S: int = 480  # no new OCR work starts after this
+    AI_REQUEST_BUDGET_S: int = 480  # no new photo or recovery stage starts after this
     
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
