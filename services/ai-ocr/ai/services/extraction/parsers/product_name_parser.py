@@ -306,10 +306,8 @@ _PRODUCT_CATEGORY_NOUN_RE = re.compile(
     r"fard\s+dates?|dates|spread|snacks?|namkeen|bhujia|bakarwadi|twisteez|"
     r"milk|honey|deodorant(?:\s+stick)?|toothpaste|peeling\s+solution|hair\s+food|tablets?|capsules?|"
     r"supplements?|protein|whey|creatine|electrolytes?|"
-    # Everyday commodity words.
-    r"seeds?|nuts|almonds?|cashews?|raisins|makhana|maida|besan|suji|sooji|rava|poha|sabudana|vermicelli|"
-    r"sugar|jaggery|salt|spices?|masala|pickle|papad|jam|vinegar|syrup|squash|beverage|parfum|"
-    r"incense|agarbatti|matches|candles?|polish|adhesive|notebooks?|pens?|pencils?)\b",
+    # Commodity names listed in the Second and Third Schedules of the 2011 Packaged Commodities Rules.
+    r"bread|margarine|pulses|vanaspati|rawa|suji|salt|beverages?|cement|paint|varnish)\b",
     re.IGNORECASE,
 )
 
