@@ -32,6 +32,7 @@ class AIDeclaration(BaseModel):
     source_image_id: Optional[str] = None
     bounding_box: Optional[List[float]] = None
     extraction_status: str
+    address: Optional[str] = None
 
 class AIApplicability(BaseModel):
     status: str

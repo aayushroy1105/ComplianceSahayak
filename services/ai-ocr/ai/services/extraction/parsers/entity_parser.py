@@ -645,3 +645,45 @@ def extract_entity_address(text: str, entity_type: str) -> Optional[str]:
     if len(re.findall(r"[A-Za-z]", joined)) < 4:
         return None
     return joined
+
+
+_POSTAL_PIN_RE = re.compile(r"(?<!\d)\d{3}\s?\d{3}(?!\d)")
+_ADDRESS_STOP_RE = re.compile(
+    r"www\.|https?:|@|\bfollow\s+us\b|\bfssai\b|\b(?:lic|licen[cs]e)\b|\bm\.?\s?l\.?\s*no|"
+    r"\b(?:customer|consumer)\b|\bfor\s+(?:any|feedback|queries)\b|\btrade\s?marks?\b",
+    re.IGNORECASE,
+)
+
+
+def extract_postal_address(text: str, name: str) -> Optional[str]:
+    """Return the postal address printed directly after a company name, or None when unsure.
+
+    An address is accepted only if it carries a PIN code or names a country, so that a
+    sentence following the name is never stored as an address.
+    """
+    start = (text or "").find(name or "")
+    if not name or start < 0:
+        return None
+    kept: List[str] = []
+    pin_seen = False
+    for line in re.split(r"[\r\n]+", text[start + len(name):]):
+        line = line.strip(" \t;:-").lstrip(",. ")
+        if not line.strip(","):
+            continue
+        if pin_seen and not (len(line) <= 30 and re.search(r"\bindia\b", line, re.IGNORECASE)):
+            break
+        if kept and (detect_leading_label(line) is not None or is_non_declaration_label(line) is not None):
+            break
+        stop = _ADDRESS_STOP_RE.search(line)
+        if stop:
+            line = line[:stop.start()].rstrip(" \t;:-")
+        if line:
+            kept.append(line)
+            pin_seen = pin_seen or bool(_POSTAL_PIN_RE.search(line))
+        if stop:
+            break
+    # A printed line break is not a comma: keep only the punctuation on the package.
+    address = re.sub(r"\s+", " ", " ".join(kept)).strip(" .,")
+    if not (_POSTAL_PIN_RE.search(address) or re.search(r"\b(?:india|china)\b", address, re.IGNORECASE)):
+        return None
+    return address

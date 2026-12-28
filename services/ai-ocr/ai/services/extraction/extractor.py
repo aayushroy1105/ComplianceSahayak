@@ -36,6 +36,7 @@ from services.extraction.parsers.entity_parser import (
     can_continue_entity_name,
     ends_with_corporate_suffix,
     extract_entity_address,
+    extract_postal_address,
     has_corporate_indicator,
     has_entity_alias,
     is_valid_entity_value,
@@ -2996,6 +2997,8 @@ class DeclarationExtractor:
             )
             if decl.field_name == "MRP" and price_observations:
                 decl.structured_value = {**(decl.structured_value or {}), **price_observations}
+            if decl.field_name in ("MANUFACTURER", "IMPORTER") and decl.extraction_status == "FOUND":
+                decl.address = extract_postal_address(decl.source_text or "", str(decl.raw_value or ""))
             results.append(decl)
 
         _apply_usp_mrp_consistency_gate(doc, results)

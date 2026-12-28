@@ -952,3 +952,15 @@ def test_equivalent_quantities_share_comparison_value_and_preserve_printed_units
                                "bbox": [10, 20, 160, 42], "confidence": 0.97}
                               for q, image in [("1 kg", "front"), ("1000 g", "back")]])
     assert next(d for d in both if d.field_name == "NET_QUANTITY").extraction_status == "FOUND"
+
+
+def test_manufacturer_keeps_the_postal_address_without_changing_the_name():
+    from services.extraction.parsers.entity_parser import extract_postal_address
+    text = ("Manufactured by:\nNimbus Orchard Pvt. Ltd.\nPlot 7, Sample Estate,\nTestpur - 560001, Karnataka\n"
+            "Follow Us: @nimbus")
+    assert extract_postal_address(text, "Nimbus Orchard Pvt. Ltd.") == "Plot 7, Sample Estate, Testpur - 560001, Karnataka"
+    assert extract_postal_address("Mfd by Nimbus Orchard Pvt. Ltd. Shake well before use", "Nimbus Orchard Pvt. Ltd.") is None
+    blocks = [{"text": line, "bbox": [10, 10 + 30 * i, 400, 34 + 30 * i], "confidence": 0.95}
+              for i, line in enumerate(text.split("\n"))]
+    found = {d.field_name: d for d in DeclarationExtractor().extract(blocks)}["MANUFACTURER"]
+    assert found.raw_value == "Nimbus Orchard Pvt. Ltd." and "560001" in found.address

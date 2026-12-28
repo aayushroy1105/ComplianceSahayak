@@ -22,10 +22,14 @@ async def declaration_summaries(db, inspections):
     revisions = {revision.inspection_id: revision for revision in latest}
     summaries = {}
     for inspection in inspections:
-        fields = effective_fields(revision_data(revisions.get(inspection.id)))
+        data = revision_data(revisions.get(inspection.id))
+        fields = effective_fields(data)
         manufacturer = fields["MANUFACTURER"]
         name = manufacturer["value"]
         manufacturer_source = manufacturer["source"] if name else None
+        if manufacturer_source == "OCR":  # lists and analytics group by name, without the address
+            name = next((d.get("raw_value") for d in data["ocr"].get("declarations", [])
+                         if d["field_name"] == "MANUFACTURER" and d.get("raw_value")), name)
         if not name and manufacturer["source"] != "OFFICER" and inspection.manufacturer is not None:
             name = inspection.manufacturer.name
             manufacturer_source = "REGISTERED"

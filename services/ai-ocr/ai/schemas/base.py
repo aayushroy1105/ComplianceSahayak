@@ -29,6 +29,7 @@ class Declaration(BaseModel):
     structured_value: Optional[Dict[str, Any]] = None
     review_status: Optional[str] = None
     value_bounding_box: Optional[List[float]] = None
+    address: Optional[str] = None  # postal address following a manufacturer or importer name
 
 class Applicability(BaseModel):
     status: str

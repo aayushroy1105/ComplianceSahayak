@@ -64,6 +64,8 @@ def effective_fields(data):
     for key in FIELDS:
         raw = extracted.get(key, {})
         value = raw.get("raw_value") or raw.get("normalized_value")
+        if value and raw.get("address"):
+            value = f"{str(value).rstrip(' ,')}, {raw['address']}"
         applicability = "UNRESOLVED"
         if key in ("IMPORTER", "COUNTRY_OF_ORIGIN"):
             applicability = {"YES": "APPLICABLE", "NO": "NOT_APPLICABLE", "UNKNOWN": "UNRESOLVED"}[data["imported"]]

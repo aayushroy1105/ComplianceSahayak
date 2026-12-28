@@ -583,6 +583,25 @@ async def test_one_unreadable_photo_keeps_the_others_and_is_named(
 
 
 @pytest.mark.asyncio
+async def test_manufacturer_address_reaches_the_review_view_but_not_the_list_name(
+    client: AsyncClient, setup_test_users, sample_inspection_with_image, mock_ai_client
+):
+    from app.schemas.ai_result import AIDeclaration
+
+    path = f"{settings.API_V1_STR}/inspections/{sample_inspection_with_image}"
+    headers = session_headers(setup_test_users["officer_token"])
+    response = mock_ai_client._generate_mock_response("test").model_copy(update={"evidence": [], "declarations": [
+        AIDeclaration(field_name="MANUFACTURER", raw_value="Nimbus Orchard Pvt. Ltd.", confidence=0.9,
+                      extraction_status="FOUND", address="Plot 7, Testpur - 560001")]})
+    with patch.object(mock_ai_client, "analyze", return_value=response):
+        assert (await client.post(f"{path}/extract", headers=headers)).status_code == 200
+    view = (await client.get(f"{path}/workflow", headers=headers)).json()
+    assert view["fields"]["MANUFACTURER"]["value"] == "Nimbus Orchard Pvt. Ltd., Plot 7, Testpur - 560001"
+    listed = (await client.get(f"{settings.API_V1_STR}/inspections", headers=headers)).json()["items"]
+    assert [row["manufacturer_name"] for row in listed] == ["Nimbus Orchard Pvt. Ltd."]
+
+
+@pytest.mark.asyncio
 async def test_multi_image_provenance_propagation_and_serialization(
     client: AsyncClient, setup_test_users, db: AsyncSession, mock_ai_client
 ):
