@@ -122,6 +122,8 @@ async def process_inspection_analysis(
     extracted = _snapshot(ai_response)
     extracted["evidence_revision"] = evidence_revision
     extracted["image_ids"] = image_ids
+    if "failed_photos" in details:  # An assessment must know that a photo was not read.
+        extracted["failed_photos"] = details["failed_photos"]
     if extracted == data["ocr"]:
         await _record_attempt(db, inspection, actor_user_id, evidence_revision, attempt_status,
                               {**details, "reused_revision": previous.number})

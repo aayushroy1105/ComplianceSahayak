@@ -51,12 +51,18 @@ const primary = button + ' portal-button-primary';
 const outcomes = ['COMPLIANT', 'NON_COMPLIANT', 'INCONCLUSIVE'];
 const disclosure = 'cursor-pointer rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600';
 const readable = (value: string) => value.replaceAll('_', ' ').toLowerCase();
-const rulesetLabel = (version: string) => version.replace(/^(PCR provisional review) v\d+ [a-f0-9]{16}$/, '$1');
+const rulesetLabel = (version: string) => version.replace(/^(PCR (?:provisional|PROVISIONAL Gazette) review) v\d+ [a-f0-9]{12,16}$/, '$1');
 const outcomeLabel = (value: string) => value.replaceAll('_', '-');
 const outcomeTone: Record<string, string> = {
   COMPLIANT: 'bg-emerald-100 text-emerald-900',
   NON_COMPLIANT: 'bg-rose-100 text-rose-900',
   INCONCLUSIVE: 'bg-amber-100 text-amber-900',
+};
+// Rule status under the provisional ruleset. None of these says whether a rule is met.
+const photoStatus: Record<string, string> = {
+  DETECTED: 'Detected',
+  NOT_DETECTED_IN_PHOTOS: 'Not detected in these photos',
+  OFFICER_MUST_VERIFY: 'Officer must verify',
 };
 type ReasonOption = [code: string, label: string, guidance: string];
 const otherReason: ReasonOption = ['OTHER', 'Other', 'Explain what supports your decision and why the listed reasons do not fit.'];
@@ -356,6 +362,8 @@ export default function DeclarationReview({id, onLocked, onUpdated}: {id:string;
           </details>
         </> : <p className="text-slate-600">Coverage counts were not recorded for this assessment.</p>}
       </div>}
+      {current?.result.legal_version?.includes('PROVISIONAL') && <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-950">
+        Provisional ruleset, not legally approved. It shows what was read from the photos and makes no finding about compliance.</p>}
       {current && current.result.findings.length > 0 && <>
         <h3 className="text-sm font-semibold">Assessment findings</h3>
         <ul className="divide-y divide-slate-200 rounded-lg border border-slate-200">
@@ -363,12 +371,13 @@ export default function DeclarationReview({id, onLocked, onUpdated}: {id:string;
             className="grid gap-x-3 gap-y-1 px-3 py-2 text-sm [overflow-wrap:anywhere] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,2fr)]">
             <strong>{view.catalogue[finding.field ?? ''] ?? finding.field ?? 'Legal provision'}</strong>
             <div className="flex flex-wrap content-start items-start gap-1">
-              {finding.requirement_outcome && <span className={`rounded px-1.5 py-0.5 text-xs font-medium capitalize ${
+              {photoStatus[finding.finding ?? ''] && <span className={`rounded px-1.5 py-0.5 text-xs font-medium ${finding.finding === 'DETECTED' ? 'bg-slate-100 text-slate-800' : 'bg-amber-100 text-amber-900'}`}>{photoStatus[finding.finding ?? '']}</span>}
+              {!photoStatus[finding.finding ?? ''] && finding.requirement_outcome && <span className={`rounded px-1.5 py-0.5 text-xs font-medium capitalize ${
                 finding.requirement_outcome === 'PASS' ? outcomeTone.COMPLIANT :
                 finding.requirement_outcome === 'FAIL' ? outcomeTone.NON_COMPLIANT :
                 finding.requirement_outcome === 'INCONCLUSIVE' ? outcomeTone.INCONCLUSIVE : 'bg-slate-100 text-slate-800'
               }`}>{readable(finding.requirement_outcome)}</span>}
-              {finding.finding && <span className={`rounded px-1.5 py-0.5 text-xs font-medium capitalize ${/UNRESOLVED|EVIDENCE|REVIEW/.test(finding.finding) ? 'bg-amber-100 text-amber-900' : 'bg-slate-100 text-slate-800'}`}>{readable(finding.finding)}</span>}
+              {!photoStatus[finding.finding ?? ''] && finding.finding && <span className={`rounded px-1.5 py-0.5 text-xs font-medium capitalize ${/UNRESOLVED|EVIDENCE|REVIEW/.test(finding.finding) ? 'bg-amber-100 text-amber-900' : 'bg-slate-100 text-slate-800'}`}>{readable(finding.finding)}</span>}
               {finding.applicability && finding.finding !== 'APPLICABILITY_' + finding.applicability && <span className="text-xs text-slate-700">Applicability: {readable(finding.applicability)}</span>}
             </div>
             <div className="space-y-1 text-slate-700">

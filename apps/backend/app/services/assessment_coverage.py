@@ -30,7 +30,7 @@ def summarize(outcomes: list[RequirementOutcome], *, approved_scope_complete: bo
 
 _REVIEW_GAPS = {
     "APPLICABILITY_UNRESOLVED", "MISSING_EVIDENCE", "INSUFFICIENT_EVIDENCE",
-    "UNCERTAIN_EVIDENCE",
+    "UNCERTAIN_EVIDENCE", "NOT_DETECTED_IN_PHOTOS", "OFFICER_MUST_VERIFY",
 }
 
 

@@ -7,15 +7,45 @@ from zoneinfo import ZoneInfo
 
 from app.services.assessment_coverage import evidence_review_coverage
 
-def load_catalogue(filename, generation):
+def load_catalogue(filename, generation, label="PCR Gazette review"):
     content = (Path(__file__).resolve().parents[1] / "legal" / filename).read_bytes()
     digest = sha256(content).hexdigest()
-    return f"PCR Gazette review v{generation} {digest[:12]}", digest, json.loads(content)
+    return f"{label} v{generation} {digest[:12]}", digest, json.loads(content)
 
 
-VERSION, CATALOGUE_SHA256, CATALOGUE = load_catalogue("gazette_review.json", 3)
+VERSION, CATALOGUE_SHA256, CATALOGUE = load_catalogue("gazette_review_v4.json", 4, "PCR PROVISIONAL Gazette review")
+CATALOGUES = {VERSION: (CATALOGUE_SHA256, CATALOGUE)}
+# Earlier catalogues stay loadable so that stored assessments keep their meaning.
+V3_VERSION, v3_digest, v3_catalogue = load_catalogue("gazette_review.json", 3)
 PREVIOUS_VERSION, previous_digest, previous_catalogue = load_catalogue("gazette_review_v2.json", 2)
-CATALOGUES = {VERSION: (CATALOGUE_SHA256, CATALOGUE), PREVIOUS_VERSION: (previous_digest, previous_catalogue)}
+CATALOGUES.update({V3_VERSION: (v3_digest, v3_catalogue), PREVIOUS_VERSION: (previous_digest, previous_catalogue)})
+
+PHOTO_STATUS_NOTES = {
+    "DETECTED": "A value was read from the photos. Its wording, format and correctness are not checked.",
+    "NOT_DETECTED_IN_PHOTOS": "Not detected in these photos. This is not a finding of a violation: "
+                              "check the package.",
+    "OFFICER_MUST_VERIFY": "The officer must verify this on the package.",
+}
+
+
+def photo_status(provision, observed, ocr):
+    """What the photos show for one rule. It never says whether the rule is met."""
+    if any(entry["value"] and entry["source"] == "OCR" and not entry["uncertain"] for entry in observed.values()):
+        return "DETECTED", PHOTO_STATUS_NOTES["DETECTED"]
+    reason = None
+    if not observed:
+        reason = "This rule cannot be read from extracted values."
+    elif "declarations" not in ocr:
+        reason = "No current reading of the photos is available."
+    elif any(entry["value"] for entry in observed.values()):
+        reason = "The value is uncertain or was entered by an officer."
+    elif ocr.get("failed_photos"):
+        reason = "At least one photo could not be read."
+    elif provision.get("conditional"):
+        reason = provision["conditional"]
+    if reason:
+        return "OFFICER_MUST_VERIFY", f"{PHOTO_STATUS_NOTES['OFFICER_MUST_VERIFY']} {reason}"
+    return "NOT_DETECTED_IN_PHOTOS", PHOTO_STATUS_NOTES["NOT_DETECTED_IN_PHOTOS"]
 
 
 def review(data, inspection_date, fields, *, version=VERSION):
@@ -46,6 +76,7 @@ def review(data, inspection_date, fields, *, version=VERSION):
         "cosmetic": ("REVIEW_REQUIRED", "Inspect the principal display panel and confirm product origin and category.")
         if category == "COSMETIC" else ("UNRESOLVED", "Cosmetics and toiletries scope is unverified."),
         "warranty": ("UNRESOLVED", "Verify warranty servicing and that the part or accessory is not sold to end customers."),
+        "scope-check": ("UNRESOLVED", "Check whether this scope condition or exemption applies to this package."),
         "grouped-package": ("UNRESOLVED", "Confirm the package composition and applicable Rule 2 definition before using the unit sale price exception."),
         "garment": ("UNRESOLVED", "Confirm garment or hosiery, finished product, and loose or open point-of-sale conditions."),
         "ecommerce": ("REVIEW_REQUIRED", "Inspect the online listing and confirm that the product is imported.")
@@ -96,6 +127,10 @@ def review(data, inspection_date, fields, *, version=VERSION):
         })
         if conditions := provision.get("review_conditions"):
             findings[-1]["description"] = f"{reasoning} {conditions}"
+        if version == VERSION:
+            status, note = photo_status(provision, observed, ocr)
+            findings[-1]["finding"] = status
+            findings[-1]["description"] = f"{note} {findings[-1]['description']}"
     assessment_coverage = evidence_review_coverage(findings)
     return {
         "status": assessment_coverage["status"],

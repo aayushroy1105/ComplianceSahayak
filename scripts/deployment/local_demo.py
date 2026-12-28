@@ -175,7 +175,7 @@ class Demo:
             self.stop_postgres()
 
     def select_provisional_ruleset(self):
-        self.python(BACKEND, "-m", "app.services.legal_ruleset", "--activate", "--provisional-review",
+        self.python(BACKEND, "-m", "app.services.legal_ruleset", "--activate", "--gazette-review",
                     env={**self.env, "PYTHONPATH": str(BACKEND)})
 
     def identity(self, pid):
