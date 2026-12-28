@@ -58,6 +58,9 @@ def test_a_model_date_is_only_ever_a_suggestion():
     found, accepted = merge(missing("EXPIRY_DATE"), [block("EXP 09/31", 10, 10)], {"expiry_date": "09/31"})
     assert accepted == 0 and found["EXPIRY_DATE"].raw_value is None
     assert found["EXPIRY_DATE"].suggested_value == "09/31"
+    known = Declaration(field_name="EXPIRY_DATE", raw_value="09/31", confidence=0.9, extraction_status="FOUND")
+    found, _ = merge([known], [block("EXP 09/31", 10, 10)], {"expiry_date": "EXP. 09/31"})
+    assert found["EXPIRY_DATE"].suggested_value is None
 
 
 def test_the_title_that_names_the_commodity_stays():

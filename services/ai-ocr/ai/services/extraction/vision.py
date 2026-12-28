@@ -221,7 +221,9 @@ def apply_proposals(declarations: List[Declaration], blocks: List[dict],
         suggestions = loose.get(field)
         if suggestions:
             best = max(suggestions, key=suggestions.count)
-            if _words(best) != _words(current):
+            # A date that only repeats the detected one with its label adds nothing.
+            repeats = field in _SUGGEST_ONLY and _words(current) and _words(current) <= _words(best)
+            if _words(best) != _words(current) and not repeats:
                 declaration = declaration.model_copy(update={"suggested_value": best})
         results.append(declaration)
     return results, accepted
