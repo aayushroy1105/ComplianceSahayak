@@ -12,10 +12,7 @@ logger = logging.getLogger(__name__)
 
 from app.models.inspection import Inspection
 from app.models.declaration import Declaration
-from app.models.violation import Violation
 from app.models.evidence import Evidence
-from app.models.legal_reference import LegalReference
-from app.models.corrective_action import CorrectiveAction
 from app.models.audit_log import AuditLog
 from app.models.user import User
 from app.models.workflow import ExtractionAttempt
@@ -373,16 +370,11 @@ async def _cleanup_previous_analysis(db: AsyncSession, inspection_id: UUID):
     # Declarations
     await db.execute(delete(Declaration).where(Declaration.inspection_id == inspection_id,
                                                Declaration.field_name != "PACKER"))
-    # Violations & Evidence mapping
-    v_res = await db.execute(select(Violation).where(Violation.inspection_id == inspection_id))
-    violations = v_res.scalars().all()
-    for v in violations:
-        await db.execute(delete(CorrectiveAction).where(CorrectiveAction.violation_id == v.id))
-        
-    await db.execute(delete(Violation).where(Violation.inspection_id == inspection_id))
+    # Findings, corrective actions and legal references recorded earlier are history, with their
+    # evidence. A new extraction replaces only its own output.
     await db.execute(delete(Evidence).where(Evidence.inspection_id == inspection_id,
+                                            Evidence.violation_id.is_(None),
                                             Evidence.declaration_reference.is_distinct_from("PACKER")))
-    await db.execute(delete(LegalReference).where(LegalReference.inspection_id == inspection_id))
     
     from app.models.ocr_result import OCRResult
     await db.execute(delete(OCRResult).where(OCRResult.inspection_id == inspection_id))

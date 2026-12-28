@@ -108,6 +108,34 @@ async def test_extraction_persists_ocr_and_ignores_premature_findings(client: As
         assert len(evidence) > 0
 
 @pytest.mark.asyncio
+async def test_extraction_keeps_earlier_findings_and_their_evidence(
+    client: AsyncClient, setup_test_users, sample_inspection_with_image, db: AsyncSession, mock_ai_client
+):
+    from app.models.legal_reference import LegalReference
+
+    ident = uuid.UUID(sample_inspection_with_image)
+    violation = Violation(inspection_id=ident, violation_code="OLD", rule_id="LM-1", description="Earlier finding")
+    db.add(violation)
+    await db.flush()
+    db.add_all([
+        CorrectiveAction(inspection_id=ident, violation_id=violation.id, violation_reference="OLD", action_text="Fix",
+                         status="GENERATED"),
+        LegalReference(inspection_id=ident, violation_id=violation.id, rule_id="LM-1"),
+        Evidence(inspection_id=ident, violation_id=violation.id, evidence_id_ai="OLD", evidence_type="OCR_TEXT"),
+    ])
+    await db.commit()
+    for _ in range(2):
+        response = await client.post(f"{settings.API_V1_STR}/inspections/{sample_inspection_with_image}/extract",
+                                     headers=session_headers(setup_test_users["officer_token"]))
+        assert response.status_code == 200
+    for model in (Violation, CorrectiveAction, LegalReference):
+        assert len((await db.scalars(select(model).where(model.inspection_id == ident))).all()) == 1
+    kept = (await db.scalars(select(Evidence).where(Evidence.inspection_id == ident,
+                                                    Evidence.violation_id == violation.id))).all()
+    assert len(kept) == 1
+
+
+@pytest.mark.asyncio
 async def test_analyze_ai_error(client: AsyncClient, setup_test_users, sample_inspection_with_image, mock_ai_client, db: AsyncSession):
     token = setup_test_users["officer_token"]
     
