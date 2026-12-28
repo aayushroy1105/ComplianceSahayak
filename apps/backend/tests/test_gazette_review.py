@@ -105,6 +105,10 @@ def test_each_rule_reports_detected_not_detected_or_officer_verify():
     assert found["retail-quantity"]["finding"] == "NOT_DETECTED_IN_PHOTOS"
     assert "not a finding of a violation" in found["retail-quantity"]["description"]
     assert found["retail-perishable-date"]["finding"] == "OFFICER_MUST_VERIFY"  # conditional rule
+    # A category the photos cannot confirm is never reported as detected or missing.
+    assert found["electronics-name"]["finding"] == "OFFICER_MUST_VERIFY"
+    ordered = [f["group"] for f in found.values()]
+    assert ordered == sorted(ordered) and all(f["title"] for f in found.values())
 
     data["ocr"]["failed_photos"] = [{"number": 2, "reason": "OCR_FAILURE"}]
     data["overrides"] = {"CONSUMER_CARE": "1800 000 0000"}

@@ -15,7 +15,8 @@
   "verification": "gazette_text_checked",
   "supersedes": null,
   "publication_date": "2023-06-23",
-  "assessment_logic": "evidence_review_only"
+  "assessment_logic": "evidence_review_only",
+  "title": "Electronic products: name and address"
  },
  {
   "id": "electronics-name",
@@ -33,7 +34,8 @@
   "verification": "gazette_text_checked",
   "supersedes": null,
   "publication_date": "2023-06-23",
-  "assessment_logic": "evidence_review_only"
+  "assessment_logic": "evidence_review_only",
+  "title": "Electronic products: generic name"
  },
  {
   "id": "electronics-contact",
@@ -51,7 +53,8 @@
   "verification": "gazette_text_checked",
   "supersedes": null,
   "publication_date": "2023-06-23",
-  "assessment_logic": "evidence_review_only"
+  "assessment_logic": "evidence_review_only",
+  "title": "Electronic products: complaint contact"
  },
  {
   "id": "import-stage",
@@ -70,7 +73,8 @@
   "supersedes": null,
   "publication_date": "2026-06-01",
   "assessment_logic": "evidence_review_only",
-  "review_conditions": "The Gazette issue is dated 29 May 2026; its electronic publication date is 1 June 2026. The rules take effect on publication."
+  "review_conditions": "The Gazette issue is dated 29 May 2026; its electronic publication date is 1 June 2026. The rules take effect on publication.",
+  "title": "Imported goods: labelling stage"
  },
  {
   "id": "cosmetic-mark",
@@ -88,7 +92,8 @@
   "verification": "gazette_text_checked",
   "supersedes": null,
   "publication_date": "2026-09-21",
-  "assessment_logic": "evidence_review_only"
+  "assessment_logic": "evidence_review_only",
+  "title": "Cosmetics and toiletries: veg or non-veg mark"
  },
  {
   "id": "garment-scope",
@@ -106,7 +111,8 @@
   "verification": "gazette_text_checked",
   "supersedes": null,
   "publication_date": "2022-08-22",
-  "assessment_logic": "evidence_review_only"
+  "assessment_logic": "evidence_review_only",
+  "title": "Loose garments and hosiery"
  },
  {
   "id": "ecommerce-filter-initial",
@@ -124,7 +130,8 @@
   "verification": "gazette_text_checked",
   "supersedes": null,
   "publication_date": "2026-02-13",
-  "assessment_logic": "evidence_review_only"
+  "assessment_logic": "evidence_review_only",
+  "title": "Online listings: origin filter"
  },
  {
   "id": "ecommerce-filter-substituted",
@@ -142,7 +149,8 @@
   "verification": "gazette_text_checked",
   "supersedes": "ecommerce-filter-initial",
   "publication_date": "2026-04-27",
-  "assessment_logic": "evidence_review_only"
+  "assessment_logic": "evidence_review_only",
+  "title": "Online listings: origin filter"
  },
  {
   "id": "warranty-spares",
@@ -160,7 +168,8 @@
   "requirement": "Provided also that nothing contained in this clause shall apply to spare parts and accessories used for the purpose of servicing with a warranty and not sold to end customers:",
   "verification": "gazette_page_visually_checked",
   "supersedes": null,
-  "assessment_logic": "evidence_review_only"
+  "assessment_logic": "evidence_review_only",
+  "title": "Warranty spare parts"
  },
  {
   "id": "electronics-manufacture-date",
@@ -178,7 +187,8 @@
   "requirement": "Provided also that for electronic products, spare parts and accessories, the declaration of month and year of manufacture shall be specified anywhere on the retail package in a visible and clearly legible manner.",
   "verification": "gazette_page_visually_checked",
   "supersedes": null,
-  "assessment_logic": "evidence_review_only"
+  "assessment_logic": "evidence_review_only",
+  "title": "Electronic products: date of manufacture"
  },
  {
   "id": "grouped-package-unit-price",
@@ -196,7 +206,8 @@
   "requirement": "Provided also that declaration of unit sale price is not required for a combination package or a group package or a multi-piece package, under these rules or under any other law for the time being in force.",
   "verification": "gazette_page_visually_checked",
   "supersedes": null,
-  "assessment_logic": "evidence_review_only"
+  "assessment_logic": "evidence_review_only",
+  "title": "Combination and multi-piece packs: unit price"
  },
  {
   "id": "retail-party",
@@ -217,7 +228,8 @@
   "context": "retail",
   "field": "MANUFACTURER",
   "supersedes": null,
-  "review_conditions": "Reconcile explanations, commodity exceptions and electronic-product QR amendments. For packages of food articles, Rule 6(1)(a) Explanation III (G.S.R. 629(E)) applies the Food Safety and Standards Act, 2006 instead. Confirm whether the commodity is food."
+  "review_conditions": "Reconcile explanations, commodity exceptions and electronic-product QR amendments. For packages of food articles, Rule 6(1)(a) Explanation III (G.S.R. 629(E)) applies the Food Safety and Standards Act, 2006 instead. Confirm whether the commodity is food.",
+  "title": "Manufacturer name and address"
  },
  {
   "id": "retail-product-name",
@@ -238,7 +250,8 @@
   "context": "retail",
   "field": "PRODUCT_NAME",
   "supersedes": null,
-  "review_conditions": "Review the electronic-product QR alternative."
+  "review_conditions": "Review the electronic-product QR alternative.",
+  "title": "Common or generic name"
  },
  {
   "id": "retail-quantity",
@@ -259,7 +272,8 @@
   "context": "retail",
   "field": "NET_QUANTITY",
   "supersedes": null,
-  "review_conditions": "Determine the correct unit/category and any commodity-specific measurement procedure."
+  "review_conditions": "Determine the correct unit/category and any commodity-specific measurement procedure.",
+  "title": "Net quantity"
  },
  {
   "id": "original-retail-date",
@@ -280,7 +294,8 @@
   "context": "retail",
   "field": "MANUFACTURING_DATE",
   "supersedes": null,
-  "review_conditions": "Reconcile subsequent amendments and food, seeds and cosmetics interactions. This text alone does not require expiry. For packages of food articles the proviso to Rule 6(1)(d) applies the food safety law. Confirm whether the commodity is food."
+  "review_conditions": "Reconcile subsequent amendments and food, seeds and cosmetics interactions. This text alone does not require expiry. For packages of food articles the proviso to Rule 6(1)(d) applies the food safety law. Confirm whether the commodity is food.",
+  "title": "Month and year of manufacture, packing or import"
  },
  {
   "id": "retail-price",
@@ -301,7 +316,8 @@
   "context": "retail",
   "field": "MRP",
   "supersedes": null,
-  "review_conditions": "Reconcile state excise provisions, original exemptions, and later price-related amendments."
+  "review_conditions": "Reconcile state excise provisions, original exemptions, and later price-related amendments.",
+  "title": "Retail sale price (MRP)"
  },
  {
   "id": "retail-importer",
@@ -320,7 +336,8 @@
   "verification": "gazette_page_visually_checked",
   "supersedes": null,
   "assessment_logic": "evidence_review_only",
-  "review_conditions": "Verify import status, party role, retail scope, food-law interaction and electronic-product QR alternatives. For packages of food articles, Rule 6(1)(a) Explanation III (G.S.R. 629(E)) applies the Food Safety and Standards Act, 2006 instead. Confirm whether the commodity is food."
+  "review_conditions": "Verify import status, party role, retail scope, food-law interaction and electronic-product QR alternatives. For packages of food articles, Rule 6(1)(a) Explanation III (G.S.R. 629(E)) applies the Food Safety and Standards Act, 2006 instead. Confirm whether the commodity is food.",
+  "title": "Importer name and address"
  },
  {
   "id": "retail-origin",
@@ -339,7 +356,8 @@
   "verification": "gazette_page_visually_checked",
   "supersedes": null,
   "assessment_logic": "evidence_review_only",
-  "review_conditions": "A manufacturer address alone does not establish origin. Verify the printed declaration and retail applicability."
+  "review_conditions": "A manufacturer address alone does not establish origin. Verify the printed declaration and retail applicability.",
+  "title": "Country of origin (imported goods)"
  },
  {
   "id": "retail-perishable-date",
@@ -359,7 +377,8 @@
   "supersedes": null,
   "assessment_logic": "evidence_review_only",
   "review_conditions": "Confirm whether the commodity may become unfit and whether a separate law provides the requirement. Best before, use by, and expiry must be interpreted from the label and governing law.",
-  "conditional": "It applies only to a commodity that can become unfit for human consumption."
+  "conditional": "It applies only to a commodity that can become unfit for human consumption.",
+  "title": "Best before or use by date"
  },
  {
   "id": "retail-contact",
@@ -378,7 +397,8 @@
   "verification": "gazette_page_visually_checked",
   "supersedes": null,
   "assessment_logic": "evidence_review_only",
-  "review_conditions": "Confirm the current clause, electronic-product proviso and that this is a complaints contact rather than a manufacturer phone number."
+  "review_conditions": "Confirm the current clause, electronic-product proviso and that this is a complaints contact rather than a manufacturer phone number.",
+  "title": "Consumer complaint contact"
  },
  {
   "id": "retail-manufacture-amendment",
@@ -397,7 +417,8 @@
   "verification": "gazette_page_visually_checked",
   "supersedes": "original-retail-date",
   "assessment_logic": "evidence_review_only",
-  "review_conditions": "Review commencement extensions, commodity provisos and the electronics/warranty amendments from 1 April 2024. For packages of food articles the proviso to Rule 6(1)(d) applies the food safety law. Confirm whether the commodity is food."
+  "review_conditions": "Review commencement extensions, commodity provisos and the electronics/warranty amendments from 1 April 2024. For packages of food articles the proviso to Rule 6(1)(d) applies the food safety law. Confirm whether the commodity is food.",
+  "title": "Month and year of manufacture"
  },
  {
   "id": "scope-chapter-ii",
@@ -417,7 +438,8 @@
   "status": "PROVISIONAL",
   "supersedes": null,
   "assessment_logic": "evidence_review_only",
-  "review_conditions": "If any of these applies, the retail declarations in this list may not apply."
+  "review_conditions": "If any of these applies, the retail declarations in this list may not apply.",
+  "title": "Scope: large, industrial and institutional packs"
  },
  {
   "id": "small-package-exemption",
@@ -437,7 +459,8 @@
   "status": "PROVISIONAL",
   "supersedes": null,
   "assessment_logic": "evidence_review_only",
-  "review_conditions": "The proviso about 10 g to 20 g packages was omitted from 1 July 2012 (G.S.R. 784(E)). A later proviso excludes pan masala. Ask a lawyer before relying on this exemption."
+  "review_conditions": "The proviso about 10 g to 20 g packages was omitted from 1 July 2012 (G.S.R. 784(E)). A later proviso excludes pan masala. Ask a lawyer before relying on this exemption.",
+  "title": "Exemption: 10 g or 10 ml and less"
  },
  {
   "id": "pan-masala-no-exemption",
@@ -457,7 +480,8 @@
   "status": "PROVISIONAL",
   "supersedes": null,
   "assessment_logic": "evidence_review_only",
-  "review_conditions": "Relevant only to pan masala: the small-package exemption does not apply to it."
+  "review_conditions": "Relevant only to pan masala: the small-package exemption does not apply to it.",
+  "title": "Pan masala: no small-pack exemption"
  },
  {
   "id": "medical-devices",
@@ -477,7 +501,8 @@
   "status": "PROVISIONAL",
   "supersedes": null,
   "assessment_logic": "evidence_review_only",
-  "review_conditions": "Relevant only to medical devices."
+  "review_conditions": "Relevant only to medical devices.",
+  "title": "Medical devices follow their own rules"
  },
  {
   "id": "unit-sale-price",
@@ -497,6 +522,7 @@
   "status": "PROVISIONAL",
   "supersedes": null,
   "assessment_logic": "evidence_review_only",
-  "review_conditions": "The unit sale price is not extracted by this system. G.S.R. 226(E) first named 1 October 2022; later notifications moved its commencement to 1 January 2024. Not required where the retail sale price equals the unit sale price."
+  "review_conditions": "The unit sale price is not extracted by this system. G.S.R. 226(E) first named 1 October 2022; later notifications moved its commencement to 1 January 2024. Not required where the retail sale price equals the unit sale price.",
+  "title": "Unit sale price"
  }
 ]

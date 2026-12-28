@@ -20,6 +20,9 @@ V3_VERSION, v3_digest, v3_catalogue = load_catalogue("gazette_review.json", 3)
 PREVIOUS_VERSION, previous_digest, previous_catalogue = load_catalogue("gazette_review_v2.json", 2)
 CATALOGUES.update({V3_VERSION: (v3_digest, v3_catalogue), PREVIOUS_VERSION: (previous_digest, previous_catalogue)})
 
+# Rules that apply to retail packages generally; the others depend on a category the photos cannot confirm.
+GENERAL_CONTEXTS = ("retail", "imported-retail")
+
 PHOTO_STATUS_NOTES = {
     "DETECTED": "A value was read from the photos. Its wording, format and correctness are not checked.",
     "NOT_DETECTED_IN_PHOTOS": "Not detected in these photos. This is not a finding of a violation: "
@@ -28,8 +31,11 @@ PHOTO_STATUS_NOTES = {
 }
 
 
-def photo_status(provision, observed, ocr):
+def photo_status(provision, observed, ocr, applicability):
     """What the photos show for one rule. It never says whether the rule is met."""
+    if applicability == "UNRESOLVED" and provision["context"] not in GENERAL_CONTEXTS:
+        return "OFFICER_MUST_VERIFY", (f"{PHOTO_STATUS_NOTES['OFFICER_MUST_VERIFY']} "
+                                       "First check whether this rule applies to the product.")
     if any(entry["value"] and entry["source"] == "OCR" and not entry["uncertain"] for entry in observed.values()):
         return "DETECTED", PHOTO_STATUS_NOTES["DETECTED"]
     reason = None
@@ -128,9 +134,13 @@ def review(data, inspection_date, fields, *, version=VERSION):
         if conditions := provision.get("review_conditions"):
             findings[-1]["description"] = f"{reasoning} {conditions}"
         if version == VERSION:
-            status, note = photo_status(provision, observed, ocr)
+            status, note = photo_status(provision, observed, ocr, applicability)
+            findings[-1]["title"] = provision["title"]
+            findings[-1]["group"] = (0 if provision["context"] in GENERAL_CONTEXTS
+                                     else 1 if provision["context"] == "scope-check" else 2)
             findings[-1]["finding"] = status
             findings[-1]["description"] = f"{note} {findings[-1]['description']}"
+    findings.sort(key=lambda finding: finding.get("group", 0))  # general retail rules first
     assessment_coverage = evidence_review_coverage(findings)
     return {
         "status": assessment_coverage["status"],
