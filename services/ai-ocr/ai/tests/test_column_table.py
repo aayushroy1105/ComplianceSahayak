@@ -21,6 +21,13 @@ def test_values_shifted_up_and_read_twice():
     assert read(*labels, *values, *values) == {"MANUFACTURING_DATE": "03/05/31", "EXPIRY_DATE": "02/05/32"}
 
 
+def test_a_value_outside_the_value_column_is_not_part_of_the_table():
+    labels = [block("Net Weight:", 100, 70, 200, 60), block("MFD.:", 100, 200, 100, 60),
+              block("MRP ():", 100, 270, 100, 60)]
+    values = [block("250g", 420, 74), block("01/07/31", 300, 185), block("85.00", 298, 220)]
+    assert read(*labels, *values) == {"MANUFACTURING_DATE": "01/07/31", "MRP": "85.00"}
+
+
 def test_nothing_is_returned_when_unsure():
     # One label only, a tie between two shifts, and an expiry earlier than manufacture.
     assert read(block("MRP", 100, 100), block("72.00", 300, 100)) == {}

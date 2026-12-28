@@ -86,9 +86,9 @@ def _assign(labels: List[Cell], values: List[Cell], shift: float, height: float)
             chosen[label.field] = (label, value)
             used.add(value.index)
     for side in (0, 1):  # labels share a left edge, and so do values
-        if chosen:
-            edge = median(pair[side].x1 for pair in chosen.values())
-            chosen = {f: pair for f, pair in chosen.items() if abs(pair[side].x1 - edge) <= 1.5 * height}
+        columns = [{f: pair for f, pair in chosen.items() if 0 <= pair[side].x1 - first[side].x1 <= 1.5 * height}
+                   for first in chosen.values()]
+        chosen = max(columns, key=len, default={})
     return chosen
 
 
