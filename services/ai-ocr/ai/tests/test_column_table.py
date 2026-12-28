@@ -1,0 +1,36 @@
+from services.extraction.column_table import read_table
+
+
+def block(text, x, y, width=120, height=30):
+    return {"text": text, "bbox": [x, y, x + width, y + height], "confidence": 0.95}
+
+
+def read(*blocks):
+    return {field: pair[1].text for field, pair in read_table(list(blocks)).items()}
+
+
+def test_values_shifted_down_by_a_row_keep_their_own_labels():
+    labels = [block("Mfg. Date/", 100, 100), block("Use Before:", 100, 130), block("M.R.P..", 100, 160)]
+    values = [block(text, 300, y) for text, y in (("04/2031", 162), ("04/2034", 192), ("72.00", 222), ("1.20", 252))]
+    assert read(*labels, *values) == {"MANUFACTURING_DATE": "04/2031", "EXPIRY_DATE": "04/2034", "MRP": "72.00"}
+
+
+def test_values_shifted_up_and_read_twice():
+    labels = [block("DATE OF PACKAGING:", 40, 400, 300, 60), block("DATE OF EXPIRY:", 40, 490, 300, 60)]
+    values = [block("03/05/31", 500, 260, 160, 60), block("02/05/32", 500, 340, 160, 60)]
+    assert read(*labels, *values, *values) == {"MANUFACTURING_DATE": "03/05/31", "EXPIRY_DATE": "02/05/32"}
+
+
+def test_nothing_is_returned_when_unsure():
+    # One label only, a tie between two shifts, and an expiry earlier than manufacture.
+    assert read(block("MRP", 100, 100), block("72.00", 300, 100)) == {}
+    assert read(block("Mfg Date", 100, 100), block("Use By", 100, 140),
+                block("01/2031", 300, 60), block("02/2031", 300, 100), block("03/2031", 300, 140)) == {}
+    assert read(block("Mfg Date", 100, 100), block("Use By", 100, 140),
+                block("05/2031", 300, 100), block("05/2030", 300, 140)) == {}
+    # Decimal figures are not dates.
+    assert read(block("Mfg Date", 100, 100), block("Use By", 100, 140),
+                block("2.06", 300, 100), block("5.31", 300, 140)) == {}
+    # Text in a sentence is not a label.
+    assert read(block("see MRP and use by date below", 100, 100), block("Use By", 100, 140),
+                block("05/2031", 300, 140)) == {}

@@ -30,6 +30,7 @@ from services.extraction.parsers.date_parser import (
     joined_stamp_dates,
     parse_date_detailed,
 )
+from services.extraction.column_table import read_table
 from services.extraction.parsers.entity_parser import (
     ENTITY_ALIASES,
     _DOMESTIC_INDIA_RE,
@@ -2406,6 +2407,43 @@ def _apply_usp_mrp_consistency_gate(doc, results: List[Declaration]) -> None:
             return
 
 
+_TABLE_PARSERS = {
+    "MRP": lambda text: parse_mrp_detailed(text, normalize_ocr_text(text)),
+    "NET_QUANTITY": lambda text: parse_quantity_detailed(text, normalize_ocr_text(text)),
+    "MANUFACTURING_DATE": lambda text: parse_date_detailed(text, normalize_ocr_text(text), "MANUFACTURING_DATE"),
+    "EXPIRY_DATE": lambda text: parse_date_detailed(text, normalize_ocr_text(text), "EXPIRY_DATE"),
+}
+
+
+def _apply_column_table(blocks: List[Dict[str, Any]], image_id: str, results: List[Declaration]) -> None:
+    """Prefer values that a label column and a value column on one photo agree on."""
+    images: Dict[str, List[Dict[str, Any]]] = {}
+    for block in blocks:
+        images.setdefault(str(block.get("source_image_id") or image_id), []).append(block)
+    readings: Dict[str, Dict[str, tuple]] = {}
+    for source, image_blocks in images.items():
+        for field, (label, value) in read_table(image_blocks).items():
+            parsed = _TABLE_PARSERS[field](f"{label.text} {value.text}")
+            if parsed.get("status") == "FOUND" and parsed.get("normalized_value") is not None:
+                readings.setdefault(field, {})[str(parsed["normalized_value"])] = (source, image_blocks, label, value, parsed)
+    for position, decl in enumerate(results):
+        found = readings.get(decl.field_name)
+        # Photos that disagree leave the earlier choice in place.
+        if not found or len(found) != 1:
+            continue
+        normalized, (source, image_blocks, label, value, parsed) = next(iter(found.items()))
+        if decl.extraction_status == "FOUND" and str(decl.normalized_value) == normalized:
+            continue
+        box = [value.x1, value.y1, value.x2, value.y2]
+        results[position] = Declaration(
+            field_name=decl.field_name, raw_value=parsed["raw_value"], normalized_value=parsed["normalized_value"],
+            normalized_unit=parsed.get("normalized_unit"),
+            confidence=float(image_blocks[value.index].get("confidence", 0.0)), source_image_id=source,
+            bounding_box=box, value_bounding_box=box, source_text=f"{label.text} {value.text}",
+            extraction_status="FOUND", selection_reason="label_and_value_columns",
+            structured_value=parsed.get("structured_value"))
+
+
 class DeclarationExtractor:
     """Structure-aware declaration extractor with per-image isolation and arbitration."""
 
@@ -3001,5 +3039,6 @@ class DeclarationExtractor:
                 decl.address = extract_postal_address(decl.source_text or "", str(decl.raw_value or ""))
             results.append(decl)
 
+        _apply_column_table(blocks, image_id, results)
         _apply_usp_mrp_consistency_gate(doc, results)
         return results
