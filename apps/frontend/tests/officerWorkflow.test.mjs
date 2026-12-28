@@ -559,7 +559,7 @@ test('two-dossier fixture verifies distribution legends, history layout and map 
         assert.equal(await system.count(), 0);
       } else {
         for (const [region, key, label, zeros] of [[officer, 'COMPLIANT', 'Officer compliant', 3],
-          [system, 'INCONCLUSIVE', 'System inconclusive', 5]]) {
+          [system, 'INCONCLUSIVE', 'System inconclusive', 3]]) {
           await region.getByText(label, { exact: true }).locator('../..').getByText('100.0%').waitFor();
           assert.equal(await region.getByText('0.0%', { exact: true }).count(), zeros);
           const fill = region.locator(`[data-segment="${key}"]`);

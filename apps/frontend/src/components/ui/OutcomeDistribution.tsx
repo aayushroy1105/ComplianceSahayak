@@ -14,7 +14,9 @@ export default function OutcomeDistribution({ counts, system = false, compact = 
   counts: WorkflowCounts; system?: boolean; compact?: boolean;
 }) {
   const title = system ? 'System assessment distribution' : 'Officer decision distribution';
-  const metrics = outcomeDistribution(counts, system);
+  // The system issues no verdict, so these two appear only when an older record holds one.
+  const metrics = outcomeDistribution(counts, system)
+    .filter(({ key, count }) => !system || count > 0 || (key !== 'COMPLIANT' && key !== 'NON_COMPLIANT'));
   return <section aria-label={title} className={compact ? 'space-y-2.5 py-3.5' : 'space-y-3'}>
     <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
       <h2 className={compact && system ? 'text-sm font-semibold text-slate-700' : 'font-semibold text-slate-900'}>{title}</h2>
@@ -25,7 +27,7 @@ export default function OutcomeDistribution({ counts, system = false, compact = 
         <div key={key} data-segment={key} className={colors[key]} style={{ flexGrow: count, flexBasis: 0 }} />,
       )}
     </div>
-    <dl className={compact ? 'flex flex-wrap gap-x-5 gap-y-2' : `grid grid-cols-2 gap-3 ${system ? 'lg:grid-cols-3 xl:grid-cols-6' : 'lg:grid-cols-4'}`}>
+    <dl className={compact ? 'flex flex-wrap gap-x-5 gap-y-2' : 'grid grid-cols-2 gap-3 lg:grid-cols-4'}>
       {metrics.map(({ key, count, percentage }) => <div key={key}
         className={compact ? 'text-xs text-slate-700' : 'portal-card min-w-0 space-y-2 p-3 sm:p-4'}>
         <dt className="flex items-center gap-1.5 text-xs font-semibold text-slate-700">

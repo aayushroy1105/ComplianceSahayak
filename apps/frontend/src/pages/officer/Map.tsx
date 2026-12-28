@@ -145,8 +145,8 @@ export default function MapView() {
           <option value="PENDING">Pending</option>
           <option value="STALE">Reassessment required</option>
           <option value="LEGACY">Legacy assessment</option>
-          <option value="COMPLIANT">Compliant</option>
-          <option value="NON_COMPLIANT">Non-compliant</option>
+          <option value="COMPLIANT">Legacy: compliant</option>
+          <option value="NON_COMPLIANT">Legacy: non-compliant</option>
           <option value="INCONCLUSIVE">Inconclusive</option>
         </select>
       </div>
