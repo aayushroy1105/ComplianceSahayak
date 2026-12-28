@@ -62,14 +62,15 @@
   "source_document": "PCR_3rd_29May2026_1780376045.pdf",
   "source_sha256": "643230e3b84eae6a3dfdd0417873ab9ba5687228cc724b08ac7d61a4b77dbefa",
   "pdf_page": 3,
-  "effective": "2026-05-29",
+  "effective": "2026-06-01",
   "context": "imported",
   "field": null,
   "requirement": "For the removal of doubts, the importers shall be allowed to make mandatory declarations at bonded warehouses of Authorised Economic Operators Tier-2 and Tier-3 certified operators in India: Provided that the retail packages shall have all mandatory declarations specified under these rules before leaving the bonded warehouses of Authorised Economic Operators Tier-2 and Tier-3 certified operators.",
   "verification": "gazette_text_checked",
   "supersedes": null,
-  "publication_date": "2026-05-29",
-  "assessment_logic": "evidence_review_only"
+  "publication_date": "2026-06-01",
+  "assessment_logic": "evidence_review_only",
+  "review_conditions": "The Gazette issue is dated 29 May 2026; its electronic publication date is 1 June 2026. The rules take effect on publication."
  },
  {
   "id": "cosmetic-mark",

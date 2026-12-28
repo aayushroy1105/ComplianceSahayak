@@ -608,6 +608,8 @@ async def test_one_unreadable_photo_keeps_the_others_and_is_named(
     attempt = view["attempts"][0]
     assert attempt["status"] == "PARTIAL"
     assert [(p["number"], p["reason"]) for p in attempt["details"]["failed_photos"]] == [(1, "OCR_FAILURE")]
+    saved = (await client.get(f"{path}/revisions/{view['revision']}", headers=headers)).json()
+    assert saved["snapshot"]["ocr"]["failed_photos"] == attempt["details"]["failed_photos"]
 
 
 @pytest.mark.asyncio
