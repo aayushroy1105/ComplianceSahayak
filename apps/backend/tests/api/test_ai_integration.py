@@ -564,6 +564,25 @@ async def test_analyze_reanalysis_returns_updated_declarations(
 
 
 @pytest.mark.asyncio
+async def test_one_unreadable_photo_keeps_the_others_and_is_named(
+    client: AsyncClient, setup_test_users, sample_inspection_with_image, mock_ai_client
+):
+    path = f"{settings.API_V1_STR}/inspections/{sample_inspection_with_image}"
+    headers = session_headers(setup_test_users["officer_token"])
+    image_id = (await client.get(path, headers=headers)).json()["images"][0]["id"]
+    response = mock_ai_client._generate_mock_response("test").model_copy(update={
+        "extraction_outcome": "PARTIAL", "review_reason": None, "evidence": [],
+        "extraction_diagnostics": {"images": [{"image_id": image_id, "reason": "OCR_FAILURE"}]}})
+    with patch.object(mock_ai_client, "analyze", return_value=response):
+        assert (await client.post(f"{path}/extract", headers=headers)).status_code == 200
+    view = (await client.get(f"{path}/workflow", headers=headers)).json()
+    assert view["fields"]["MRP"]["value"]
+    attempt = view["attempts"][0]
+    assert attempt["status"] == "PARTIAL"
+    assert [(p["number"], p["reason"]) for p in attempt["details"]["failed_photos"]] == [(1, "OCR_FAILURE")]
+
+
+@pytest.mark.asyncio
 async def test_multi_image_provenance_propagation_and_serialization(
     client: AsyncClient, setup_test_users, db: AsyncSession, mock_ai_client
 ):

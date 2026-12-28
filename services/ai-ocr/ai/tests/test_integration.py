@@ -368,3 +368,11 @@ def test_image_quality_poor(mock_assess, mock_extract_text, mock_retrieve, clien
     assert any(d["field_name"] == "MRP" and d["extraction_status"] == "FOUND" for d in data["declarations"])
     assert data["review_reason"] != "LOW_IMAGE_QUALITY"
 
+
+
+@patch("clients.ocr_client.OCRClient.extract_text", new_callable=AsyncMock)
+def test_no_ocr_work_starts_after_the_request_budget(mock_extract_text, client, monkeypatch):
+    monkeypatch.setattr("core.config.settings.AI_REQUEST_BUDGET_S", 0)
+    response = client.post("/ai/extract", data={"scan_id": "TEST-BUDGET"}, files=get_test_files())
+    assert response.json()["extraction_diagnostics"]["images"][0]["reason"] == "TIME_LIMIT"
+    mock_extract_text.assert_not_called()

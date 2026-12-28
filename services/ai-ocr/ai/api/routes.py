@@ -4,6 +4,7 @@ import re
 import json
 import math
 import shutil
+import time
 from fastapi import APIRouter, Depends, Form, UploadFile, File, Request
 from typing import Optional, List, Sequence
 from PIL import Image, ImageEnhance, ImageOps
@@ -339,6 +340,7 @@ async def analyze_package(
     failed_images = []
     resolved_image_ids = _resolve_request_image_ids(len(images), scan_id, metadata, image_ids)
     
+    deadline = time.monotonic() + settings.AI_REQUEST_BUDGET_S
     try:
         # Loop through all provided images
         for img_idx, img in enumerate(images):
@@ -375,6 +377,11 @@ async def analyze_package(
                 orig_w, orig_h = _get_display_oriented_size(target_image_path)
                 proc_w, proc_h = orig_w, orig_h
 
+            if time.monotonic() >= deadline:
+                log_event("ocr_request_budget_exhausted", scan_id=scan_id, image_idx=img_idx)
+                failed_images.append({"image_id": current_image_id, "reason": "TIME_LIMIT"})
+                continue
+
             # B. OCR (Phase 3)
             try:
                 ocr_result = await ocr_client.extract_text(target_image_path, current_image_id)
@@ -393,7 +400,7 @@ async def analyze_package(
                 if not mrp_pattern.search(horizontal_text) or not date_pattern.search(horizontal_text):
                     needs_rotation = True
                     
-                if len(blocks) < 3 or needs_rotation:
+                if (len(blocks) < 3 or needs_rotation) and time.monotonic() < deadline:
                     try:
                         with Image.open(target_image_path) as im:
                             im = ImageOps.exif_transpose(im)
@@ -445,7 +452,7 @@ async def analyze_package(
 
                 # Targeted high-resolution dot-matrix crop recovery (only when date/MRP labels lack reliable values)
                 try:
-                    dm_blocks = await recover_dot_matrix_blocks(
+                    dm_blocks = [] if time.monotonic() >= deadline else await recover_dot_matrix_blocks(
                         ocr_client=ocr_client,
                         target_image_path=target_image_path,
                         existing_blocks=blocks,

@@ -82,7 +82,7 @@ async def test_ocr_client_malformed_json(ocr_client, dummy_image):
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("error", [httpx.ReadTimeout("timeout"), httpx.RemoteProtocolError("worker interrupted")])
+@pytest.mark.parametrize("error", [httpx.ConnectTimeout("timeout"), httpx.RemoteProtocolError("worker interrupted")])
 async def test_ocr_client_recovers_from_transient_error(ocr_client, dummy_image, error):
     result = {"success": True, "text_blocks": [{"text": "MRP 150.00"}]}
     with respx.mock:
@@ -101,3 +101,11 @@ async def test_ocr_client_rejects_partial_success_shape_without_retry(ocr_client
         await ocr_client.extract_text(dummy_image, "TEST-1")
     assert error.value.detail == "Malformed OCR text blocks"
     assert route.call_count == 1
+
+@respx.mock
+@pytest.mark.asyncio
+async def test_ocr_client_does_not_retry_a_read_timeout(ocr_client, dummy_image):
+    route = respx.post("http://localhost:8001/extract").mock(side_effect=httpx.ReadTimeout("slow"))
+    with pytest.raises(AIAPIException) as exc:
+        await ocr_client.extract_text(dummy_image, "TEST-1")
+    assert "timed out" in exc.value.detail and route.call_count == 1

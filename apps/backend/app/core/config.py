@@ -38,7 +38,7 @@ class Settings(BaseSettings):
     # AI Service Configuration
     AI_SERVICE_URL: str = "http://localhost:8002"
     AI_CONNECT_TIMEOUT: float = 5.0
-    AI_READ_TIMEOUT: float = 120.0
+    AI_READ_TIMEOUT: float = 600.0
     MOCK_AI: bool = False
     REMEDIATION_REVIEW_ENABLED: bool = False
     DEMO_DOSSIER_DELETE_ENABLED: bool = False

@@ -15,7 +15,11 @@ class OCRClient:
         self.timeout = settings.OCR_TIMEOUT
 
     async def extract_text(self, image_path: str, scan_id: str) -> dict[str, Any]:
-        """Retry a transient OCR transport failure once without retrying invalid output."""
+        """Retry a transient OCR transport failure once without retrying invalid output.
+
+        A read timeout is not retried: the OCR worker is still busy with the abandoned
+        request, so a second request only queues behind it.
+        """
         log_event("ocr_client_request_start", scan_id=scan_id)
         async with httpx.AsyncClient(timeout=self.timeout) as client:
             for attempt in range(2):
@@ -30,7 +34,11 @@ class OCRClient:
                     response.raise_for_status()
                     break
                 except (httpx.ConnectError, httpx.TimeoutException, TimeoutError, httpx.RemoteProtocolError) as error:
-                    if isinstance(error, (httpx.TimeoutException, TimeoutError)):
+                    if isinstance(error, (httpx.ReadTimeout, httpx.WriteTimeout, TimeoutError)):
+                        log_event("ocr_client_error", reason="timeout", scan_id=scan_id)
+                        raise AIAPIException(category="OCR_FAILURE",
+                                             detail=f"OCR service timed out after {self.timeout}s") from None
+                    if isinstance(error, httpx.TimeoutException):
                         detail = f"OCR service timed out after {self.timeout}s"
                     else:
                         detail = "Failed to connect to OCR service or worker disconnected"

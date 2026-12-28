@@ -94,25 +94,15 @@ async def process_inspection_analysis(
         await _record_attempt(db, inspection, actor_user_id, evidence_revision, "STALE", details)
         await db.commit()
         raise stale
-    useful = ai_response and any(
-        d.extraction_status == "FOUND" and (d.raw_value or d.normalized_value is not None)
-        for d in ai_response.declarations
-    )
-    if (failure or not ai_response.success or ai_response.extraction_outcome == "FAILED"
-            or ai_response.review_reason == "INVALID_IMAGE"
-            or (ai_response.review_reason == "OCR_UNCERTAIN" and not useful)):
+    gate, invalid_provenance = publication_gate(None if failure else ai_response, image_ids)
+    if gate == "FAILED":
         details["reason"] = failure or ai_response.review_reason or "OCR_FAILED"
         await _record_attempt(db, inspection, actor_user_id, evidence_revision, "FAILED", details)
         if inspection.processing_status != "COMPLETED":
             inspection.processing_status = "FAILED"
         await db.commit()
         raise HTTPException(502, "OCR extraction failed. Previous evidence was preserved.")
-    known_images = set(image_ids)
-    supplied_images = {d.source_image_id for d in ai_response.declarations if d.source_image_id}
-    supplied_images.update(e.image_id for e in ai_response.evidence if e.image_id)
-    supplied_images.update(str(b["source_image_id"]) for b in (ai_response.raw_ocr_blocks or []) if b.get("source_image_id"))
-    invalid_provenance = ai_response.extraction_outcome == "SUCCESS" and not supplied_images <= known_images
-    if ai_response.extraction_outcome == "PARTIAL" or not useful or invalid_provenance:
+    if gate == "PARTIAL":
         if invalid_provenance:
             details["reason"] = "UNRECOGNIZED_SOURCE_IMAGE"
         details["proposed_output"] = _snapshot(ai_response)
@@ -120,13 +110,23 @@ async def process_inspection_analysis(
         await db.commit()
         raise HTTPException(422, "OCR extraction incomplete. Previous evidence was preserved.")
 
+    # A photo that could not be read must not discard the others: publish, and name it.
+    attempt_status = "SUCCESS"
+    failed = [item for item in (ai_response.extraction_diagnostics or {}).get("images", [])
+              if item.get("image_id") in image_ids]
+    if failed:
+        attempt_status = "PARTIAL"
+        details["failed_photos"] = [
+            {"number": image_ids.index(item["image_id"]) + 1, "reason": item.get("reason"),
+             "filename": files[image_ids.index(item["image_id"])][1]} for item in failed]
+
     data = workflow.revision_data(previous)
     before = workflow.effective_fields(data)
     extracted = _snapshot(ai_response)
     extracted["evidence_revision"] = evidence_revision
     extracted["image_ids"] = image_ids
     if extracted == data["ocr"]:
-        await _record_attempt(db, inspection, actor_user_id, evidence_revision, "SUCCESS",
+        await _record_attempt(db, inspection, actor_user_id, evidence_revision, attempt_status,
                               {**details, "reused_revision": previous.number})
         await db.commit()
         return await get_inspection(db, current_user, insp_id)
@@ -309,7 +309,7 @@ async def process_inspection_analysis(
         inspection.rule_engine_version = ai_response.model_info.rule_engine_version
         inspection.legal_corpus_version = ai_response.model_info.legal_corpus_version
         
-        await _record_attempt(db, inspection, actor_user_id, evidence_revision, "SUCCESS", details)
+        await _record_attempt(db, inspection, actor_user_id, evidence_revision, attempt_status, details)
         await savepoint.commit()
     except Exception:
         logger.exception("OCR publication failed for inspection %s", insp_id)
@@ -334,6 +334,21 @@ def _read_images(files):
         with open(path, "rb") as stream:
             contents.append((name, stream.read(), content_type))
     return contents
+
+
+def publication_gate(response, image_ids):
+    """Return ("FAILED" | "PARTIAL" | "PUBLISH", invalid_provenance). Only PUBLISH saves evidence."""
+    if response is None or not response.success or response.extraction_outcome == "FAILED":
+        return "FAILED", False
+    useful = any(d.extraction_status == "FOUND" and (d.raw_value or d.normalized_value is not None)
+                 for d in response.declarations)
+    if response.review_reason == "INVALID_IMAGE" or (response.review_reason == "OCR_UNCERTAIN" and not useful):
+        return "FAILED", False
+    supplied = {d.source_image_id for d in response.declarations if d.source_image_id}
+    supplied.update(e.image_id for e in response.evidence if e.image_id)
+    supplied.update(str(b["source_image_id"]) for b in (response.raw_ocr_blocks or []) if b.get("source_image_id"))
+    invalid_provenance = response.extraction_outcome in ("SUCCESS", "PARTIAL") and not supplied <= set(image_ids)
+    return ("PARTIAL" if not useful or invalid_provenance else "PUBLISH"), invalid_provenance
 
 
 def _snapshot(response):

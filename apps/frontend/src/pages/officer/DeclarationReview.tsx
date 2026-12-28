@@ -278,6 +278,8 @@ export default function DeclarationReview({id, onLocked, onUpdated}: {id:string;
       ...(changedImport ? {imported:importedDraft} : {}),
     }, true);
   };
+  const published = view.attempts.find(attempt => attempt.status === 'SUCCESS' || attempt.details.failed_photos);
+  const failedPhotos = (published?.details.failed_photos ?? []) as {number: number; filename: string; reason: string}[];
   return <section id="declaration-review" className="portal-card min-w-0 p-4 sm:p-6 space-y-5">
     <div className="flex flex-wrap items-center justify-between gap-3">
       <h2 className="text-xl font-semibold">Declaration review</h2>
@@ -286,6 +288,9 @@ export default function DeclarationReview({id, onLocked, onUpdated}: {id:string;
     <p className="text-sm text-slate-600">Officer corrections retain the original OCR evidence and create an audited revision. Missing OCR text calls for checking the package evidence. A system assessment runs when requested.</p>
     {error && <p role="alert" className="rounded border border-rose-200 bg-rose-50 p-3 text-rose-800">{error}</p>}
     {success && <p role="status" className="rounded border border-emerald-200 bg-emerald-50 p-3 text-emerald-800">{success}</p>}
+    {failedPhotos.length > 0 && <p role="alert" className="rounded-lg bg-amber-50 p-3 text-sm text-amber-950 [overflow-wrap:anywhere]">
+      Text could not be read from {failedPhotos.map(photo => `photo ${photo.number} (${photo.filename}: ${readable(photo.reason)})`).join(', ')}.
+      Values printed only on {failedPhotos.length === 1 ? 'that photo' : 'those photos'} are missing below. Check the package, or replace the photo and extract again.</p>}
     {drafts && <p>Enter missing values or correct individual fields. Dates may use the format printed on the package.</p>}
     <label>Imported product <select className={control} value={drafts ? importedDraft : view.imported} disabled={!writable}
       onChange={e=>drafts ? setImportedDraft(e.target.value) : submit('/declarations',{revision:view.revision,imported:e.target.value},true)}>

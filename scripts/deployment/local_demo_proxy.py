@@ -46,7 +46,7 @@ async def serve(request: Request, path: str):
             body.extend(chunk)
         wire_path = request.scope["raw_path"].decode("ascii")
         target = httpx.URL(BACKEND + wire_path).copy_with(query=request.scope["query_string"])
-        client = httpx.AsyncClient(timeout=httpx.Timeout(125, connect=3), trust_env=False)
+        client = httpx.AsyncClient(timeout=httpx.Timeout(620, connect=3), trust_env=False)
         try:
             outgoing = client.build_request(request.method, target, content=bytes(body),
                                             headers=[(k, v) for k, v in request.headers.raw if k in FORWARD])
