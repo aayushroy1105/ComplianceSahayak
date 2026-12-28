@@ -2444,6 +2444,43 @@ def _apply_column_table(blocks: List[Dict[str, Any]], image_id: str, results: Li
             structured_value=parsed.get("structured_value"))
 
 
+_SHELF_LIFE_LEAD_RE = re.compile(r"\b(?:best\s+before|use\s+before|use\s+within|shelf\s+life)\b", re.IGNORECASE)
+_DURATION_UNIT_RE = re.compile(r"\b(?:days?|weeks?|months?|years?)\b", re.IGNORECASE)
+
+
+def _apply_split_shelf_life(blocks: List[Dict[str, Any]], image_id: str, results: List[Declaration]) -> None:
+    """Read a shelf-life statement whose duration wraps onto the next printed line."""
+    position = next((i for i, d in enumerate(results)
+                     if d.field_name == "EXPIRY_DATE" and d.extraction_status != "FOUND"), None)
+    if position is None:
+        return
+    for lead in blocks:
+        text, box = str(lead.get("text") or ""), lead.get("bbox")
+        if not box or not _SHELF_LIFE_LEAD_RE.search(text) or _DURATION_UNIT_RE.search(text):
+            continue
+        source = lead.get("source_image_id")
+        height = box[3] - box[1]
+        for line in blocks:
+            other = line.get("bbox")
+            if (line is lead or not other or line.get("source_image_id") != source
+                    or not 0 < (other[1] + other[3] - box[1] - box[3]) / 2 <= 1.5 * height
+                    or other[0] >= box[2] or other[2] <= box[0]):
+                continue
+            joined = f"{text} {line.get('text') or ''}"
+            parsed = parse_date_detailed(joined, normalize_ocr_text(joined), "EXPIRY_DATE")
+            details = parsed.get("structured_value") or {}
+            if parsed.get("status") != "FOUND" or details.get("date_type") != "relative_shelf_life":
+                continue
+            union = [min(box[0], other[0]), min(box[1], other[1]), max(box[2], other[2]), max(box[3], other[3])]
+            results[position] = Declaration(
+                field_name="EXPIRY_DATE", raw_value=parsed["raw_value"], normalized_value=parsed["normalized_value"],
+                confidence=min(float(lead.get("confidence", 0.0)), float(line.get("confidence", 0.0))),
+                source_image_id=str(source or image_id), bounding_box=union, value_bounding_box=union,
+                source_text=joined, extraction_status="FOUND", selection_reason="shelf_life_across_two_lines",
+                structured_value=details)
+            return
+
+
 class DeclarationExtractor:
     """Structure-aware declaration extractor with per-image isolation and arbitration."""
 
@@ -3040,5 +3077,6 @@ class DeclarationExtractor:
             results.append(decl)
 
         _apply_column_table(blocks, image_id, results)
+        _apply_split_shelf_life(blocks, image_id, results)
         _apply_usp_mrp_consistency_gate(doc, results)
         return results

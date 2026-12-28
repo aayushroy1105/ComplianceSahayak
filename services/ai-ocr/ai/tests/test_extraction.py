@@ -968,3 +968,13 @@ def test_manufacturer_keeps_the_postal_address_without_changing_the_name():
               for i, line in enumerate(text.split("\n"))]
     found = {d.field_name: d for d in DeclarationExtractor().extract(blocks)}["MANUFACTURER"]
     assert found.raw_value == "Nimbus Orchard Pvt. Ltd." and "560001" in found.address
+
+
+def test_shelf_life_duration_that_wraps_to_the_next_line():
+    blocks = [{"text": "BEST BEFORE TWENTY FOUR", "bbox": [100, 500, 520, 560], "confidence": 0.9},
+              {"text": "MONTHS FROM MANUFACTURE", "bbox": [90, 548, 530, 620], "confidence": 0.9}]
+    found = {d.field_name: d for d in DeclarationExtractor().extract(blocks)}["EXPIRY_DATE"]
+    assert found.extraction_status == "FOUND" and found.normalized_value == "24 months"
+    # An unrelated line further down is not part of the statement.
+    far = [blocks[0], {**blocks[1], "bbox": [90, 900, 530, 960]}]
+    assert {d.field_name: d for d in DeclarationExtractor().extract(far)}["EXPIRY_DATE"].extraction_status != "FOUND"
