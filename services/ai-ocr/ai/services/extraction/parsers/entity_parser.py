@@ -244,6 +244,12 @@ def is_valid_entity_value(val: str) -> bool:
         or _TAX_PHRASE_RE.search(lower)
     ):
         return False
+    # "for mfg. unit address ..." points to another panel; it is not a company name.
+    if re.match(r"(?:for|of)\s", stripped):
+        return False
+    # A long run of words with no "Ltd", "Foods" or similar is a sentence, not a name.
+    if len(stripped.split()) > 8 and not _CORP_INDICATOR_RE.search(stripped):
+        return False
     if _QTY_STANDALONE_RE.match(stripped) or _QTY_PREFIX_RE.match(lower):
         return False
     if _DATE_NUMERIC_RE.match(stripped) or _DATE_MONTH_RE.match(lower):

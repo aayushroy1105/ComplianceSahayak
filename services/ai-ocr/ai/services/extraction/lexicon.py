@@ -114,7 +114,7 @@ FIELD_LABEL_PATTERNS: Tuple[LabelPattern, ...] = (
     LabelPattern(
         "MANUFACTURING_DATE",
         "mfg/mfd/pkd",
-        _c(r"\b(?:m\.?f\.?[cg]\.?|m\.?f\.?d\.?|mfgd\.?|pkd\.?)(?!\s*(?:(?:&|and|/)\s*(?:m\.?k\.?t\.?d?\.?|marketed|packed|pkd\.?)\s*)?(?:by|under|in|for|at|lic\.?|license|licence|unit)\b)(?=\s*[:\-/.]|\s+(?:\d|[a-z]{3,9}\b|\bon\b))"),
+        _c(r"\b(?:m\.?f\.?[cg]\.?|m\.?f\.?d\.?|mfgd\.?|pkd\.?)(?!\.?\s*(?:(?:&|and|/)\s*(?:m\.?k\.?t\.?d?\.?|marketed|packed|pkd\.?)\s*)?(?:by|under|in|for|at|lic\.?|license|licence|unit)\b)(?=\s*[:\-/.]|\s+(?:\d|[a-z]{3,9}\b|\bon\b))"),
         "medium",
     ),
     LabelPattern(

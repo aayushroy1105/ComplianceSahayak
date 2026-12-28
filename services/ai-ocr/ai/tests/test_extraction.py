@@ -978,3 +978,19 @@ def test_shelf_life_duration_that_wraps_to_the_next_line():
     # An unrelated line further down is not part of the statement.
     far = [blocks[0], {**blocks[1], "bbox": [90, 900, 530, 960]}]
     assert {d.field_name: d for d in DeclarationExtractor().extract(far)}["EXPIRY_DATE"].extraction_status != "FOUND"
+
+
+def test_a_maker_label_with_a_dot_is_not_a_date_label():
+    from services.extraction.lexicon import match_field_labels
+    for text in ("Mfg. by: Acme Foods", "Mfd. by Acme Foods", "For mfg. unit see below", "Pkd. for Acme"):
+        assert "MANUFACTURING_DATE" not in {match.field for match in match_field_labels(text)}, text
+    for text in ("Mfg. 05/2031", "Mfd: 05/2031", "Pkd. on 05/2031"):
+        assert "MANUFACTURING_DATE" in {match.field for match in match_field_labels(text)}, text
+
+
+def test_a_pointer_to_the_maker_is_neither_a_company_nor_a_date():
+    blocks = [{"text": "Mfg by: for mfg. unit", "bbox": [100, 100, 420, 130], "confidence": 0.95},
+              {"text": "3/2031", "bbox": [440, 100, 560, 130], "confidence": 0.95}]
+    found = {d.field_name: d for d in DeclarationExtractor().extract(blocks)}
+    assert found["MANUFACTURER"].extraction_status != "FOUND"
+    assert found["MANUFACTURING_DATE"].extraction_status != "FOUND"
