@@ -2,19 +2,60 @@
 
 **Legal Metrology Officer Portal for packaged-commodity inspections in India.**
 
-Upload a package label and review the extracted price, net quantity, and manufacturer alongside the original photo. The inspection dossier keeps that evidence, the system assessment, and the officer's decision together.
+An officer photographs a package. The portal reads the declarations on it (price, net quantity, dates, manufacturer and more), shows each value beside the photo, and keeps the evidence, the assessment and the officer's decision in one dossier. Everything runs on one machine; no hosted AI or OCR service is used.
 
-[Run locally](#run-locally) · [Portal screenshots](#portal-screenshots) · [Architecture](#architecture)
+It is a prototype. **The values it reads are often wrong or missing, and its ruleset is not legally approved.** It never states that a package complies or does not comply.
 
-[![Officer dashboard showing recent inspections and separate counts for officer decisions and system assessments](docs/images/portal/dashboard.png)](docs/images/portal/dashboard.png)
+[Measured accuracy](#measured-accuracy) · [Known limits](#known-limits) · [Run locally](#run-locally) · [Demo script](docs/demo/DEMO_SCRIPT.md) · [Architecture](#architecture)
+
+[![System assessment showing each rule as detected or not detected in the photos](docs/images/demo/4-assessment.png)](docs/demo/DEMO_SCRIPT.md)
 
 ## How an inspection works
 
-1. **Capture.** Add front, back, or side photos and record the inspection location.
-2. **Review.** Check declarations against the photos. OCR highlights the source text where coordinates are available. Correct any extraction errors before running the assessment.
-3. **Decide.** Record the officer's decision and lock the dossier. The record retains earlier assessments and evidence revisions.
+1. **Capture.** Add a photo of each printed panel and, if useful, the inspection location.
+2. **Review.** Check every declaration against the photos and correct it. The original reading is kept. A photo that could not be read is named.
+3. **Assess.** Each rule reads *detected*, *not detected in these photos* or *officer must verify*. *Not detected* is not a violation. The result is always inconclusive.
+4. **Decide.** Record the officer's decision and lock the dossier. An enforcement notice needs a current non-compliant decision by the officer.
 
-The demo's provisional ruleset returns `INCONCLUSIVE` and links findings to their sources. The officer records a separate decision. [Legal coverage and sources](docs/legal/legal_review_2026.md)
+The ruleset is a provisional catalogue of page-cited Packaged Commodities rules. [What it contains, its sources and what a lawyer still has to settle](docs/legal/CHANGES_FINAL.md).
+
+## Measured accuracy
+
+**On packages the extractor was not tuned on, about half of the labelled values are read correctly: 28 of 57.**
+
+| Field | Test set (8 packages): before → now | Development set (17 packages): before → now |
+| --- | --- | --- |
+| Product name | 0 → 0 of 8 | 6 → 7 of 17 |
+| Manufacturer name and address | 0 → 0 of 7 | 0 → 7 of 14 |
+| Net quantity | 6 → 7 of 7 | 13 → 14 of 17 |
+| Maximum retail price | 4 → 4 of 8 | 10 → 13 of 17 |
+| Manufacturing or packing date | 1 → 2 of 8 | 9 → 14 of 17 |
+| Expiry or best before | 2 → 4 of 8 | 8 → 14 of 16 |
+| Consumer care | 7 → 8 of 8 | 13 → 14 of 15 |
+| Country of origin | 2 → 3 of 3 | 6 → 6 of 6 |
+| **Total** | **22 → 28 of 57** | **65 → 89 of 119** |
+
+- **The development score is optimistic.** Those 17 packages were used to fix the extractor. The test packages were only scored, twice, with totals only.
+- The set is small: 25 packages. One wrong or right value moves a test field by more than ten points.
+- The photos are WhatsApp-compressed copies. Camera originals may score differently.
+- One person labelled them. Nobody else checked the labels.
+- The marketer or importer column is left out, because there is no marketer field. Counting it, the figures are 28 of 65 (test) and 90 of 128 (development).
+- On the test set one value was reported where the package had none.
+- "Correct" for a manufacturer requires the company name, the PIN code and most of the address.
+
+
+## Known limits
+
+- Product names are the weakest field: the brand or extra words are often chosen.
+- Dot-printed, curved and glossy text is often misread or missed.
+- There is no marketer field. A marketer is not reported separately.
+- The retail or wholesale context of a package is usually unknown to the system.
+- Unit sale price, letter height, placement on the display panel and many other rules are not read at all.
+- Product category is a rough guess and can be wrong.
+- On very large dossiers, late OCR work can still exceed the backend's 10 minute timeout.
+- The login delay is kept per server process.
+- Tested on Apple Silicon macOS only. The CI workflow has not been run.
+- Former built-in default secrets (a signing key and a database password) remain readable in git history. Do not reuse them anywhere.
 
 ## Run locally
 
@@ -39,17 +80,9 @@ Open the [local portal](http://127.0.0.1:8780). Sign in with an account from `$d
 
 Run `demo_control stop` when finished. For a seeded demo, resume with `demo_control start` using its original state directory and port.
 
-## Portal screenshots
+`demo_control` generates its own database passwords and signing key. To run the backend outside the demo, set `SECRET_KEY` and `POSTGRES_PASSWORD` yourself; see [the example file](apps/backend/.env.example). Neither has a default.
 
-| Sign in | New inspection |
-| --- | --- |
-| [![Officer Portal sign-in form](docs/images/portal/sign-in.png)](docs/images/portal/sign-in.png) | [![New inspection form with photo upload controls and location notes](docs/images/portal/new-inspection.png)](docs/images/portal/new-inspection.png) |
-| **Inspection dossiers** | **Analytics** |
-| [![Dossier list with search, outcome filters, and CSV export](docs/images/portal/dossiers.png)](docs/images/portal/dossiers.png) | [![Analytics showing officer decisions, system assessments, and product categories](docs/images/portal/analytics.png)](docs/images/portal/analytics.png) |
-
-[![Inspection map with grouped markers and links to recorded dossiers](docs/images/portal/inspection-map.png)](docs/images/portal/inspection-map.png)
-
-*Map View with online tiles enabled. © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The default local demo runs without street tiles.*
+A demo initialised with an earlier version keeps its old ruleset. To switch it, stop it and run `demo_control adopt-provisional-ruleset`. If assessing then fails, the old database may not be UTF-8: start a fresh demo with a new state directory and port.
 
 ## Architecture
 
