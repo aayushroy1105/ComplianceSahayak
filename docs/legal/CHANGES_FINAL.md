@@ -6,13 +6,13 @@ Checked 28 and 29 December 2026. **No rule here is legally approved.** The syste
 
 `apps/backend/app/legal/gazette_review_v5.json` is the catalogue a fresh demo activates. Version 4 and older are unchanged and give the same results as before. Sources: the 41 documents in [RULES_MANIFEST.md](RULES_MANIFEST.md); wording and history in [CONSOLIDATED_RETAIL_PROVISIONS.md](CONSOLIDATED_RETAIL_PROVISIONS.md).
 
-It has 66 entries of three types:
+It has 68 entries of three types:
 
 | Type | Entries | What it shows |
 | --- | --: | --- |
 | Value check | 17 | Detected, not detected in these photos, or officer must verify |
 | Format check | 5 | An observation about certain OCR text (price wording, units, quantity words, contact channels, PIN code). Never a finding of breach |
-| Officer checklist | 44 | Always "officer must verify": size, placement, legibility, stickers, GM and dot marks, exemptions, e-commerce, wholesale, registration |
+| Officer checklist | 46 | Always "officer must verify": size, placement, legibility, stickers, GM and dot marks, exemptions, e-commerce, wholesale, registration |
 
 A requirement is quoted from the cited page unless it is marked as a summary; the screen says which. An omitted provision can now carry an end date. The screen and the report list checklist items separately.
 
@@ -25,17 +25,21 @@ A requirement is quoted from the cited page unless it is marked as a summary; th
 
 ### Entries changed or added in version 5
 
+Publication dates now follow the Gazette mastheads for G.S.R. 202(E), 137, 779(E) and 784(E).
+
 | Entry | Type | Rule | Instrument and PDF page | In force | Change |
 | --- | --- | --- | --- | --- | --- |
-| `cosmetic-mark` | checklist | Rule 6(4A)(d) | G.S.R. 826(E), p. 2 | 2026-09-21 | Corrected |
-| `original-retail-date` | value | Rule 6(1)(d), opening text | G.S.R. 202(E), p. 43 | 2011-04-01 | Corrected |
-| `retail-manufacture-amendment` | value | G.S.R. 779(E), paragraph 5(i), amending Rule 6(1)(d) | G.S.R. 779(E), p. 3 | 2024-01-01 | Corrected |
-| `small-package-exemption` | checklist | Rule 26(a) | G.S.R. 202(E), p. 68 | 2011-04-01 | Corrected |
+| `cosmetic-mark` | checklist | Rule 6(4A)(d) | G.S.R. 826(E), p. 2 | 2026-09-21 | Changed |
+| `original-retail-date` | value | Rule 6(1)(d), opening text | G.S.R. 202(E), p. 43 | 2011-04-01 | Changed |
+| `retail-manufacture-amendment` | value | G.S.R. 779(E), paragraph 5(i), amending Rule 6(1)(d) | G.S.R. 779(E), p. 3 | 2024-01-01 | Changed |
+| `scope-chapter-ii` | checklist | Rule 3 | G.S.R. 629(E), p. 9 | 2018-01-01 | Changed |
+| `small-package-exemption` | checklist | Rule 26(a) | G.S.R. 202(E), p. 68 | 2011-04-01 | Changed |
 | `cosmetic-dot-required` | checklist | Rule 6(8) | G.S.R. 137, p. 2 | 2014-07-01 to before 2026-09-21 | Added |
-| `garment-scope-2023` | checklist | Rule 26(f), item (iii) as substituted | G.S.R. 722(E), p. 4 | 2023-10-06 | Added |
+| `garment-scope-2023` | checklist | Rule 26(f), as amended | G.S.R. 722(E), p. 4 | 2023-10-06 | Added, summary |
 | `retail-price-inclusive` | value | Rule 6(1)(e), as amended | G.S.R. 629(E), p. 10 | 2018-01-01 | Added |
 | `retail-price-currency` | value | Rule 6(1)(e), as amended | G.S.R. 779(E), p. 3 | 2024-01-01 | Added, summary |
 | `retail-contact-2016` | value | Rule 6(2), as substituted | G.S.R. 385(E), p. 4 | 2016-01-01 | Added |
+| `scope-chapter-ii-2011` | checklist | Rule 3, original | G.S.R. 202(E), p. 41 | 2011-04-01 | Added |
 | `tobacco-no-exemption` | checklist | Rule 26(a), proviso | G.S.R. 385(E), p. 5 | 2016-01-01 | Added |
 | `format-price-wording` | format | Rule 6(1)(e) | G.S.R. 629(E), p. 10 | 2018-01-01 | Added |
 | `format-si-units` | format | Rule 13(5)(i) | G.S.R. 202(E), p. 55 | 2011-04-01 | Added |
@@ -44,7 +48,7 @@ A requirement is quoted from the cited page unless it is marked as a summary; th
 | `format-address-pin` | format | Rule 10(1), Explanation 1 | G.S.R. 629(E), p. 12 | 2018-01-01 | Added |
 | `letter-height` | checklist | Rule 7(2) and (3) | G.S.R. 202(E), p. 47-48 | 2011-04-01 | Added, summary |
 | `letter-height-2018` | checklist | Rule 7(2) and (3), Table-I | G.S.R. 629(E), p. 11 | 2018-01-01 | Added, summary |
-| `display-panel` | checklist | Rule 8(1) | G.S.R. 202(E), p. 48 | 2011-04-01 | Added |
+| `display-panel` | checklist | Rule 8(1) | G.S.R. 202(E), p. 48 | 2011-04-01 | Added, summary |
 | `legibility` | checklist | Rule 9(1) and (2) | G.S.R. 202(E), p. 49 | 2011-04-01 | Added |
 | `outer-container` | checklist | Rule 9(3) | G.S.R. 202(E), p. 49 | 2011-04-01 | Added |
 | `language` | checklist | Rule 9(4) | G.S.R. 202(E), p. 50 | 2011-04-01 | Added |
@@ -71,6 +75,7 @@ A requirement is quoted from the cited page unless it is marked as a summary; th
 | `registration` | checklist | Rule 27 | G.S.R. 202(E), p. 68 | 2011-04-01 | Added |
 | `when-packed` | checklist | Rule 11(2) to (4) | G.S.R. 202(E), p. 51-52 | 2011-04-01 | Added, summary |
 | `multi-unit-commodity` | checklist | Rule 6(5) | G.S.R. 202(E), p. 46 | 2011-04-01 | Added |
+| `exempt-farm-produce` | checklist | Rule 26(d) | G.S.R. 202(E), p. 68 | 2011-04-01 to before 2018-01-01 | Added |
 
 ## Sources checked
 
@@ -113,7 +118,7 @@ The 2011 to 2024 commencement chain: G.S.R. 779(E) named 1 April 2022. G.S.R. 22
 
 | Rule set | Where | Size | Used by the code? |
 | --- | --- | --- | --- |
-| Gazette catalogue v5 | `apps/backend/app/legal/gazette_review_v5.json` | 66 entries | Yes: activated by a fresh demo |
+| Gazette catalogue v5 | `apps/backend/app/legal/gazette_review_v5.json` | 68 entries | Yes: activated by a fresh demo |
 | Gazette catalogue v4 | `apps/backend/app/legal/gazette_review_v4.json` | 26 entries | Only for stored assessments or a database that already uses it |
 | Gazette catalogue v3 and v2 | `gazette_review.json`, `gazette_review_v2.json` | 21 and 11 | Only for stored assessments or explicit activation |
 | Research draft | `docs/legal/uq-001-uq-002/draft-ruleset-v1/rules.json` | 64 records | Only if activated with `--provisional-review`; demos used it until now. 37 of its 43 obligations have no effective date |

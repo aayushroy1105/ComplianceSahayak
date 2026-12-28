@@ -236,3 +236,16 @@ def test_summaries_are_marked_and_not_called_quotations():
     entries = found(retail(), date(2026, 12, 29))
     assert entries["letter-height-2018"]["requirement_summary"] is True
     assert "requirement_summary" not in entries["language"]
+
+
+def test_the_garment_conditions_stay_whole_after_the_size_item_changed():
+    after = found(retail(), date(2023, 10, 6))["garment-scope-2023"]["requirement"]
+    for words in ("such commodities being a garment", "consumer care email id", "size of the product in metric",
+                  "maximum retail price"):
+        assert words in after
+
+
+def test_provisions_dropped_in_2018_apply_to_earlier_inspections():
+    before, after = found(retail(), date(2017, 12, 31)), found(retail(), date(2018, 1, 1))
+    assert "exempt-farm-produce" in before and "exempt-farm-produce" not in after
+    assert "scope-chapter-ii-2011" in before and "scope-chapter-ii" in after
