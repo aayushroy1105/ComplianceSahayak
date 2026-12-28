@@ -75,17 +75,18 @@ def format_observation(check, observed):
     shown = "; ".join(f"“{entry['value']}”" for entry in values)
     printed = " ".join(f"{entry['value']} {(entry['ocr'] or {}).get('source_text') or ''}" for entry in values)
     if check == "price_includes_taxes_wording":
-        if re.search(r"(?<![a-z])incl", printed, re.IGNORECASE):
+        if re.search(r"(?<![a-z])incl[^;]{0,20}tax", printed, re.IGNORECASE):
             return True, f"Wording about inclusion of taxes was read beside the price: “{printed.strip()}”."
         return False, "Wording about taxes was not read with the price. Look at the package."
     if check == "quantity_units_are_si":
         if found := _OTHER_UNIT_RE.search(printed):
-            return True, f"A unit outside the SI system was read with the quantity: “{found[0]}”."
-        return True, f"No unit outside the SI system was read with the quantity {shown}."
+            return True, f"A unit outside the SI system was read on the same printed line as the quantity: “{found[0]}”."
+        return True, f"No unit outside the SI system was read on the printed line of the quantity {shown}."
     if check == "quantity_has_no_qualifier":
         if found := _QUALIFIER_RE.search(printed):
-            return True, f"The quantity was read with the word “{found[0]}”."
-        return True, f"No qualifying word was read with the quantity {shown}."
+            return True, (f"The word “{found[0]}” was read on the same printed line as the quantity. "
+                          "Check whether it qualifies the quantity.")
+        return True, f"No qualifying word was read on the printed line of the quantity {shown}."
     if check == "contact_has_phone_and_email":
         text = " ".join(str(entry["value"]) for entry in values)
         phone = any(len(re.sub(r"\D", "", run)) >= 8 for run in re.findall(r"\+?\d[\d\s()\-]{6,}\d", text))

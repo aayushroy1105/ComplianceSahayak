@@ -65,7 +65,7 @@ The test figures come from the run of 28 December 2026. The test set was **not**
 A local model (Qwen3-VL-4B, 4-bit, Apache-2.0) can propose values that the extractor missed. **A proposal is used only when the OCR text of the same photo holds its words or digits**, and the field then waits for the officer. Text only the model saw, and every model date, is shown as a suggestion and used by no rule. It is off unless installed.
 
 - On the 17 development packages, scored on saved OCR text and saved model answers, it raised the total from 89 to 95 of 119 with nothing invented. **This number is optimistic**: the prompt and two filters were chosen on those same packages. It has not been confirmed by a full end-to-end run or on the test set.
-- On a 16 GB Apple M5 it took about 5 seconds a photo, peaked at 4 GB, and ran only while a dossier was being read. With two copies of the portal's services running, free memory fell to 18% and swap grew by 0.7 GB.
+- On a 16 GB Apple M5 the model peaked at 4 GB and ran only while a dossier was being read. Offline it averaged 5 seconds a photo. **Inside the portal, on a busy machine, the model step took 17 seconds for one photo and 58 seconds for a four-photo package.** With two copies of the portal's services running, free memory fell to 18% and swap grew by 0.7 GB.
 
 To install, on Apple Silicon:
 

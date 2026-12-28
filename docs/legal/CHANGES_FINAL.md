@@ -6,13 +6,13 @@ Checked 28 and 29 December 2026. **No rule here is legally approved.** The syste
 
 `apps/backend/app/legal/gazette_review_v5.json` is the catalogue a fresh demo activates. Version 4 and older are unchanged and give the same results as before. Sources: the 41 documents in [RULES_MANIFEST.md](RULES_MANIFEST.md); wording and history in [CONSOLIDATED_RETAIL_PROVISIONS.md](CONSOLIDATED_RETAIL_PROVISIONS.md).
 
-It has 68 entries of three types:
+It has 69 entries of three types:
 
 | Type | Entries | What it shows |
 | --- | --: | --- |
 | Value check | 17 | Detected, not detected in these photos, or officer must verify |
 | Format check | 5 | An observation about certain OCR text (price wording, units, quantity words, contact channels, PIN code). Never a finding of breach |
-| Officer checklist | 46 | Always "officer must verify": size, placement, legibility, stickers, GM and dot marks, exemptions, e-commerce, wholesale, registration |
+| Officer checklist | 47 | Always "officer must verify": size, placement, legibility, stickers, GM and dot marks, exemptions, e-commerce, wholesale, registration |
 
 A requirement is quoted from the cited page unless it is marked as a summary; the screen says which. An omitted provision can now carry an end date. The screen and the report list checklist items separately.
 
@@ -56,6 +56,7 @@ Publication dates now follow the Gazette mastheads for G.S.R. 202(E), 137, 779(E
 | `imported-label` | checklist | Rule 6(9) | G.S.R. 385(E), p. 4 | 2015-05-14 | Added |
 | `dimensions` | checklist | Rule 6(1)(f); see also Rules 14 to 17 | G.S.R. 202(E), p. 44 | 2011-04-01 | Added |
 | `quantity-unit-choice` | checklist | Rule 12(2), Fourth Schedule | G.S.R. 202(E), p. 52 | 2011-04-01 | Added |
+| `edible-oil-weight` | checklist | Fourth Schedule, item 11 | G.S.R. 722(E), p. 5 | 2023-10-06 | Added |
 | `units-by-size` | checklist | Rule 13(2) and (3) | G.S.R. 202(E), p. 53-55 | 2011-04-01 | Added, summary |
 | `no-dozens` | checklist | Rule 13(4) | G.S.R. 202(E), p. 55 | 2011-04-01 | Added |
 | `number-word` | checklist | Rule 13(5)(ii) | G.S.R. 779(E), p. 3 | 2024-01-01 | Added |
@@ -118,7 +119,7 @@ The 2011 to 2024 commencement chain: G.S.R. 779(E) named 1 April 2022. G.S.R. 22
 
 | Rule set | Where | Size | Used by the code? |
 | --- | --- | --- | --- |
-| Gazette catalogue v5 | `apps/backend/app/legal/gazette_review_v5.json` | 68 entries | Yes: activated by a fresh demo |
+| Gazette catalogue v5 | `apps/backend/app/legal/gazette_review_v5.json` | 69 entries | Yes: activated by a fresh demo |
 | Gazette catalogue v4 | `apps/backend/app/legal/gazette_review_v4.json` | 26 entries | Only for stored assessments or a database that already uses it |
 | Gazette catalogue v3 and v2 | `gazette_review.json`, `gazette_review_v2.json` | 21 and 11 | Only for stored assessments or explicit activation |
 | Research draft | `docs/legal/uq-001-uq-002/draft-ruleset-v1/rules.json` | 64 records | Only if activated with `--provisional-review`; demos used it until now. 37 of its 43 obligations have no effective date |
@@ -145,7 +146,7 @@ The 2011 to 2024 commencement chain: G.S.R. 779(E) named 1 April 2022. G.S.R. 22
 6. **Scope of each rule for a given package.** Food, cosmetics, drugs, medical devices, electronics, garments and imported goods change which rules apply. The system does not decide this.
 7. **Departmental advisories, which are not rules:** the 6 March 2023 advisory says agricultural farm produce up to 50 kg is covered, although Rule 3(a) excludes packages above 25 kg. The 10 July 2023 advisory recalls that medical devices declared as drugs get no exemption under Rule 26(c).
 8. **Which date chooses the version?** The catalogue applies the entries in force on the **inspection date**. The law may turn on the date of manufacture or packing instead. This decides every changeover, for example the cosmetics dot, the price wording and the pan masala proviso.
-9. **Not encoded:** the exceptions in Rule 6(1)(g) provisos (bidi, incense sticks, some gas cylinders, leftover packing material); Rule 13(5) symbol forms; Rules 19 to 23 (inspection and error testing); Rule 25 (export packages); the one-year QR code provisos of G.S.R. 577(E); the First and Fifth to Ninth Schedules; the standard quantities of the omitted Second Schedule for past inspections; the Legal Metrology Act; all state enforcement rules.
+9. **Not encoded** (no catalogue entry of their own). Of Rules 2 to 18: the definitions in Rule 2; 4(1) beyond the value checks; 6(1)(g) and its provisos (bidi, incense sticks, some gas cylinders, leftover packing material); 6(4); 7(1) and the area calculation in 7(4); 8(2); the provisos to 10(1) (very small packages; the Indian packer's address on imports packed in India); 10(2) (corporate name); 12(1), 12(3), 12(4), 12(5) and 12(7); 13(1) and the Rule 13(5) symbol forms; 18(1), 18(1A), 18(3), 18(4), 18(6), 18(7) and 18(8). Elsewhere: Rules 19 to 23 (inspection and error testing), 25 (export packages), the one-year QR code provisos of G.S.R. 577(E), the First and Fifth to Ninth Schedules, the rest of the Fourth Schedule's per-commodity units, the standard quantities of the omitted Second Schedule for past inspections, the Legal Metrology Act and all state enforcement rules.
 10. **Approval.** Every entry needs a qualified reviewer's sign-off before anyone relies on it.
 
 The earlier question on the Rule 26(a) provisos is answered: G.S.R. 385(E) inserted a tobacco proviso from 1 January 2016, which is the "first proviso" that G.S.R. 881(E) refers to.

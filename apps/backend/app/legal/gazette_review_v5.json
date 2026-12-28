@@ -824,7 +824,8 @@
   "title": "Height and width of numerals and letters",
   "kind": "checklist",
   "summary": true,
-  "pdf_page_end": 48
+  "pdf_page_end": 48,
+  "review_conditions": "Rule 7(4): sub-rules (1) to (3) do not apply where another law also requires the information (page 48)."
  },
  {
   "id": "letter-height-2018",
@@ -845,7 +846,7 @@
   "assessment_logic": "evidence_review_only",
   "title": "Height and width of numerals and letters",
   "kind": "checklist",
-  "review_conditions": "The 2.0 mm in the first row follows the corrigendum G.S.R. 1373(E). Medical devices follow the Medical Devices Rules, 2017.",
+  "review_conditions": "The 2.0 mm in the first row follows the corrigendum G.S.R. 1373(E). Medical devices follow the Medical Devices Rules, 2017. Rule 7(5): except the size of numbers and letters for net weight, retail price, expiry or best before date and consumer care, sub-rules (1) to (4) do not apply where another law also requires the information (G.S.R. 629(E), page 12). This matters for food.",
   "summary": true
  },
  {
@@ -907,7 +908,8 @@
   "publication_date": "2011-03-09",
   "assessment_logic": "evidence_review_only",
   "title": "Outer container or wrapper",
-  "kind": "checklist"
+  "kind": "checklist",
+  "review_conditions": "No declarations are needed on the inner package if the outer package carries all of them (Rule 9(3) proviso, from 1 January 2018, G.S.R. 629(E), page 12)."
  },
  {
   "id": "language",
@@ -1010,6 +1012,27 @@
   "assessment_logic": "evidence_review_only",
   "title": "Weight, volume or number",
   "kind": "checklist"
+ },
+ {
+  "id": "edible-oil-weight",
+  "act": "Legal Metrology (Packaged Commodities) Rules, 2011",
+  "reference": "Fourth Schedule, item 11",
+  "notification": "G.S.R. 722(E)",
+  "authority": "Department of Consumer Affairs",
+  "source_document": "2023.10.6 amendment in PCR_1732871982.pdf",
+  "source_sha256": "c879c63b5b51e349c36a4e2a21837d0d7e5dfba11705256b83bcafd3c81325f5",
+  "pdf_page": 5,
+  "effective": "2023-10-06",
+  "context": "food",
+  "field": null,
+  "requirement": "weight or volume and if the net quantity is declared by volume, the net quantity shall also be declared by weight",
+  "verification": "gazette_text_checked",
+  "supersedes": null,
+  "publication_date": "2023-10-06",
+  "assessment_logic": "evidence_review_only",
+  "title": "Edible oil by volume: weight as well",
+  "kind": "checklist",
+  "review_conditions": "Edible oil, vanaspati, ghee and butter oil."
  },
  {
   "id": "units-by-size",
