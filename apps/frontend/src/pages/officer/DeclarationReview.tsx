@@ -17,7 +17,7 @@ type RequirementOutcome = 'PASS' | 'FAIL' | 'NOT_APPLICABLE' | 'INCONCLUSIVE' | 
 type Assessment = {id: string; revision: number; evidence_revision: number | null; state: string; at: string; result: {
   status: string; ocr_evidence_revision?: number | null; ocr_used?: boolean; coverage?: string; legal_version?: string; catalogue_sha256?: string; inspection_date?: string | null; source?: string; legacy?: boolean; outcome_reason?: string;
   assessment_coverage?: { approved_scope_complete: boolean; counts: Record<RequirementOutcome, number> };
-  findings: {kind?: string; requirement_outcome?: RequirementOutcome; title?: string; field?: string; finding?: string; reference?: string; source?: string; description?: string; evidence_state?: string; source_sha256?: string; publication_date?: string; effective_date?: string; verification?: string; source_document?: string; pdf_page?: number; requirement?: string; applicability?: string; observed?: Record<string, Field>}[];
+  findings: {kind?: string; requirement_summary?: boolean; pdf_page_end?: number; requirement_outcome?: RequirementOutcome; title?: string; field?: string; finding?: string; reference?: string; source?: string; description?: string; evidence_state?: string; source_sha256?: string; publication_date?: string; effective_date?: string; verification?: string; source_document?: string; pdf_page?: number; requirement?: string; applicability?: string; observed?: Record<string, Field>}[];
 }};
 type ArchivedRevision = { number: number; actor: string | null; created_at: string;
   fields: Record<string, Field>; snapshot: Record<string, unknown> };
@@ -376,7 +376,7 @@ export default function DeclarationReview({id, onLocked, onUpdated}: {id:string;
             className="grid gap-x-3 gap-y-1 px-3 py-2 text-sm [overflow-wrap:anywhere] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,2fr)]">
             <strong>{finding.title ?? view.catalogue[finding.field ?? ''] ?? finding.field ?? 'Legal provision'}</strong>
             <div className="flex flex-wrap content-start items-start gap-1">
-              {photoStatus[finding.finding ?? ''] && <span className={`rounded px-1.5 py-0.5 text-xs font-medium ${finding.finding === 'DETECTED' ? 'bg-slate-100 text-slate-800' : 'bg-amber-100 text-amber-900'}`}>{photoStatus[finding.finding ?? '']}</span>}
+              {photoStatus[finding.finding ?? ''] && <span className={`rounded px-1.5 py-0.5 text-xs font-medium ${finding.finding === 'DETECTED' || finding.finding === 'OBSERVATION' ? 'bg-slate-100 text-slate-800' : 'bg-amber-100 text-amber-900'}`}>{photoStatus[finding.finding ?? '']}</span>}
               {!photoStatus[finding.finding ?? ''] && finding.requirement_outcome && <span className={`rounded px-1.5 py-0.5 text-xs font-medium capitalize ${
                 finding.requirement_outcome === 'PASS' ? outcomeTone.COMPLIANT :
                 finding.requirement_outcome === 'FAIL' ? outcomeTone.NON_COMPLIANT :
@@ -391,8 +391,8 @@ export default function DeclarationReview({id, onLocked, onUpdated}: {id:string;
               {finding.source ? <a className="underline" href={finding.source} target="_blank" rel="noreferrer">{finding.reference || 'Legal source'}</a> : finding.reference}
               {(finding.source_document || finding.requirement || finding.observed) && <details>
                 <summary className={disclosure}>Legal requirement and source details</summary>
-                {finding.source_document && <p>{finding.source_document}{finding.pdf_page != null && ` · PDF page ${finding.pdf_page}`}</p>}
-                {finding.requirement && <p>{finding.requirement}</p>}
+                {finding.source_document && <p>{finding.source_document}{finding.pdf_page != null && (finding.pdf_page_end ? ` · PDF pages ${finding.pdf_page} to ${finding.pdf_page_end}` : ` · PDF page ${finding.pdf_page}`)}</p>}
+                {finding.requirement && <p>{finding.requirement_summary && <strong>Summary, not a quotation: </strong>}{finding.requirement}</p>}
                 {finding.publication_date && <p>Published: {finding.publication_date}</p>}
                 {finding.effective_date && <p>Effective date: {finding.effective_date}</p>}
                 {finding.verification && <p>Verification: {finding.verification}</p>}

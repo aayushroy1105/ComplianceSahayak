@@ -6,15 +6,15 @@ Checked 28 and 29 December 2026. **No rule here is legally approved.** The syste
 
 `apps/backend/app/legal/gazette_review_v5.json` is the catalogue a fresh demo activates. Version 4 and older are unchanged and give the same results as before. Sources: the 41 documents in [RULES_MANIFEST.md](RULES_MANIFEST.md); wording and history in [CONSOLIDATED_RETAIL_PROVISIONS.md](CONSOLIDATED_RETAIL_PROVISIONS.md).
 
-It has 60 entries of three types:
+It has 66 entries of three types:
 
 | Type | Entries | What it shows |
 | --- | --: | --- |
 | Value check | 17 | Detected, not detected in these photos, or officer must verify |
 | Format check | 5 | An observation about certain OCR text (price wording, units, quantity words, contact channels, PIN code). Never a finding of breach |
-| Officer checklist | 38 | Always "officer must verify": size, placement, legibility, stickers, GM and dot marks, exemptions, e-commerce, wholesale, registration |
+| Officer checklist | 44 | Always "officer must verify": size, placement, legibility, stickers, GM and dot marks, exemptions, e-commerce, wholesale, registration |
 
-An omitted provision can now carry an end date. The screen and the report list checklist items separately.
+A requirement is quoted from the cited page unless it is marked as a summary; the screen says which. An omitted provision can now carry an end date. The screen and the report list checklist items separately.
 
 ### Errors found in version 4 and corrected
 
@@ -32,8 +32,9 @@ An omitted provision can now carry an end date. The screen and the report list c
 | `retail-manufacture-amendment` | value | G.S.R. 779(E), paragraph 5(i), amending Rule 6(1)(d) | G.S.R. 779(E), p. 3 | 2024-01-01 | Corrected |
 | `small-package-exemption` | checklist | Rule 26(a) | G.S.R. 202(E), p. 68 | 2011-04-01 | Corrected |
 | `cosmetic-dot-required` | checklist | Rule 6(8) | G.S.R. 137, p. 2 | 2014-07-01 to before 2026-09-21 | Added |
+| `garment-scope-2023` | checklist | Rule 26(f), item (iii) as substituted | G.S.R. 722(E), p. 4 | 2023-10-06 | Added |
 | `retail-price-inclusive` | value | Rule 6(1)(e), as amended | G.S.R. 629(E), p. 10 | 2018-01-01 | Added |
-| `retail-price-currency` | value | Rule 6(1)(e), as amended | G.S.R. 779(E), p. 3 | 2024-01-01 | Added |
+| `retail-price-currency` | value | Rule 6(1)(e), as amended | G.S.R. 779(E), p. 3 | 2024-01-01 | Added, summary |
 | `retail-contact-2016` | value | Rule 6(2), as substituted | G.S.R. 385(E), p. 4 | 2016-01-01 | Added |
 | `tobacco-no-exemption` | checklist | Rule 26(a), proviso | G.S.R. 385(E), p. 5 | 2016-01-01 | Added |
 | `format-price-wording` | format | Rule 6(1)(e) | G.S.R. 629(E), p. 10 | 2018-01-01 | Added |
@@ -41,30 +42,35 @@ An omitted provision can now carry an end date. The screen and the report list c
 | `format-quantity-words` | format | Rule 12(6) | G.S.R. 784(E), p. 2 | 2012-07-01 | Added |
 | `format-contact-channels` | format | Rule 6(2) | G.S.R. 385(E), p. 4 | 2016-01-01 | Added |
 | `format-address-pin` | format | Rule 10(1), Explanation 1 | G.S.R. 629(E), p. 12 | 2018-01-01 | Added |
-| `letter-height` | checklist | Rule 7(2) and (3) | G.S.R. 202(E), p. 47 | 2011-04-01 | Added |
-| `letter-height-2018` | checklist | Rule 7(2) and (3), Table-I | G.S.R. 629(E), p. 11 | 2018-01-01 | Added |
+| `letter-height` | checklist | Rule 7(2) and (3) | G.S.R. 202(E), p. 47-48 | 2011-04-01 | Added, summary |
+| `letter-height-2018` | checklist | Rule 7(2) and (3), Table-I | G.S.R. 629(E), p. 11 | 2018-01-01 | Added, summary |
 | `display-panel` | checklist | Rule 8(1) | G.S.R. 202(E), p. 48 | 2011-04-01 | Added |
 | `legibility` | checklist | Rule 9(1) and (2) | G.S.R. 202(E), p. 49 | 2011-04-01 | Added |
 | `outer-container` | checklist | Rule 9(3) | G.S.R. 202(E), p. 49 | 2011-04-01 | Added |
 | `language` | checklist | Rule 9(4) | G.S.R. 202(E), p. 50 | 2011-04-01 | Added |
 | `stickers` | checklist | Rule 6(3) | G.S.R. 202(E), p. 46 | 2011-04-01 | Added |
-| `dimensions` | checklist | Rules 6(1)(f) and 14 to 17 | G.S.R. 202(E), p. 55 | 2011-04-01 | Added |
+| `imported-label` | checklist | Rule 6(9) | G.S.R. 385(E), p. 4 | 2015-05-14 | Added |
+| `dimensions` | checklist | Rule 6(1)(f); see also Rules 14 to 17 | G.S.R. 202(E), p. 44 | 2011-04-01 | Added |
 | `quantity-unit-choice` | checklist | Rule 12(2), Fourth Schedule | G.S.R. 202(E), p. 52 | 2011-04-01 | Added |
+| `units-by-size` | checklist | Rule 13(2) and (3) | G.S.R. 202(E), p. 53-55 | 2011-04-01 | Added, summary |
+| `no-dozens` | checklist | Rule 13(4) | G.S.R. 202(E), p. 55 | 2011-04-01 | Added |
 | `number-word` | checklist | Rule 13(5)(ii) | G.S.R. 779(E), p. 3 | 2024-01-01 | Added |
 | `multi-piece-quantity` | checklist | Rule 13(6) | G.S.R. 385(E), p. 5 | 2015-05-14 | Added |
 | `promotional-group` | checklist | Rule 5(2) | G.S.R. 427(E), p. 6 | 2012-06-05 | Added |
 | `promotional-group-2024` | checklist | Rule 4(2) | G.S.R. 779(E), p. 3 | 2024-01-01 | Added |
-| `price-not-altered` | checklist | Rule 18(2) and (5) | G.S.R. 202(E), p. 58 | 2011-04-01 | Added |
+| `price-not-altered` | checklist | Rule 18(2) and (5) | G.S.R. 202(E), p. 57-58 | 2011-04-01 | Added |
 | `dual-price` | checklist | Rule 18(2A) | G.S.R. 629(E), p. 12 | 2018-01-01 | Added |
 | `gm-marking` | checklist | Rule 6(7) | G.S.R. 427(E), p. 6 | 2013-01-01 | Added |
 | `exempt-fast-food` | checklist | Rule 26(b) | G.S.R. 202(E), p. 68 | 2011-04-01 | Added |
 | `exempt-drugs` | checklist | Rule 26(c) | G.S.R. 202(E), p. 68 | 2011-04-01 | Added |
 | `exempt-drugs-2018` | checklist | Rule 26(c) | G.S.R. 629(E), p. 13 | 2018-01-01 | Added |
 | `exempt-thread` | checklist | Rule 26(e) | G.S.R. 870(E), p. 2 | 2014-12-04 | Added |
-| `exempt-loose-ecommerce` | checklist | Rule 26(g) | G.S.R. 722(E), p. 4 | 2023-10-06 | Added |
+| `exempt-loose-ecommerce` | checklist | Rule 26(g) | G.S.R. 722(E), p. 4-5 | 2023-10-06 | Added |
 | `ecommerce-declarations` | checklist | Rule 6(10) | G.S.R. 629(E), p. 10 | 2018-01-01 | Added |
 | `wholesale-package` | checklist | Rule 24 | G.S.R. 202(E), p. 67 | 2011-04-01 | Added |
 | `registration` | checklist | Rule 27 | G.S.R. 202(E), p. 68 | 2011-04-01 | Added |
+| `when-packed` | checklist | Rule 11(2) to (4) | G.S.R. 202(E), p. 51-52 | 2011-04-01 | Added, summary |
+| `multi-unit-commodity` | checklist | Rule 6(5) | G.S.R. 202(E), p. 46 | 2011-04-01 | Added |
 
 ## Sources checked
 
@@ -107,7 +113,8 @@ The 2011 to 2024 commencement chain: G.S.R. 779(E) named 1 April 2022. G.S.R. 22
 
 | Rule set | Where | Size | Used by the code? |
 | --- | --- | --- | --- |
-| Gazette catalogue v4 | `apps/backend/app/legal/gazette_review_v4.json` | 26 entries | Yes: activated by a fresh demo |
+| Gazette catalogue v5 | `apps/backend/app/legal/gazette_review_v5.json` | 66 entries | Yes: activated by a fresh demo |
+| Gazette catalogue v4 | `apps/backend/app/legal/gazette_review_v4.json` | 26 entries | Only for stored assessments or a database that already uses it |
 | Gazette catalogue v3 and v2 | `gazette_review.json`, `gazette_review_v2.json` | 21 and 11 | Only for stored assessments or explicit activation |
 | Research draft | `docs/legal/uq-001-uq-002/draft-ruleset-v1/rules.json` | 64 records | Only if activated with `--provisional-review`; demos used it until now. 37 of its 43 obligations have no effective date |
 | Built-in evaluator | `apps/backend/app/services/workflow.py` | 9 fields and 2 date flags | Yes: the database default until another version is activated |
@@ -118,7 +125,7 @@ The 2011 to 2024 commencement chain: G.S.R. 779(E) named 1 April 2022. G.S.R. 22
 
 ## Duplicates and contradictions
 
-- The same Rule 6 declaration duties appear in five places (v4, the research draft, the built-in evaluator, the AI corpus and the Phase 10 catalogues) with different dates and wording. Only v4 should be maintained.
+- The same Rule 6 declaration duties appear in five places (v4, the research draft, the built-in evaluator, the AI corpus and the Phase 10 catalogues) with different dates and wording. Only v5 should be maintained.
 - G.S.R. 418(E) was dated 29 May 2026 in Gazette catalogues v2 and v3, and 1 June 2026 in the built-in evaluator and the research draft.
 - The built-in evaluator cites no rule for the expiry date field, although Rule 6(1)(da) exists.
 - The AI corpus called itself a "Verified Source Corpus". Its title now says it is an unverified transcription.
@@ -132,7 +139,8 @@ The 2011 to 2024 commencement chain: G.S.R. 779(E) named 1 April 2022. G.S.R. 22
 5. **Price wording.** Since G.S.R. 779(E) removed the worded examples, is any particular wording beyond "clearly indicate" required?
 6. **Scope of each rule for a given package.** Food, cosmetics, drugs, medical devices, electronics, garments and imported goods change which rules apply. The system does not decide this.
 7. **Departmental advisories, which are not rules:** the 6 March 2023 advisory says agricultural farm produce up to 50 kg is covered, although Rule 3(a) excludes packages above 25 kg. The 10 July 2023 advisory recalls that medical devices declared as drugs get no exemption under Rule 26(c).
-8. **Not encoded:** Rules 19 to 23 (inspection and error testing), the First and Fifth to Ninth Schedules, the standard quantities of the omitted Second Schedule for past inspections, the Legal Metrology Act and all state enforcement rules.
-9. **Approval.** Every entry needs a qualified reviewer's sign-off before anyone relies on it.
+8. **Which date chooses the version?** The catalogue applies the entries in force on the **inspection date**. The law may turn on the date of manufacture or packing instead. This decides every changeover, for example the cosmetics dot, the price wording and the pan masala proviso.
+9. **Not encoded:** the exceptions in Rule 6(1)(g) provisos (bidi, incense sticks, some gas cylinders, leftover packing material); Rule 13(5) symbol forms; Rules 19 to 23 (inspection and error testing); Rule 25 (export packages); the one-year QR code provisos of G.S.R. 577(E); the First and Fifth to Ninth Schedules; the standard quantities of the omitted Second Schedule for past inspections; the Legal Metrology Act; all state enforcement rules.
+10. **Approval.** Every entry needs a qualified reviewer's sign-off before anyone relies on it.
 
 The earlier question on the Rule 26(a) provisos is answered: G.S.R. 385(E) inserted a tobacco proviso from 1 January 2016, which is the "first proviso" that G.S.R. 881(E) refers to.

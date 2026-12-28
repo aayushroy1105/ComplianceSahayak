@@ -198,6 +198,9 @@ def test_checklist_items_are_always_for_the_officer():
     ("format-price-wording", "MRP", "50.00", {"source_text": "MRP 50.00"}, "OFFICER_MUST_VERIFY", "not read"),
     ("format-si-units", "NET_QUANTITY", "30 ml / 1.01 fl. oz", {}, "OBSERVATION", "outside the SI system was read"),
     ("format-si-units", "NET_QUANTITY", "200 gm", {}, "OBSERVATION", "No unit outside"),
+    ("format-si-units", "NET_QUANTITY", "454g (16oz)", {}, "OBSERVATION", "outside the SI system was read"),
+    ("format-price-wording", "MRP", "50.00", {"source_text": "MRP 50.00 exclusive of all taxes"},
+     "OFFICER_MUST_VERIFY", "not read"),
     ("format-quantity-words", "NET_QUANTITY", "approx. 200 g", {}, "OBSERVATION", "approx"),
     ("format-contact-channels", "CONSUMER_CARE", "1800 000 0000, care@example.in", {}, "OBSERVATION", "both read"),
     ("format-contact-channels", "CONSUMER_CARE", "care@example.in", {}, "OFFICER_MUST_VERIFY", "not both read"),
@@ -217,3 +220,19 @@ def test_general_value_checks_come_first_and_every_entry_has_a_type():
     assert all((p["kind"] == "checklist") == (p["field"] is None) for p in CATALOGUE)
     groups = [f["group"] for f in found(retail(), date(2026, 12, 29)).values()]
     assert groups == sorted(groups) and groups[0] == 0
+
+
+@pytest.mark.parametrize("imported", ["NO", "YES", "UNKNOWN"])
+def test_online_listing_duties_do_not_depend_on_import_status(imported):
+    entries = found(retail(imported=imported, context="ECOMMERCE"), date(2026, 12, 29))
+    assert entries["ecommerce-declarations"]["applicability"] == "REVIEW_REQUIRED"
+    assert "exempt-loose-ecommerce" in entries
+    assert ("imported-label" in entries) == (imported != "NO")
+
+
+def test_summaries_are_marked_and_not_called_quotations():
+    for entry in CATALOGUE:
+        assert bool(entry.get("summary")) == (entry["verification"] == "summary_of_gazette_text"), entry["id"]
+    entries = found(retail(), date(2026, 12, 29))
+    assert entries["letter-height-2018"]["requirement_summary"] is True
+    assert "requirement_summary" not in entries["language"]

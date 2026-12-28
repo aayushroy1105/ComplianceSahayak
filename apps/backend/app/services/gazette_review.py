@@ -59,7 +59,7 @@ def photo_status(provision, observed, ocr, applicability):
 
 
 _QUALIFIER_RE = re.compile(r"\b(?:approx\w*|about|minimum|average|not\s+less\s+than)\b", re.IGNORECASE)
-_OTHER_UNIT_RE = re.compile(r"\b(?:oz|ounces?|lbs?|pounds?|inch(?:es)?|feet|foot|yards?|gallons?|pints?)\b",
+_OTHER_UNIT_RE = re.compile(r"(?<![a-z])(?:oz|ounces?|lbs?|pounds?|inch(?:es)?|feet|foot|yards?|gallons?|pints?)\b",
                             re.IGNORECASE)
 
 
@@ -75,7 +75,7 @@ def format_observation(check, observed):
     shown = "; ".join(f"“{entry['value']}”" for entry in values)
     printed = " ".join(f"{entry['value']} {(entry['ocr'] or {}).get('source_text') or ''}" for entry in values)
     if check == "price_includes_taxes_wording":
-        if re.search(r"incl|all\s*taxes", printed, re.IGNORECASE):
+        if re.search(r"(?<![a-z])incl", printed, re.IGNORECASE):
             return True, f"Wording about inclusion of taxes was read beside the price: “{printed.strip()}”."
         return False, "Wording about taxes was not read with the price. Look at the package."
     if check == "quantity_units_are_si":
@@ -131,6 +131,8 @@ def review(data, inspection_date, fields, *, version=VERSION):
         "package": ("REVIEW_REQUIRED", "Check this on the package.")
         if has_retail_scope else ("UNRESOLVED", "Retail scope is unverified."),
         "food": ("UNRESOLVED", "Check whether this rule applies: it concerns food."),
+        "online": ("REVIEW_REQUIRED", "Inspect the online listing.")
+        if context == "ECOMMERCE" else ("UNRESOLVED", "Package photos do not show an online listing."),
         "wholesale": ("UNRESOLVED", "Check whether this is a wholesale package."),
         "registration": ("UNRESOLVED", "A package cannot show this. Check the registration records."),
         "grouped-package": ("UNRESOLVED", "Confirm the package composition and applicable Rule 2 definition before using the unit sale price exception."),
@@ -184,6 +186,10 @@ def review(data, inspection_date, fields, *, version=VERSION):
             "description": reasoning,
             "observed": observed,
         })
+        if provision.get("summary"):
+            findings[-1]["requirement_summary"] = True
+        if last_page := provision.get("pdf_page_end"):
+            findings[-1]["pdf_page_end"] = last_page
         if conditions := provision.get("review_conditions"):
             findings[-1]["description"] = f"{reasoning} {conditions}"
         if version in PHOTO_VERSIONS:
