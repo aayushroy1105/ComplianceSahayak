@@ -14,10 +14,10 @@ It is a prototype. **The values it reads are often wrong or missing, and its rul
 
 1. **Capture.** Add a photo of each printed panel and, if useful, the inspection location.
 2. **Review.** Check every declaration against the photos and correct it. The original reading is kept. A photo that could not be read is named.
-3. **Assess.** Each rule reads *detected*, *not detected in these photos* or *officer must verify*. *Not detected* is not a violation. The result is always inconclusive.
+3. **Assess.** Value checks read *detected*, *not detected in these photos* or *officer must verify*. A few format checks report an *observation* about the text that was read. An officer checklist lists what photos cannot show, such as letter height and placement. *Not detected* and *observation* are not findings of a violation. The result is always inconclusive.
 4. **Decide.** Record the officer's decision and lock the dossier. An enforcement notice needs a current non-compliant decision by the officer.
 
-The ruleset is a provisional catalogue of page-cited Packaged Commodities rules. [What it contains, its sources and what a lawyer still has to settle](docs/legal/CHANGES_FINAL.md).
+The ruleset is a provisional catalogue (version 5) of page-cited Packaged Commodities rules. [What it contains and what a lawyer still has to settle](docs/legal/CHANGES_FINAL.md) · [Consolidated text of Rules 2 to 18 and 26](docs/legal/CONSOLIDATED_RETAIL_PROVISIONS.md) · [Source manifest](docs/legal/RULES_MANIFEST.md).
 
 ## Measured accuracy
 
@@ -35,6 +35,8 @@ The ruleset is a provisional catalogue of page-cited Packaged Commodities rules.
 | Country of origin | 2 → 3 of 3 | 6 → 6 of 6 |
 | **Total** | **22 → 28 of 57** | **65 → 89 of 119** |
 
+The test figures come from the run of 28 December 2026. The test set was **not** run again after the changes of 29 December (one price-reading fix and the optional vision model, which is off unless installed).
+
 - **The development score is optimistic.** Those 17 packages were used to fix the extractor. The test packages were only scored, twice, with totals only.
 - The set is small: 25 packages. One wrong or right value moves a test field by more than ten points.
 - The photos are WhatsApp-compressed copies. Camera originals may score differently.
@@ -47,15 +49,34 @@ The ruleset is a provisional catalogue of page-cited Packaged Commodities rules.
 ## Known limits
 
 - Product names are the weakest field: the brand or extra words are often chosen.
+- Every entry of the ruleset needs a lawyer's review. Which date selects the rules (inspection or manufacture) is one open question.
 - Dot-printed, curved and glossy text is often misread or missed.
 - There is no marketer field. A marketer is not reported separately.
 - The retail or wholesale context of a package is usually unknown to the system.
-- Unit sale price, letter height, placement on the display panel and many other rules are not read at all.
+- Unit sale price, letter height, placement on the display panel and many other rules are not read at all; they are checklist items for the officer.
 - Product category is a rough guess and can be wrong.
 - On very large dossiers, late OCR work can still exceed the backend's 10 minute timeout.
 - The login delay is kept per server process.
 - Tested on Apple Silicon macOS only. The CI workflow has not been run.
 - Former built-in default secrets (a signing key and a database password) remain readable in git history. Do not reuse them anywhere.
+
+## Optional local vision model (experimental)
+
+A local model (Qwen3-VL-4B, 4-bit, Apache-2.0) can propose values that the extractor missed. **A proposal is used only when the OCR text of the same photo holds its words or digits**, and the field then waits for the officer. Text only the model saw, and every model date, is shown as a suggestion and used by no rule. It is off unless installed.
+
+- On the 17 development packages, scored on saved OCR text and saved model answers, it raised the total from 89 to 95 of 119 with nothing invented. **This number is optimistic**: the prompt and two filters were chosen on those same packages. It has not been confirmed by a full end-to-end run or on the test set.
+- On a 16 GB Apple M5 it took about 5 seconds a photo, peaked at 4 GB, and ran only while a dossier was being read. With two copies of the portal's services running, free memory fell to 18% and swap grew by 0.7 GB.
+
+To install, on Apple Silicon:
+
+```sh
+uv venv --python 3.11 services/ai-ocr/vlm/venv
+uv pip install --python services/ai-ocr/vlm/venv/bin/python -r services/ai-ocr/vlm/requirements.txt
+services/ai-ocr/vlm/venv/bin/python -c "from huggingface_hub import snapshot_download as d; \
+  d('mlx-community/Qwen3-VL-4B-Instruct-4bit', revision='2fd8dacbdb8f1e54b8c005f081ec5bf79c56376b', local_dir='$HOME/.local/share/compliancesahayak-demo/models/vision')"
+```
+
+Restart the demo. Remove the `models/vision` folder to turn it off.
 
 ## Run locally
 
