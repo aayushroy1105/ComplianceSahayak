@@ -971,10 +971,10 @@ def test_manufacturer_keeps_the_postal_address_without_changing_the_name():
 
 
 def test_shelf_life_duration_that_wraps_to_the_next_line():
-    blocks = [{"text": "BEST BEFORE TWENTY FOUR", "bbox": [100, 500, 520, 560], "confidence": 0.9},
-              {"text": "MONTHS FROM MANUFACTURE", "bbox": [90, 548, 530, 620], "confidence": 0.9}]
+    blocks = [{"text": "USE BEFORE EIGHTEEN", "bbox": [100, 500, 520, 560], "confidence": 0.9},
+              {"text": "MONTHS FROM DATE OF PACKING", "bbox": [90, 548, 530, 620], "confidence": 0.9}]
     found = {d.field_name: d for d in DeclarationExtractor().extract(blocks)}["EXPIRY_DATE"]
-    assert found.extraction_status == "FOUND" and found.normalized_value == "24 months"
+    assert found.extraction_status == "FOUND" and found.normalized_value == "18 months"
     # An unrelated line further down is not part of the statement.
     far = [blocks[0], {**blocks[1], "bbox": [90, 900, 530, 960]}]
     assert {d.field_name: d for d in DeclarationExtractor().extract(far)}["EXPIRY_DATE"].extraction_status != "FOUND"
@@ -989,7 +989,7 @@ def test_a_maker_label_with_a_dot_is_not_a_date_label():
 
 
 def test_a_pointer_to_the_maker_is_neither_a_company_nor_a_date():
-    blocks = [{"text": "Mfg by: for mfg. unit", "bbox": [100, 100, 420, 130], "confidence": 0.95},
+    blocks = [{"text": "Pkd. by: for packing unit see cap", "bbox": [100, 100, 420, 130], "confidence": 0.95},
               {"text": "3/2031", "bbox": [440, 100, 560, 130], "confidence": 0.95}]
     found = {d.field_name: d for d in DeclarationExtractor().extract(blocks)}
     assert found["MANUFACTURER"].extraction_status != "FOUND"

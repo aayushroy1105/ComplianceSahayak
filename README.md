@@ -40,7 +40,7 @@ The ruleset is a provisional catalogue of page-cited Packaged Commodities rules.
 - The photos are WhatsApp-compressed copies. Camera originals may score differently.
 - One person labelled them. Nobody else checked the labels.
 - The marketer or importer column is left out, because there is no marketer field. Counting it, the figures are 28 of 65 (test) and 90 of 128 (development).
-- On the test set one value was reported where the package had none.
+- Of the 46 values the portal showed for the test packages, 28 were correct, 17 wrong and 1 was for something the package did not have.
 - "Correct" for a manufacturer requires the company name, the PIN code and most of the address.
 
 
@@ -82,7 +82,21 @@ Run `demo_control stop` when finished. For a seeded demo, resume with `demo_cont
 
 `demo_control` generates its own database passwords and signing key. To run the backend outside the demo, set `SECRET_KEY` and `POSTGRES_PASSWORD` yourself; see [the example file](apps/backend/.env.example). Neither has a default.
 
-A demo initialised with an earlier version keeps its old ruleset. To switch it, stop it and run `demo_control adopt-provisional-ruleset`. If assessing then fails, the old database may not be UTF-8: start a fresh demo with a new state directory and port.
+A demo initialised with an earlier version keeps its old ruleset. **Switching cannot be undone**: an activated version cannot be selected again, and current assessments become stale. Check the database encoding first, while the demo is running:
+
+```sh
+PGPASSWORD="$("$demo_python" -c 'import json,sys; print(json.load(open(sys.argv[1]))["password"])' "$demo_state/demo.json")" \
+  psql -h 127.0.0.1 -p 8781 -U demo_app -d compliance_demo -Atc 'SHOW server_encoding'
+```
+
+If the answer is not `UTF8`, do not switch; start a fresh demo with a new state directory and port. If it is `UTF8`, run:
+
+```sh
+demo_control stop
+demo_control backup "$HOME/compliancesahayak-backup-before-ruleset"
+demo_control adopt-provisional-ruleset
+demo_control start
+```
 
 ## Architecture
 
