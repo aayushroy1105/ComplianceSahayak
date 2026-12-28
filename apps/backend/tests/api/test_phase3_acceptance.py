@@ -90,7 +90,7 @@ async def test_officer_dossier_acceptance(client, db, monkeypatch):
         assert (await client.post(path + f"/images/{first_id}/replace", files=files,
                                   data={"reason": "Denied"})).status_code == denied
         assert (await client.patch(path + "/declarations", json={"revision": 0, "imported": "YES"})).status_code == denied
-        assert (await client.patch(path + "/review-status", json={"status": "LOCKED"})).status_code == denied
+        assert (await client.post(path + "/lock")).status_code == denied
         assert (await client.get(path + f"/images/{first_id}/file")).status_code == (200 if officer == "admin" else 404)
     await login("A")
     assert uploaded.json()["added_revision"] == 1
@@ -191,7 +191,6 @@ async def test_officer_dossier_acceptance(client, db, monkeypatch):
     assert (await client.post(path + "/images", files=files)).status_code == 409
     assert (await client.patch(path + "/declarations", json={"revision": first_lock["revision"], "field": "MRP",
                                                              "value": "10"})).status_code == 409
-    assert (await client.patch(path + "/review-status", json={"status": "REVIEWED"})).status_code == 409
     for endpoint, body in (("/assess", {"revision": first_lock["revision"]}),
                            ("/reassess", {"revision": first_lock["revision"]}),
                            ("/decisions", {"revision": first_lock["revision"],
@@ -294,7 +293,7 @@ async def test_conclusive_lock_and_admin_unlock_denial(client, db, setup_test_us
     assessment.result = {**original_result, "image_ids": [str(uuid4())]}
     await db.commit()
     assert (await client.post(path + "/lock")).status_code == 409
-    assert (await client.patch(path + "/review-status", json={"status": "LOCKED"})).status_code == 409
+    assert (await client.post(path + "/lock")).status_code == 409
     invalid = (await client.get(path + "/workflow")).json()
     assert not invalid["locked"] and invalid["audit"] == current["audit"]
     assessment.result = original_result

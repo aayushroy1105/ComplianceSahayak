@@ -214,7 +214,7 @@ async def test_lock_and_mutation_cannot_both_publish(isolated_dossiers, mutation
             change = client.post(target, files={"image": ("second.jpg", second.getvalue(), "image/jpeg")},
                                  data={"reason": "Better image"} if mutation == "replace" else None)
         elif mutation == "lock":
-            change = client.patch(path + "/review-status", json={"status": "LOCKED", **lock})
+            change = client.post(path + "/lock", json=lock)
         else:
             change = client.post(path + "/reassess", json={"revision": view["revision"]})
         results = await asyncio.gather(client.post(path + "/lock", json=lock), change)
@@ -265,7 +265,7 @@ async def test_ruleset_activation_serializes_with_lock_and_requires_new_decision
             assert not pending.done()
             await db.commit()
         assert (await asyncio.wait_for(pending, 5)).status_code == 409
-        assert (await client.patch(path + "/review-status", json={"status": "LOCKED", **old_lock})).status_code == 409
+        assert (await client.post(path + "/lock", json=old_lock)).status_code == 409
         stale = await state()
         assert stale["audit"] == before["audit"] and not stale["locked"]
         assert stale["active_legal_version"] == version and stale["assessment_state"] == "STALE"
@@ -288,7 +288,7 @@ async def test_ruleset_activation_serializes_with_lock_and_requires_new_decision
         exact = {"assessment_id": fresh["current_assessment_id"], "decision_id": fresh["current_decision_id"],
                  "acknowledge_inconclusive": True}
         assert (await client.post(path + "/lock", json={**exact, "decision_id": old_lock["decision_id"]})).status_code == 409
-        assert (await client.patch(path + "/review-status", json={"status": "LOCKED", **exact})).status_code == 200
+        assert (await client.post(path + "/lock", json=exact)).status_code == 204
         assert (await state())["audit"][-2]["details"]["legal_version"] == version
 
 @pytest.mark.asyncio

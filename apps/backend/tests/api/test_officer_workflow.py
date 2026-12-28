@@ -42,7 +42,7 @@ async def test_assigned_dossier_lifecycle(client, db, setup_test_users):
         response = await client.patch(path+"/declarations",json={"revision":state["revision"], **values})
         assert response.status_code == 204, response.text
     assert (await client.post(path+"/lock")).status_code == 409
-    assert (await client.patch(path+"/review-status",json={"status":"LOCKED"})).status_code == 409
+    assert (await client.patch(path+"/review-status",json={"status":"REVIEWED"})).status_code == 404  # retired route
     state = await view()
     assert len(state["catalogue"]) == 9 and state["fields"].keys() == state["catalogue"].keys()
     assert state["imported"] == "UNKNOWN" and state["fields"]["IMPORTER"]["applicability"] == "UNRESOLVED"
@@ -106,7 +106,6 @@ async def test_assigned_dossier_lifecycle(client, db, setup_test_users):
     for method, suffix, payload in [('post','/notice',{'remarks':'denied'}),('post','/report',{}),
                                      ('post','/extract',{}),('patch','/declarations',{'revision':revision+1,'field':'MRP','value':'2'})]:
         assert (await client.request(method,path+suffix,json=payload)).status_code == 409
-    assert (await client.patch(path + "/review-status", json={"status": "PENDING"})).status_code == 409
     assert (await client.post(path + "/images", files={"image": ("label.jpg", photo.getvalue(), "image/jpeg")})).status_code == 409
     assert (await client.get(path+"/report/download")).status_code == 200
     await sign_in(other)

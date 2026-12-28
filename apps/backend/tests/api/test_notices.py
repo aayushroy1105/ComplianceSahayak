@@ -29,6 +29,29 @@ async def test_issue_notice(client: AsyncClient, setup_test_users, db: AsyncSess
     )
     assert res.status_code == 403
 
+    path = f"{settings.API_V1_STR}/inspections/{inspection_id}"
+    headers = session_headers(officer_token)
+
+    async def notice():
+        return await client.post(f"{path}/notice", json={"remarks": "Test notice"}, headers=headers)
+
+    async def view():
+        return (await client.get(f"{path}/workflow", headers=headers)).json()
+
+    async def decide(outcome):
+        state = await view()
+        assert (await client.post(f"{path}/decisions", headers=headers, json={
+            "revision": state["revision"], "assessment_id": state["current_assessment_id"],
+            "outcome": outcome, "reason": "EVIDENCE"})).status_code == 204
+
+    # No assessment, then no decision, then a decision that is not non-compliance: no notice.
+    assert (await notice()).status_code == 409
+    assert (await client.post(f"{path}/assess", headers=headers, json={"revision": 0})).status_code == 204
+    assert (await notice()).status_code == 409
+    await decide("INCONCLUSIVE")
+    assert (await notice()).status_code == 409
+    await decide("NON_COMPLIANT")
+
     # Officer issues notice
     res = await client.post(
         f"{settings.API_V1_STR}/inspections/{inspection_id}/notice",

@@ -161,7 +161,8 @@ def lock_requirement(assessment, decision, has_history):
     return "READY"
 
 
-async def validate_lock(db, inspection, actor, request, version):
+async def current_assessment_decision(db, inspection, version):
+    """The assessment that matches today's evidence and ruleset, and the officer's latest decision on it."""
     revision = await current_revision(db, inspection)
     assessment = None
     if revision is not None and inspection.assessment_state == "CURRENT":
@@ -177,6 +178,11 @@ async def validate_lock(db, inspection, actor, request, version):
             OfficerDecision.inspection_id == inspection.id,
             OfficerDecision.officer_id == inspection.officer_id,
         ).order_by(OfficerDecision.sequence.desc()).limit(1))
+    return revision, assessment, decision
+
+
+async def validate_lock(db, inspection, actor, request, version):
+    revision, assessment, decision = await current_assessment_decision(db, inspection, version)
     prior = assessment is not None or await db.scalar(select(Assessment.id).join(DeclarationRevision).where(
         DeclarationRevision.inspection_id == inspection.id).limit(1)) is not None
     requirement = lock_requirement(assessment, decision, prior)

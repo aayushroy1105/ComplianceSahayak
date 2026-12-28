@@ -185,6 +185,3 @@ class LockRequest(BaseModel):
     decision_id: UUID | None = None
     acknowledge_inconclusive: bool = False
 
-
-class ReviewStatusUpdate(LockRequest):
-    status: str

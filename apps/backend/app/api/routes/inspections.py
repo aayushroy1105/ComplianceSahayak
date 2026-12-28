@@ -18,7 +18,6 @@ from app.schemas.inspection import (
     ViolationResponse,
     EvidenceResponse,
     LocationMarkersResponse,
-    ReviewStatusUpdate,
 )
 from app.schemas.notice import NoticeCreate, NoticeResponse
 from app.schemas.report import ReportResponse
@@ -34,7 +33,8 @@ from app.services.report_service import (
     get_latest_report_for_inspection, workflow_summary,
 )
 from app.repositories.inspection_repository import decision_summaries, workflow_counts
-from app.services.workflow import lock_dossier
+from app.services.legal_ruleset import active_ruleset
+from app.services.workflow import current_assessment_decision
 from app.services.inspection_projection import declaration_summaries
 from app.services.dossier_deletion import can_delete_dossier, delete_dossier
 from app.services.analysis_service import process_inspection_analysis
@@ -332,28 +332,6 @@ async def get_inspection_report_endpoint(
     report = await get_latest_report_for_inspection(db, current_user, inspection_id)
     return report
 
-@router.patch("/{inspection_id}/review-status", response_model=InspectionDetailResponse, deprecated=True)
-async def update_review_status_endpoint(
-    inspection_id: str,
-    status_update: ReviewStatusUpdate,
-    current_user: User = Depends(require_officer),
-    db: AsyncSession = Depends(get_db),
-):
-    if status_update.status not in ("NOT_REQUIRED", "PENDING", "REVIEWED", "LOCKED", "REJECTED"):
-        raise HTTPException(400, "Invalid review status")
-    if status_update.status == "LOCKED":
-        await lock_dossier(db, inspection_id, current_user, status_update)
-    else:
-        inspection = await writable_inspection(db, current_user, inspection_id)
-        previous = inspection.review_status
-        if previous != status_update.status:
-            inspection.review_status = status_update.status
-            await create_audit_log(db, current_user.id, "REVIEW_STATUS_CHANGED", inspection.id,
-                                   {"previous": previous, "new": status_update.status})
-    await db.commit()
-    return await service_get_inspection(db, current_user, inspection_id)
-
-
 class EvidenceChange(BaseModel):
     reason: str = Field(min_length=1, max_length=5000)
 
@@ -479,7 +457,8 @@ async def create_notice_endpoint(
     """
     from fastapi import HTTPException
     
-    # Verify authority and serialize with lock/reassignment
+    # Verify authority and serialize with lock/reassignment. The ruleset lock comes first.
+    version = await active_ruleset(db, serialize=True)
     inspection = await writable_inspection(db, current_user, inspection_id)
     if not inspection:
         raise HTTPException(status_code=404, detail="Inspection not found")
@@ -493,6 +472,11 @@ async def create_notice_endpoint(
     if not officer_profile:
         raise HTTPException(status_code=403, detail="Officer profile not found")
 
+    # A notice follows the officer's own finding on the evidence as it stands now.
+    _, assessment, decision = await current_assessment_decision(db, inspection, version)
+    if decision is None or decision.outcome != "NON_COMPLIANT":
+        raise HTTPException(409, "A notice needs a current assessment and a current non-compliant officer decision")
+
     notice = EnforcementNotice(
         inspection_id=inspection.id,
         officer_id=officer_profile.id,
@@ -501,7 +485,8 @@ async def create_notice_endpoint(
     )
     db.add(notice)
     await db.flush()
-    await create_audit_log(db, current_user.id, "NOTICE_ISSUED", inspection.id, {"notice_id": str(notice.id)})
+    await create_audit_log(db, current_user.id, "NOTICE_ISSUED", inspection.id, {"notice_id": str(notice.id),
+                            "assessment_id": str(assessment.id), "decision_id": str(decision.id)})
     await db.commit()
     await db.refresh(notice)
     return notice
