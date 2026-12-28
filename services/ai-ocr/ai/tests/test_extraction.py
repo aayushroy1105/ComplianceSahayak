@@ -994,3 +994,16 @@ def test_a_pointer_to_the_maker_is_neither_a_company_nor_a_date():
     found = {d.field_name: d for d in DeclarationExtractor().extract(blocks)}
     assert found["MANUFACTURER"].extraction_status != "FOUND"
     assert found["MANUFACTURING_DATE"].extraction_status != "FOUND"
+
+
+def test_a_title_naming_the_commodity_beats_a_larger_brand():
+    def block(text, y, height):
+        return {"text": text, "bbox": [60, y, 700, y + height], "confidence": 0.95}
+    body = [block(f"some small printed line number {i}", 600 + 30 * i, 20) for i in range(5)]
+    found = {d.field_name: d for d in DeclarationExtractor().extract(
+        [block("Zorvia", 40, 180), block("Roasted Pumpkin Seeds", 320, 90), *body])}["PRODUCT_NAME"]
+    assert "Pumpkin Seeds" in found.raw_value
+    # A kind-of-product line directly under a title completes it.
+    found = {d.field_name: d for d in DeclarationExtractor().extract(
+        [block("Vitamin C 10%", 100, 60), block("Face Serum", 165, 40), *body])}["PRODUCT_NAME"]
+    assert "Vitamin C 10%" in found.raw_value and "Face Serum" in found.raw_value

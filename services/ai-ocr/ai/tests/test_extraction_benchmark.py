@@ -360,8 +360,8 @@ def test_minimalist_cosmetics_regression_and_structured_care():
     decls = _by_field(extractor.extract(front_blocks + back_blocks))
 
     assert decls["PRODUCT_NAME"].extraction_status == "FOUND"
-    assert decls["PRODUCT_NAME"].normalized_value == "Salicylic Acid 02%"
-    assert decls["PRODUCT_NAME"].bounding_box == [149.0, 719.0, 326.0, 786.0]
+    assert decls["PRODUCT_NAME"].normalized_value == "Salicylic Acid 02% FACE SERUM"
+    assert decls["PRODUCT_NAME"].bounding_box == [149.0, 719.0, 326.0, 825.0]
 
     assert decls["MRP"].extraction_status == "FOUND"
     assert decls["MRP"].normalized_value == 549.0

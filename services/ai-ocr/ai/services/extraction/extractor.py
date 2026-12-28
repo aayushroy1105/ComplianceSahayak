@@ -51,6 +51,9 @@ from services.extraction.parsers.general_parser import (
 )
 from services.extraction.parsers.mrp_parser import parse_mrp_detailed, price_contexts
 from services.extraction.parsers.product_name_parser import (
+    find_generic_name_below,
+    find_generic_name_title,
+    has_product_noun,
     _PRODUCT_CATEGORY_NOUN_RE,
     _clean_product_title,
     _is_short_hero_logo_token,
@@ -2481,6 +2484,32 @@ def _apply_split_shelf_life(blocks: List[Dict[str, Any]], image_id: str, results
             return
 
 
+def _apply_generic_name_title(doc, results: List[Declaration]) -> None:
+    """A brand or slogan says nothing about the commodity; prefer a title that names it."""
+    position = next((i for i, d in enumerate(results) if d.field_name == "PRODUCT_NAME"), None)
+    if position is None or has_product_noun(str(results[position].raw_value or "")):
+        return
+    if str(results[position].selection_reason or "").startswith("statutory"):
+        return
+    chosen = results[position]
+    image = next((i for i in doc.images.values() if i.source_image_id == chosen.source_image_id), None)
+    below = find_generic_name_below(image, chosen.bounding_box) if image and chosen.bounding_box else None
+    if below is not None:
+        text, lines, source = f"{chosen.raw_value} {below.text.strip()}", [below], chosen.source_image_id
+        box = union_bboxes([chosen.bounding_box, below.bbox])
+    else:
+        found = find_generic_name_title(doc.images.values())
+        if found is None:
+            return
+        text, lines, source = found
+        box = union_bboxes([line.bbox for line in lines])
+    results[position] = Declaration(
+        field_name="PRODUCT_NAME", raw_value=text, normalized_value=text,
+        confidence=min(line.confidence for line in lines), source_image_id=source, bounding_box=box,
+        value_bounding_box=box, source_text=text, extraction_status="FOUND",
+        selection_reason="title_with_generic_product_noun")
+
+
 class DeclarationExtractor:
     """Structure-aware declaration extractor with per-image isolation and arbitration."""
 
@@ -3076,6 +3105,7 @@ class DeclarationExtractor:
                 decl.address = extract_postal_address(decl.source_text or "", str(decl.raw_value or ""))
             results.append(decl)
 
+        _apply_generic_name_title(doc, results)
         _apply_column_table(blocks, image_id, results)
         _apply_split_shelf_life(blocks, image_id, results)
         _apply_usp_mrp_consistency_gate(doc, results)

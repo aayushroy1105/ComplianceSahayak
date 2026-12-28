@@ -13,6 +13,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 from services.extraction.arbitration import Candidate
 from services.extraction.document import ImageDocument, TextLine, union_bboxes
 from services.extraction.lexicon import (
+    match_field_labels,
     detect_leading_label,
     get_field_label_matches,
     is_consumer_sublabel,
@@ -304,7 +305,11 @@ _PRODUCT_CATEGORY_NOUN_RE = re.compile(
     r"noodles?|pasta|oats|cereal|flour|atta|rice|dal|ghee|butter|cheese|yogurt|curd|paneer|ice\s+cream|candy|gum|mint|"
     r"fard\s+dates?|dates|spread|snacks?|namkeen|bhujia|bakarwadi|twisteez|"
     r"milk|honey|deodorant(?:\s+stick)?|toothpaste|peeling\s+solution|hair\s+food|tablets?|capsules?|"
-    r"supplements?|protein|whey|creatine|electrolytes?)\b",
+    r"supplements?|protein|whey|creatine|electrolytes?|"
+    # Everyday commodity words.
+    r"seeds?|nuts|almonds?|cashews?|raisins|makhana|maida|besan|suji|sooji|rava|poha|sabudana|vermicelli|"
+    r"sugar|jaggery|salt|spices?|masala|pickle|papad|jam|vinegar|syrup|squash|beverage|parfum|"
+    r"incense|agarbatti|matches|candles?|polish|adhesive|notebooks?|pens?|pencils?)\b",
     re.IGNORECASE,
 )
 
@@ -1411,3 +1416,62 @@ def pick_product_name_from_blocks(
     if decl.extraction_status == "FOUND" and decl.normalized_value:
         return str(decl.normalized_value), decl.confidence, decl.selection_reason
     return None, 0.0, None
+
+
+def _is_title_line(line: TextLine, usual: float) -> bool:
+    text = line.text.strip()
+    # Nutrition context can spill onto a headline; nothing that large is a table row.
+    nutrition = line.is_nutrition and _line_text_height(line) < 2.5 * usual
+    return bool(
+        text and not nutrition and not getattr(line, "is_ingredients", False)
+        and len(text.split()) <= 6 and not text.endswith((".", ",", ":", ";"))
+        and not is_identifier_or_noise(text)[0] and not _is_promotional_tagline(text)
+        and not _PROMO_OPENER_RE.search(text) and not match_field_labels(text)
+    )
+
+
+def _stacked(upper: TextLine, lower: TextLine) -> bool:
+    height = max(upper.y2 - upper.y1, lower.y2 - lower.y1)
+    return (-0.4 * height <= lower.y1 - upper.y2 <= 0.6 * height and min(upper.x2, lower.x2) > max(upper.x1, lower.x1)
+            and 0.6 <= (upper.y2 - upper.y1) / max(lower.y2 - lower.y1, 1) <= 1.7)
+
+
+def find_generic_name_title(images) -> Optional[Tuple[str, List[TextLine], str]]:
+    """Largest title-sized line naming a kind of product, with a title line stacked on it.
+
+    Returns (text, lines, source_image_id) or None.
+    """
+    best = None
+    for img_doc in images:
+        usual = img_doc.median_line_height
+        for line in img_doc.lines:
+            size = _line_text_height(line)
+            if (usual > 0 and size >= 1.4 * usual and _PRODUCT_CATEGORY_NOUN_RE.search(line.text)
+                    and _is_title_line(line, usual) and (best is None or size > best[0])):
+                best = (size, line, img_doc)
+    if best is None:
+        return None
+    _, line, img_doc = best
+    lines = [line]
+    above = [other for other in img_doc.lines
+             if other is not line and not other.is_vertical and not line.is_vertical
+             and _is_title_line(other, img_doc.median_line_height) and _stacked(other, line)]
+    if above:
+        lines.insert(0, max(above, key=lambda other: other.y2))
+    return " ".join(part.text.strip() for part in lines), lines, img_doc.source_image_id
+
+
+def find_generic_name_below(img_doc: ImageDocument, box: Sequence[float]) -> Optional[TextLine]:
+    """A line naming the kind of product printed directly under an already chosen title."""
+    x1, _, x2, y2 = box
+    for line in sorted(img_doc.lines, key=lambda candidate: candidate.y1):
+        height = line.y2 - line.y1
+        if (not line.is_vertical and len(line.text.split()) <= 3 and -0.4 * height <= line.y1 - y2 <= 1.2 * height
+                and min(x2, line.x2) > max(x1, line.x1) and _PRODUCT_CATEGORY_NOUN_RE.search(line.text)
+                and _is_title_line(line, img_doc.median_line_height)):
+            return line
+    return None
+
+
+def has_product_noun(text: str) -> bool:
+    return bool(_PRODUCT_CATEGORY_NOUN_RE.search(text or ""))
