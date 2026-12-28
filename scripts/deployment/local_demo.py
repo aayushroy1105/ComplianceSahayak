@@ -136,8 +136,9 @@ class Demo:
         password = self.state / ".initial-password"
         password.write_text(self.env["PGPASSWORD"] + "\n")
         try:
+            # Without a locale in the environment initdb picks SQL_ASCII, which cannot hold OCR or rule text.
             self.pg("initdb", "-D", self.postgres, "-U", "demo_owner", "-A", "scram-sha-256",
-                    "--pwfile", password, stdout=subprocess.DEVNULL)
+                    "--encoding=UTF8", "--locale=C", "--pwfile", password, stdout=subprocess.DEVNULL)
         finally:
             password.unlink(missing_ok=True)
         self.start_postgres()
