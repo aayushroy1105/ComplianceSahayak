@@ -84,6 +84,15 @@ Use `start` and the existing login file.
 
 Fresh demos load the provisional, page-cited rule catalogue ([changes and sources](../legal/CHANGES_FINAL.md)). It is not legally approved. For each rule it shows detected, not detected in these photos, or officer must verify, and the overall result stays `INCONCLUSIVE`. The officer records a separate decision. To select this catalogue for a previously initialized demo, stop it and run `adopt-provisional-ruleset` with the same state directory and port. Current assessments become stale when the version changes. Historical assessments and officer decisions remain available.
 
+**Switching cannot be undone**: an activated version cannot be selected again. Check the database encoding first, while the demo is running:
+
+```sh
+PGPASSWORD="$("$demo_python" -c 'import json,sys; print(json.load(open(sys.argv[1]))["password"])' "$demo_state/demo.json")" \
+  psql -h 127.0.0.1 -p 8781 -U demo_app -d compliance_demo -Atc 'SHOW server_encoding'
+```
+
+If the answer is not `UTF8`, do not switch; start a fresh demo with a new state directory and port. If it is `UTF8`, stop the demo and take a [backup](#backup-and-isolated-recovery) before you switch. The `8781` above is the default base port plus one.
+
 The state contains PostgreSQL in `pg/`, all uploaded and archived images plus
 stored report files in `evidence/`, model files in `models/`, the AI index in
 `chroma/`, temporary request files in `tmp/`, generated frontend in `site/`,

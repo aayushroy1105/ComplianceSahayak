@@ -25,6 +25,8 @@ These use development photos, which were also used to improve the extractor. Exp
 
 ![Assessment showing each rule as detected or not detected](docs/images/demo/4-assessment.png)
 
+The assessment screenshot shows an earlier, shorter version of the ruleset.
+
 ![Warning that one photo could not be read](docs/images/demo/5-unread-photo.png)
 
 A five minute walkthrough is in the [demo script](docs/demo/DEMO_SCRIPT.md).
@@ -123,7 +125,7 @@ demo seed
 
 Open <http://127.0.0.1:8780>. Sign in with an account from `local/demo/demo-logins.json`. Choose **New Inspection** and upload [the sample image](tests/fixtures/sample_package.jpg), or photos of a real package.
 
-Stop with `demo stop`. Start again later with `demo start`.
+Stop with `demo stop`. Start again later with `demo start`. In a new terminal, run the `demo() { ... }` line again first.
 
 The demo uses ports 8780 to 8784. To use others, add `--port NUMBER` before the command, and use the same number every time.
 

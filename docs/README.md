@@ -8,7 +8,7 @@
 | Integrate with the Officer Portal API | [Backend API](architecture/backend/BACKEND_API_CONTRACT.md) |
 | Deploy and verify staging | [Staging runbook](deployment/STAGING_RUNBOOK.md) and [release gate](deployment/STAGING_RELEASE_GATE.md) |
 | Configure HTTPS officer sessions | [Officer sessions](operations/PASS6_OFFICER_SESSIONS.md) |
-| Understand the current legal review limits | [Legal coverage](legal/legal_review_2026.md) and [provisional ruleset](legal/uq-001-uq-002/draft-ruleset-v1/README.md) |
+| Understand the current legal review limits | [Legal coverage](legal/legal_review_2026.md) and [provisional ruleset](legal/CHANGES_FINAL.md) |
 | Import source material for qualified review | [Offline rulebook import](legal/OFFLINE_RULEBOOK_IMPORT.md) and [legal corpus persistence](legal/LEGAL_CORPUS_PERSISTENCE.md) |
 | Reproduce the foil-label OCR regression benchmark | [Real package OCR benchmark](development/REAL_PACKAGE_OCR_ACCEPTANCE.md) |
 
