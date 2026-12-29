@@ -58,5 +58,7 @@ missing, install it in the ignored local folder with
 `PLAYWRIGHT_MODULE` to `local/tools/node_modules/playwright/index.mjs` as an absolute path. Set `PLAYWRIGHT_MODULE` to the absolute path of an externally installed Playwright `index.mjs` if it is outside the frontend package. The suite runs mock workflows by default. For real tablet and authorization coverage, set `PHASE3_BROWSER_BACKEND` to a disposable backend configured for the Vite preview origin `http://127.0.0.1:4173`. Provide two synthetic officers via `PHASE3_BROWSER_OFFICER` and `PHASE3_BROWSER_OTHER`, a shared test password via `PHASE3_BROWSER_PASSWORD`, and an optional synthetic admin via `PHASE4_BROWSER_ADMIN`.
 
 For the candidate review browser checks, rebuild with `VITE_REMEDIATION_REVIEW=true` and run the browser suite with `FRONTEND_TEST_RESEARCH=true`. The separate live candidate review test also needs `REMEDIATION_REVIEW_ENABLED=true` on the disposable backend.
+That test serves the portal on `http://127.0.0.1:55697`, so add that origin to
+the backend's `BACKEND_CORS_ORIGINS` too, or saving an assessment returns 403.
 
 For a same-origin deployment check with real OCR and isolated recovery, run the [demo smoke procedure](../deployment/LOCAL_DEMO_RUNBOOK.md#start-inspect-demonstrate-and-stop).
