@@ -47,7 +47,7 @@ Under the same directory, updated:
 - `REMAINING_LEGAL_REVIEW_BLOCKERS.md`
 - `CITATION_AND_HASH_AUDIT.json`
 
-Under `docs/architecture/phase11/`, updated `LEGAL_REVIEW_HANDOFF.md` and `review-packets/UQ-001.md`, `review-packets/UQ-002.md`, `review-packets/UQ-003.md`, `review-packets/UQ-004.md`, `review-packets/UQ-005.md` and `review-packets/UQ-006.md`.
+Under `docs/architecture/phase11/` (files removed on 29 December 2026; git tag `pre-selfcontained` has them), updated `LEGAL_REVIEW_HANDOFF.md` and `review-packets/UQ-001.md`, `review-packets/UQ-002.md`, `review-packets/UQ-003.md`, `review-packets/UQ-004.md`, `review-packets/UQ-005.md` and `review-packets/UQ-006.md`.
 
 ## Unfinished evidence and qualified decisions
 
@@ -57,7 +57,7 @@ Under `docs/architecture/phase11/`, updated `LEGAL_REVIEW_HANDOFF.md` and `revie
 - An original 2023 forwarding record and revision/version history for the SOP remain missing. DoCA's public original and later reference identify the signed copy.
 - Rule 26(b)'s application to disputed establishments and retail versus service transactions requires dated facts and qualified review. The governing Consumer Protection and FSSAI duties remain separate.
 - The bilingual ledger covers 36 records. Three of those rows received fresh visual clause or table checks. Thirty-three received source and locator checks against inherited topic alignment. Full visual clause adjudication for those 33 remains pending. Official page pinpoints for cases available only as HTML remain unverified.
-- Qualified reviewers must sign scoped decisions recording applicable text, source and page, event, jurisdiction, facts, reasoning, exceptions, and consequences. No substantive finding or exemption was approved by this review. [Qualified review blockers](REMAINING_LEGAL_REVIEW_BLOCKERS.md) · [Phase 11 handoff](../../architecture/phase11/LEGAL_REVIEW_HANDOFF.md)
+- Qualified reviewers must sign scoped decisions recording applicable text, source and page, event, jurisdiction, facts, reasoning, exceptions, and consequences. No substantive finding or exemption was approved by this review. [Qualified review blockers](REMAINING_LEGAL_REVIEW_BLOCKERS.md) · Phase 11 handoff (removed on 29 December 2026; git tag `pre-selfcontained` has it)
 
 ## Preservation
 

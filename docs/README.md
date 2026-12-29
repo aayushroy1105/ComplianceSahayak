@@ -12,4 +12,4 @@
 | Import source material for qualified review | [Offline rulebook import](legal/OFFLINE_RULEBOOK_IMPORT.md) and [legal corpus persistence](legal/LEGAL_CORPUS_PERSISTENCE.md) |
 | Reproduce the foil-label OCR regression benchmark | [Real package OCR benchmark](development/REAL_PACKAGE_OCR_ACCEPTANCE.md) |
 
-`architecture/phase8` through `architecture/phase11` retain dated technical evidence, review packets, and inputs used by verification tools. `legal/` also contains source PDFs, provenance registers, and the catalogue read by the provisional demo. Treat those as versioned evidence. Use the guides above for current operating instructions.
+`architecture/phase8` through `architecture/phase11` hold JSON inputs used by tests and verification tools. Their dated reports and review packets were removed on 29 December 2026; git tag `pre-selfcontained` has them. `legal/` also contains source PDFs, provenance registers, and the catalogue read by the provisional demo. Treat those as versioned evidence. Use the guides above for current operating instructions.

@@ -17,7 +17,7 @@
 ## Shared review record
 
 - Obtain official PDF pinpoints for *Zile Singh*, *Mahabir Vegetable Oils*, *Fibre Boards* and *Shree Bhagwati* if relied on in a signed decision. The citation audit now records additional reporter-scan pagination for the first three decisions. The consulted reporter texts also identify relevant passages. *Chatha* and *Viraj Impex* were verified against their official PDFs. Independently check any bilingual ambiguity against the published English and Hindi texts. [Authorities](COMPETING_INTERPRETATIONS.md#judicial-and-statutory-anchors)
-- Record reviewer identity and qualification, jurisdiction and event type, operative clause and physical page, source hash, interpretation, counterarguments, scope of approval, unresolved evidence, date and attestation. Use the existing Phase 11 qualified review forms. [UQ-001 form](../../architecture/phase11/review-packets/UQ-001.md) · [UQ-002 form](../../architecture/phase11/review-packets/UQ-002.md)
+- Record reviewer identity and qualification, jurisdiction and event type, operative clause and physical page, source hash, interpretation, counterarguments, scope of approval, unresolved evidence, date and attestation. Use the existing Phase 11 qualified review forms. The UQ-001 and UQ-002 forms were removed on 29 December 2026. Restore them with `git checkout pre-selfcontained -- docs/architecture/phase11/review-packets`.
 
 ## UQ-003 through UQ-006
 

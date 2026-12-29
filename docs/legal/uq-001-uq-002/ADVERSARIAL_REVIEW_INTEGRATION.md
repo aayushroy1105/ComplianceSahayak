@@ -33,7 +33,7 @@ Under `docs/legal/uq-001-uq-002/`:
 - `UQ_001_COMMENCEMENT_RESEARCH.md`
 - `UQ_002_RULE_6_10A_RESEARCH.md`
 
-Under `docs/architecture/phase11/`:
+Under `docs/architecture/phase11/` (these files were removed on 29 December 2026; git tag `pre-selfcontained` has them):
 
 - `LEGAL_REVIEW_HANDOFF.md`
 - `review-packets/UQ-001.md`

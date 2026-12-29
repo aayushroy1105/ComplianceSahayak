@@ -1,9 +1,0 @@
-# Version and applicability design
-
-Keep instrument issue, publication, commencement and effective event interval separately. Each review names an event basis, for example packing, sale, advertisement, listing or inspection. Use the relevant civil date and retain the original observed timezone in evidence. A covered event starts at the inclusive boundary and ends before the exclusive boundary. A research assertion is preserved as text until supported by a qualified interpretation.
-
-Selection uses one exact release ID/digest and searches only versions for the stable rule and matching event basis. Version publication must be within the explicit review cutoff. Unknown dates, overlapping matches, incomplete predecessor information, unresolved transitions and missing scope dimensions cannot authorize a result. Jurisdiction, commodities and actors must match explicit scope. Wrong jurisdiction is unresolved at this layer. Future NOT_APPLICABLE requires positive proof of exclusion and an authorized rule. There is no newest-version fallback.
-
-A published instrument and stated commencement are facts separate from a legal determination of operative applicability. A possible retrospective or savings clause needs recorded qualification. The current contract withholds a version for an event before its stated commencement. Qualified retroactivity needs a separate design before use. Timelines and cross-release overlays should preserve separate source versions rather than update history in place.
-
-Preserve the six open questions and all unresolved operative assertions. For example, UQ-002 remains open across the two Rule 6(10A) versions. The later source review on Fifth Schedule 4,000 sampling must be qualified against source version, current event, lot and measurement facts before implementation.

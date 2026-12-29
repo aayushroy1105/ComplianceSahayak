@@ -136,7 +136,7 @@ The current branch, HEAD and index entries match the starting snapshots. The acc
 ## Files created or modified
 
 - Created this final consolidated report.
-- Updated the [Phase 11 legal review handoff](../../architecture/phase11/LEGAL_REVIEW_HANDOFF.md).
+- Updated the Phase 11 legal review handoff (removed on 29 December 2026; git tag `pre-selfcontained` has it).
 - [AI_PROVISIONAL_LEGAL_DECISIONS.csv](AI_PROVISIONAL_LEGAL_DECISIONS.csv)
 - [AMENDMENT_CHRONOLOGY.csv](AMENDMENT_CHRONOLOGY.csv)
 - [AMENDMENT_OPERATION_REVIEW.csv](AMENDMENT_OPERATION_REVIEW.csv)
