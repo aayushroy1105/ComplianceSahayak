@@ -39,9 +39,10 @@ services/ai-ocr/ocr_service/venv/bin/python -m pip install -r services/ai-ocr/oc
 (cd apps/frontend && npm ci)
 ```
 
-Use a dedicated directory outside this repository and with mode 0700.
-The default is `~/.local/share/compliancesahayak-demo`. Pick a shorter path if
-your tools have path-length limits. The controller accepts `--state`,
+The default state directory is `local/demo`, which git ignores. It must have
+mode 0700. The controller refuses any other directory inside the repository
+except below `local/`. It also accepts a directory outside the repository.
+The controller accepts `--state`,
 `--pg-bin`, and `--port`; supply options before the command and use the same
 base port for every operation on that state. The base port reserves four
 consecutive internal ports. Every service binds to 127.0.0.1. No existing
@@ -49,7 +50,7 @@ PostgreSQL cluster or application `.env` is used.
 
 ```sh
 demo_python=apps/backend/venv/bin/python
-demo_state="$HOME/.local/share/compliancesahayak-demo"
+demo_state=local/demo
 mkdir -p -m 700 "$demo_state"
 # Set approved_model_cache to an existing offline PaddleX cache directory.
 # It contains official_models/ with the five model directories listed below.
@@ -192,14 +193,15 @@ controller never launches `cloudflared`.
 ## Backup and isolated recovery
 
 Stop the demo before taking a matched database and evidence backup. Use a new
-directory outside the repository and state. The controller starts only
+directory below `local/backups` or outside the repository, never inside the state. The controller starts only
 PostgreSQL for the dump, verifies image references, copies the full evidence
 directory, and writes `SHA256.json` for the dump and archive.
 
 ```sh
 backup_stamp=$(date +%Y%m%d-%H%M%S)
-demo_backup="$HOME/.local/share/compliancesahayak-backup-$backup_stamp"
-restore_state="$HOME/.local/share/compliancesahayak-restore-$backup_stamp"
+mkdir -p -m 700 local/backups
+demo_backup="local/backups/backup-$backup_stamp"
+restore_state="local/restore-$backup_stamp"
 "$demo_python" scripts/deployment/local_demo.py --state "$demo_state" stop
 "$demo_python" scripts/deployment/local_demo.py --state "$demo_state" backup "$demo_backup"
 "$demo_python" scripts/deployment/local_demo.py --state "$restore_state" --port 8790 restore "$demo_backup"
@@ -211,8 +213,9 @@ services/ai-ocr/ai/venv/bin/python scripts/verification/local_demo_smoke.py --po
 ```
 
 Set `demo_backup` to a new backup path and `restore_state` to a new private
-state path before running these commands. Both paths must be outside this
-repository. Use an unused base port and four subsequent ports. Restore refuses existing
+state path before running these commands. Restore points the stored file paths
+at the new state's evidence folder. The backup holds the database and the
+evidence only: keep a private copy of `demo-logins.json` beside it. Use an unused base port and four subsequent ports. Restore refuses existing
 initialized state and verifies backup hashes before creating the cluster.
 PostgreSQL and evidence are restored as a pair. Dossier accounts and history
 restore from the DB. Fresh cluster and session keys invalidate original

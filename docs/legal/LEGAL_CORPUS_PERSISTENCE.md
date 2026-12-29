@@ -47,10 +47,11 @@ target identity before any writes.
 From `apps/backend`, after applying the migration on that target:
 
 ```sh
-package="$HOME/Downloads/ComplianceSahayak_Legal_Rulebook_Package"
+sources="$(cd ../.. && pwd)/local/legal-sources"
+package="$sources/ComplianceSahayak_Legal_Rulebook_Package"
 ./venv/bin/python -m app.services.legal_corpus_import \
   --database-url "$CORPUS_DISPOSABLE_URL" --actor "local-research-import" \
-  --staging "$HOME/Downloads/ComplianceSahayak_Legal_Rulebook_Import_Staging_Pass1_1" \
+  --staging "$sources/ComplianceSahayak_Legal_Rulebook_Import_Staging_Pass1_1" \
   --package "$package" --zip "${package}_CLEAN.zip" --store "$CORPUS_ARTIFACT_ROOT"
 ```
 

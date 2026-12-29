@@ -32,7 +32,7 @@ Run each block from the repository root.
 (cd services/ai-ocr/ocr_service && venv/bin/python -m pytest -q)
 ```
 
-For the live OCR smoke inside the OCR suite, set `PADDLE_PDX_CACHE_HOME` to an approved, populated model cache, then run from `services/ai-ocr/ocr_service`:
+For the live OCR smoke inside the OCR suite, set `PADDLE_PDX_CACHE_HOME` to a populated model cache such as `local/demo/models` (absolute path), then run from `services/ai-ocr/ocr_service`:
 
 ```sh
 RUN_PADDLE_SMOKE=1 PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK=True venv/bin/python -m pytest -q
@@ -53,9 +53,9 @@ PLAYWRIGHT_CHANNEL=chrome node --test tests/cssBuild.test.mjs tests/officerWorkf
 ```
 
 The browser suite requires Playwright and installed Chrome. If Playwright is
-missing, install it in a separate development directory with
-`npm install --prefix "$playwright_tools" playwright`, where
-`playwright_tools` is a directory you choose for local test tooling. Set `PLAYWRIGHT_MODULE` to the absolute path of an externally installed Playwright `index.mjs` if it is outside the frontend package. The suite runs mock workflows by default. For real tablet and authorization coverage, set `PHASE3_BROWSER_BACKEND` to a disposable backend configured for the Vite preview origin `http://127.0.0.1:4173`. Provide two synthetic officers via `PHASE3_BROWSER_OFFICER` and `PHASE3_BROWSER_OTHER`, a shared test password via `PHASE3_BROWSER_PASSWORD`, and an optional synthetic admin via `PHASE4_BROWSER_ADMIN`.
+missing, install it in the ignored local folder with
+`npm install --prefix local/tools playwright` from the repository root, and set
+`PLAYWRIGHT_MODULE` to `local/tools/node_modules/playwright/index.mjs` as an absolute path. Set `PLAYWRIGHT_MODULE` to the absolute path of an externally installed Playwright `index.mjs` if it is outside the frontend package. The suite runs mock workflows by default. For real tablet and authorization coverage, set `PHASE3_BROWSER_BACKEND` to a disposable backend configured for the Vite preview origin `http://127.0.0.1:4173`. Provide two synthetic officers via `PHASE3_BROWSER_OFFICER` and `PHASE3_BROWSER_OTHER`, a shared test password via `PHASE3_BROWSER_PASSWORD`, and an optional synthetic admin via `PHASE4_BROWSER_ADMIN`.
 
 For the candidate review browser checks, rebuild with `VITE_REMEDIATION_REVIEW=true` and run the browser suite with `FRONTEND_TEST_RESEARCH=true`. The separate live candidate review test also needs `REMEDIATION_REVIEW_ENABLED=true` on the disposable backend.
 

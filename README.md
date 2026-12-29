@@ -75,7 +75,7 @@ To install, on Apple Silicon:
 uv venv --python 3.11 services/ai-ocr/vlm/venv
 uv pip install --python services/ai-ocr/vlm/venv/bin/python -r services/ai-ocr/vlm/requirements.txt
 services/ai-ocr/vlm/venv/bin/python -c "from huggingface_hub import snapshot_download as d; \
-  d('mlx-community/Qwen3-VL-4B-Instruct-4bit', revision='2fd8dacbdb8f1e54b8c005f081ec5bf79c56376b', local_dir='$HOME/.local/share/compliancesahayak-demo/models/vision')"
+  d('mlx-community/Qwen3-VL-4B-Instruct-4bit', revision='2fd8dacbdb8f1e54b8c005f081ec5bf79c56376b', local_dir='local/demo/models/vision')"
 ```
 
 Restart the demo. Remove the `models/vision` folder to turn it off.
@@ -88,10 +88,10 @@ From the repository root, initialize a fresh demo and seed two test officers.
 
 ```sh
 demo_python=apps/backend/venv/bin/python
-demo_state="$HOME/.local/share/compliancesahayak-demo"
+demo_state=local/demo
 
 demo_control() {
-  "$demo_python" scripts/deployment/local_demo.py --state "$demo_state" "$@"
+  "$demo_python" scripts/deployment/local_demo.py "$@"
 }
 
 demo_control init
@@ -116,10 +116,31 @@ If the answer is not `UTF8`, do not switch; start a fresh demo with a new state 
 
 ```sh
 demo_control stop
-demo_control backup "$HOME/compliancesahayak-backup-before-ruleset"
+mkdir -p -m 700 local/backups
+demo_control backup local/backups/before-ruleset
 demo_control adopt-provisional-ruleset
 demo_control start
 ```
+
+### Where the data lives
+
+Everything private or large is in `local/`, which git ignores: the demo database, photos and logins (`local/demo`), the models (`local/demo/models`), backups (`local/backups`), the test set, the rule PDFs and the legal source package. **`git clean -x` deletes all of it**, and a fresh clone has none of it. Keep a copy of `local/backups` somewhere else.
+
+### System software
+
+These stay installed on the Mac, outside the repository. Versions verified on 29 December 2026:
+
+| Software | Version |
+| --- | --- |
+| macOS (Apple Silicon) | 27.3.1 |
+| Homebrew | 7.0.18 |
+| PostgreSQL (`postgresql@14`) | 14.24 |
+| Python (`python@3.14`, backend and extraction) | 3.14.10 |
+| Python (`python@3.11`, OCR and vision model) | 3.11.18 |
+| Node | 26.13.1 |
+| uv | 0.13.9 |
+
+Google Chrome is needed only for the browser tests.
 
 ## Architecture
 

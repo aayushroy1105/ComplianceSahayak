@@ -7,8 +7,8 @@ python3 scripts/verification/import_legal_rulebook_package.py
 python3 -m unittest discover -s tests -p test_import_legal_rulebook_package.py -v
 ```
 
-The defaults read the extracted package and clean ZIP in Downloads and stage
-the release in `~/Downloads/ComplianceSahayak_Legal_Rulebook_Import_Staging`.
+The defaults read the extracted package and clean ZIP in `local/legal-sources`
+and stage the release outside the repository, as the importer requires, in `~/Downloads/ComplianceSahayak_Legal_Rulebook_Import_Staging`.
 Use `--package`, `--zip`, and `--output` for a separate copy. The output
 parent must exist. An exact replay compares all output files byte for byte
 and writes nothing. A different or incomplete existing destination is left
