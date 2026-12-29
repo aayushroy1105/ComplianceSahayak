@@ -26,22 +26,22 @@ The ruleset is a provisional catalogue (version 5) of page-cited Packaged Commod
 | Field | Test set (8 packages): before → now | Development set (17 packages): before → now |
 | --- | --- | --- |
 | Product name | 0 → 0 of 8 | 6 → 7 of 17 |
-| Manufacturer name and address | 0 → 0 of 7 | 0 → 7 of 14 |
+| Manufacturer name and address | 0 → 0 of 7 | 0 → 8 of 14 |
 | Net quantity | 6 → 7 of 7 | 13 → 14 of 17 |
-| Maximum retail price | 4 → 4 of 8 | 10 → 13 of 17 |
+| Maximum retail price | 4 → 4 of 8 | 10 → 15 of 17 |
 | Manufacturing or packing date | 1 → 2 of 8 | 9 → 14 of 17 |
 | Expiry or best before | 2 → 4 of 8 | 8 → 14 of 16 |
 | Consumer care | 7 → 8 of 8 | 13 → 14 of 15 |
 | Country of origin | 2 → 3 of 3 | 6 → 6 of 6 |
-| **Total** | **22 → 28 of 57** | **65 → 89 of 119** |
+| **Total** | **22 → 28 of 57** | **65 → 92 of 119** |
 
-The test figures come from the run of 28 December 2026. The test set was **not** run again after the changes of 29 December (one price-reading fix and the optional vision model, which is off unless installed).
+The test figures come from the run of 28 December 2026. The test set was **not** run again after the changes of 29 December (one price-reading fix, a second OCR look at a reduced copy of each photo, and the optional vision model, which is off unless installed). The development figures include those changes, without the vision model.
 
 - **The development score is optimistic.** Those 17 packages were used to fix the extractor. The test packages were only scored, twice, with totals only.
 - The set is small: 25 packages. One wrong or right value moves a test field by more than ten points.
 - The photos are WhatsApp-compressed copies. Camera originals may score differently.
 - One person labelled them. Nobody else checked the labels.
-- The marketer or importer column is left out, because there is no marketer field. Counting it, the figures are 28 of 65 (test) and 90 of 128 (development).
+- The marketer or importer column is left out, because there is no marketer field. Counting it, the figures are 28 of 65 (test) and 93 of 128 (development).
 - Of the 46 values the portal showed for the test packages, 28 were correct, 17 wrong and 1 was for something the package did not have.
 - "Correct" for a manufacturer requires the company name, the PIN code and most of the address.
 
@@ -64,7 +64,7 @@ The test figures come from the run of 28 December 2026. The test set was **not**
 
 A local model (Qwen3-VL-4B, 4-bit, Apache-2.0) can propose values that the extractor missed. **A proposal is used only when the OCR text of the same photo holds its words or digits**, and the field then waits for the officer. Text only the model saw, and every model date, is shown as a suggestion and used by no rule. It is off unless installed.
 
-- On the 17 development packages, a full run raised the total from 89 to 95 of 119 with nothing invented and no field lost. **This number is optimistic**: the prompt and two filters were chosen on those same packages.
+- On the 17 development packages, a full run raised the total from 89 to 95 of 119 with nothing invented and no field lost. That run was made before the reduced-copy OCR pass. With the pass, the model gives 98 of 119 on saved OCR text and saved model answers; this was not confirmed by a full run. **Both numbers are optimistic**: the prompt and two filters were chosen on those same packages.
 - On a 16 GB Apple M5, with the demo running, it added about 13 seconds per package (21 to 34 seconds on average, 47 at most). The model peaked at 4 GB and ran only while a dossier was being read. Free memory fell to 17% and swap grew by 1.6 GB.
 - **On a busy machine the model step is much slower**: 58 seconds was seen for a four-photo package.
 
