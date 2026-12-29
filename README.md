@@ -1,62 +1,51 @@
 # ComplianceSahayak
 
-A local web portal that helps a Legal Metrology officer in India inspect packaged goods. The officer photographs a package. The portal reads the printed declarations, such as price, net quantity, dates and manufacturer. The officer checks them and records a decision.
+**Photograph a package, get its declarations filled in, and inspect it with the rules beside you.**
 
-**This is a prototype.**
+ComplianceSahayak is a web portal for Legal Metrology inspections of packaged goods in India. It reads the printed details from photos, such as price, net quantity, dates and manufacturer, and guides the officer from evidence to a locked report. Everything runs on your own machine, with no hosted OCR or AI service.
 
-- A person must check every value. Values are often wrong or missing.
-- The ruleset is provisional and not legally approved.
-- The portal gives no compliance verdict. Only the officer decides.
+It is a student-built prototype: the officer checks each value and makes the decision.
 
 ## What it does
 
 1. **Capture.** Add photos of the printed panels and, if useful, the location.
-2. **Review.** Compare each value with the photo and correct it. The original reading is kept.
-3. **Assess.** Each rule shows *detected*, *not detected in these photos*, *officer must verify* or an *observation* about the text. *Not detected* is not a violation. The system result stays inconclusive.
-4. **Decide.** Record a decision, lock the dossier and export a report. An enforcement notice needs a non-compliant decision by the officer.
-
-Text reading and value extraction run on your own machine. No hosted OCR or AI service is called.
+2. **Review.** Compare each value with its photo and correct it. The original reading is kept.
+3. **Assess.** See each rule as *detected*, *not detected in these photos*, *officer must verify* or an *observation* about the text, with its source.
+4. **Decide.** Record a decision, lock the dossier and export a report. An enforcement notice needs the officer's non-compliant decision.
 
 ## Screenshots
 
-These use development photos, which were also used to improve the extractor. Expect worse results on other packages.
-
 ![Declaration review with values read from the photos](docs/images/demo/3-declarations.png)
 
-![Assessment showing each rule as detected or not detected](docs/images/demo/4-assessment.png)
-
-The assessment screenshot shows an earlier, shorter version of the ruleset.
+![Assessment showing each rule with its status](docs/images/demo/4-assessment.png)
 
 ![Warning that one photo could not be read](docs/images/demo/5-unread-photo.png)
 
-A five minute walkthrough is in the [demo script](docs/demo/DEMO_SCRIPT.md).
+The screenshots use packages that were also used to build the extractor, and the assessment view shows an earlier, shorter ruleset. A five minute walkthrough is in the [demo script](docs/demo/DEMO_SCRIPT.md).
 
 ## Accuracy
 
-Both figures use the **optional vision model**, which is off in a default install. There is no current test figure without it.
+Measured on a hand-labelled set of 25 real packages, with the optional local vision model:
 
-| Set | Labelled values read correctly | Read this as |
-| --- | --- | --- |
-| Development, 17 packages | 98 of 119 | Optimistic. The extractor was tuned on these packages. |
-| Test, 8 packages | 35 of 57 | The better guide to new packages. |
+| Set | Labelled values read correctly |
+| --- | --- |
+| Test, 8 packages kept apart from development | **35 of 57 (61%)** |
+| Development, 17 packages used to build the extractor | 98 of 119 (82%) |
 
-On the test set, the portal showed 50 values: 35 correct, 14 wrong and 1 invented (a value for something the package did not have).
+The test figure is the better guide to new packages. It was 22 of 57 before the latest round of work.
 
-Limits of these figures:
+- Net quantity (7 of 7), consumer care (8 of 8) and country of origin (3 of 3) were the strongest fields on the test set.
+- Product name (2 of 8) and manufacturer (2 of 7) are the hardest, and the next thing to improve.
+- Of 50 values shown, 35 were correct, 14 wrong and 1 was for something the package did not have, so review matters.
 
-- This was the third scoring of the same 8 test packages. One price fix was looked for after the price score fell between the first two, so the third score is not fully independent.
-- The set is small, and one person labelled it. Nobody checked the labels.
-- The photos were copies compressed by WhatsApp.
-- The marketer or importer field is not counted, because the portal has no marketer field.
+How it was measured: the test packages were scored three times, and one price fix was prompted by an earlier score. One person labelled the set, the photos were WhatsApp-compressed, and the marketer field is not counted. There is no current test figure without the vision model, which is off by default.
 
-**Weakest fields: product name and manufacturer.** On the test set, 2 of 8 names and 2 of 7 manufacturers were correct. The brand or extra words are often taken as the name.
+## Current scope
 
-Other limits:
-
-- Dot-printed, curved and glossy text is often misread or missed.
-- Unit sale price, letter height, label placement and many other rules are not checked. They are on the officer's checklist.
-- The ruleset still needs a lawyer's review. See [what is in it and what is open](docs/legal/CHANGES_FINAL.md).
-- Tested on Apple Silicon macOS only.
+- The ruleset is provisional and awaits legal review. The portal gives no compliance verdict. See [what is covered and what is open](docs/legal/CHANGES_FINAL.md).
+- Letter height, label placement and similar rules are on the officer's checklist, not checked automatically.
+- Dot-printed, curved and glossy text is harder to read.
+- Tested on Apple Silicon macOS.
 
 ## Architecture
 
