@@ -72,7 +72,9 @@ copies into an existing cache (this needs network access once):
 PADDLE_PDX_CACHE_HOME="$demo_state/models" PYTHONPATH=services/ai-ocr/ocr_service \
   services/ai-ocr/ocr_service/venv/bin/python -c \
   "from ocr_api.paddle_engine import ocr_engine; ocr_engine.initialize()"
-``` Supply the same model package versions
+```
+
+Supply the same model package versions
 as your OCR environment. Preserve the cache between runs. The model-source check
 is disabled in this profile. Provision missing model files separately before
 starting if external downloads are approved.
