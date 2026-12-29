@@ -97,3 +97,7 @@ services/ai-ocr/*_Back_processed.jpg
 .projectmem/watch.pid
 .projectmem/watch.log
 .projectmem/structure.json
+
+# Private and large local data: demo state, database, models, backups, test set, rule PDFs.
+# `git clean -x` would delete it.
+/local/
