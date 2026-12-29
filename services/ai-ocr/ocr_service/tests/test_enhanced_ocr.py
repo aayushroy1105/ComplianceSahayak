@@ -9,6 +9,7 @@ import pytest
 
 from ocr_api.paddle_engine import OCREngine
 from ocr_api.enhance import (
+    only_new_text,
     apply_unsharp_enhance,
     assess_quality,
     build_crop_affine,
@@ -311,3 +312,42 @@ def test_edge_strip_clipped_letters_preserve_isolated_text_and_dates():
     merged, removed = merge_detections(detected)
     assert [b["text"] for b in merged] == ["Product manufacturer", "7", "XL"]
     assert removed == 1
+
+
+def test_small_copy_pass_reads_the_reduced_photo_and_maps_boxes_back(monkeypatch):
+    class SmallCopyOCR:
+        def __init__(self):
+            self.sizes = []
+
+        def ocr(self, image, **kwargs):
+            h, w = image.shape[:2]
+            self.sizes.append((w, h))
+            dpr = {"output_img": image, "angle": 0, "model_settings": {
+                "use_doc_orientation_classify": bool(kwargs.get("use_doc_orientation_classify")),
+                "use_doc_unwarping": False}}
+            found = [] if (w, h) != (448, 112) else [("DATE 01/02/2030", [112, 56, 336, 70])]
+            return [{"doc_preprocessor_res": dpr,
+                     "rec_texts": [text for text, _ in found], "rec_scores": [0.95] * len(found),
+                     "rec_polys": [bbox_to_corners(box) for _, box in found]}]
+
+    photo = _encode_png(np.full((320, 1280, 3), 240, dtype=np.uint8))
+    engine = _make_engine(SmallCopyOCR(), enhanced=True)
+    result = engine.extract_text_detailed(photo)
+    block = next(b for b in result["blocks"] if b["text"] == "DATE 01/02/2030")
+    assert block["ocr_pass"] == "lowres"
+    assert (448, 112) in engine.ocr.sizes
+    assert all(abs(a - b) <= 2 for a, b in zip(block["bbox"], [320, 160, 960, 200]))
+
+    monkeypatch.setattr("ocr_api.paddle_engine.settings.OCR_LOWRES_MAX_SIDE", 0)
+    engine = _make_engine(SmallCopyOCR(), enhanced=True)
+    assert not engine.extract_text_detailed(photo)["blocks"]
+    assert (448, 112) not in engine.ocr.sizes
+
+
+def test_small_copy_adds_only_text_that_was_not_read_at_that_place():
+    earlier = [{"text": "GREEN LEAF TEA", "bbox": [100, 100, 500, 160]},
+               {"text": "42.50 ONLY", "bbox": [600, 100, 800, 140]}]
+    later = [{"text": "GREENLEAF TEA", "bbox": [95, 92, 505, 168]},
+             {"text": "RS.42.50 ONLY", "bbox": [560, 98, 800, 142]},
+             {"text": "DATE 01/02/2030", "bbox": [100, 300, 600, 340]}]
+    assert [block["text"] for block in only_new_text(later, earlier)] == ["RS.42.50 ONLY", "DATE 01/02/2030"]

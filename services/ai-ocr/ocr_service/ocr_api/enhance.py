@@ -460,6 +460,18 @@ def _alnum_block_text(text: str) -> str:
     return re.sub(r"[^a-z0-9]", "", (text or "").lower())
 
 
+def only_new_text(blocks: Sequence[Dict[str, Any]], earlier: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Drop blocks that repeat what an earlier pass read at that place, so a later look cannot resize it."""
+    return [
+        block for block in blocks
+        if not any(
+            _bbox_containment(block["bbox"], other["bbox"]) >= 0.5
+            and _alnum_block_text(block["text"]) in _alnum_block_text(other["text"])
+            for other in earlier
+        )
+    ]
+
+
 def merge_detections(blocks: Sequence[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], int]:
     """Geometric deduplication replacing text-only dedup in enhanced OCR mode.
 

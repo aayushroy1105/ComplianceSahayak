@@ -17,6 +17,7 @@ class Settings(BaseSettings):
     OCR_ROI_UPSCALE: float = 2.0
     OCR_TIME_BUDGET_S: float = 25.0
     OCR_SMALL_TEXT_FRAC: float = 0.012
+    OCR_LOWRES_MAX_SIDE: int = 448  # second look at the whole photo, reduced; 0 = off
     
     class Config:
         env_file = ".env"

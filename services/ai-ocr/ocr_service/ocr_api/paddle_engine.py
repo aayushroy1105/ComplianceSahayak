@@ -16,6 +16,7 @@ from ocr_api.enhance import (
     assess_quality,
     build_crop_affine,
     merge_detections,
+    only_new_text,
     plan_dot_matrix_rois,
     plan_orientation_retries,
     plan_rois,
@@ -950,6 +951,30 @@ class OCREngine:
                     edge_strips_run += 1
                     pass_counts["edge_strip"] = pass_counts.get("edge_strip", 0) + len(es_blks)
             pass_ms["edge_strip"] = int((time.perf_counter() - t_es) * 1000)
+
+        # 6. Small copy of the whole photo: the dots of a printed stamp join into strokes when it shrinks.
+        low_max = int(settings.OCR_LOWRES_MAX_SIDE)
+        if 0 < low_max < max(w, h) and _within_budget():
+            t_low = time.perf_counter()
+            low_w, low_h = max(1, round(w * low_max / max(w, h))), max(1, round(h * low_max / max(w, h)))
+            low_blks = self._run_crop_pass(
+                cv2.resize(img, (low_w, low_h), interpolation=cv2.INTER_AREA),
+                pass_name="Small copy pass",
+                ocr_pass_tag="lowres",
+                x0=0,
+                y0=0,
+                scale_x=low_w / w,
+                scale_y=low_h / h,
+                rot_cw=0,
+                crop_w=w,
+                crop_h=h,
+                image_w=w,
+                image_h=h,
+            )
+            low_blks = only_new_text(low_blks, all_blocks)
+            all_blocks.extend(low_blks)
+            pass_counts["lowres"] = len(low_blks)
+            pass_ms["lowres"] = int((time.perf_counter() - t_low) * 1000)
 
         raw_non_empty = sum(1 for b in all_blocks if str(b.get("text") or "").strip())
         final_blocks, duplicates_removed = merge_detections(all_blocks)
