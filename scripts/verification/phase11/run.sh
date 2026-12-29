@@ -14,8 +14,8 @@ export AI_SERVICE_URL=http://127.0.0.1:1
 export UPLOAD_DIR="$P6_SCRATCH/uploads" COMPLIANCESAHAYAK_LEGAL_SOURCE_STORE="$P6_SCRATCH/artifacts"
 export SHADOW_MAPPING_PATH="$P6_REPO/docs/architecture/phase8/RULE_CANDIDATE_MAPPING.json"
 export SHADOW_MAPPING_SHA256="$(shasum -a 256 "$SHADOW_MAPPING_PATH" | cut -d ' ' -f1)"
-package="${PILOT_PACKAGE:-$HOME/Downloads/ComplianceSahayak_Legal_Rulebook_Package}"
-staging="${PILOT_STAGING:-$HOME/Downloads/ComplianceSahayak_Legal_Rulebook_Import_Staging_Pass1_1}"
+package="${PILOT_PACKAGE:-$P6_REPO/local/legal-sources/ComplianceSahayak_Legal_Rulebook_Package}"
+staging="${PILOT_STAGING:-$P6_REPO/local/legal-sources/ComplianceSahayak_Legal_Rulebook_Import_Staging_Pass1_1}"
 pid=
 cleanup() {
   if [[ -n "$pid" ]]; then kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true; fi

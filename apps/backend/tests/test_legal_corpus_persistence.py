@@ -56,7 +56,7 @@ def material():
     path = os.getenv("PASS2_ARTIFACT_STORE")
     if not path:
         pytest.skip("Explicit disposable Pass 2 targets required")
-    downloads = Path.home() / "Downloads"
+    downloads = importer.ROOT / "local/legal-sources"
     package = downloads / "ComplianceSahayak_Legal_Rulebook_Package"
     verified = importer.verify_inputs(downloads / "ComplianceSahayak_Legal_Rulebook_Import_Staging_Pass1_1",
                                       package, downloads / (package.name + "_CLEAN.zip"), importer.ROOT)

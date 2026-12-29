@@ -133,7 +133,7 @@ async def test_research_reads_and_source_integrity(client, setup_test_users, cor
 
 
 async def append_synthetic_release(db, artifact_root, *, validation_status=None, incomplete=False, altered=False):
-    downloads = Path.home() / "Downloads"
+    downloads = importer.ROOT / "local/legal-sources"
     package = downloads / "ComplianceSahayak_Legal_Rulebook_Package"
     manifest, outputs, originals, supplemental = importer.verify_inputs(
         downloads / "ComplianceSahayak_Legal_Rulebook_Import_Staging_Pass1_1",

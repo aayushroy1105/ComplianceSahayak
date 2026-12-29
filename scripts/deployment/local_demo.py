@@ -22,6 +22,8 @@ BACKEND = ROOT / "apps/backend"
 AI = ROOT / "services/ai-ocr/ai"
 OCR = ROOT / "services/ai-ocr/ocr_service"
 FRONTEND = ROOT / "apps/frontend"
+# Ignored by git. The only place inside the repository that may hold demo data.
+LOCAL = ROOT / "local"
 MODEL_NAMES = ("PP-LCNet_x1_0_doc_ori", "PP-LCNet_x1_0_textline_ori",
                "PP-OCRv6_medium_det", "PP-OCRv6_medium_rec", "UVDoc")
 BACKUP_FILES = ("database.dump", "evidence.tar")
@@ -35,11 +37,16 @@ def checksum(path):
         return hashlib.file_digest(content, "sha256").hexdigest()
 
 
+def tracked_area(path):
+    """Whether a resolved path is in the repository but not below the ignored local folder."""
+    return path.is_relative_to(ROOT) and (path == LOCAL or not path.is_relative_to(LOCAL))
+
+
 class Demo:
     def __init__(self, args):
         self.state = args.state.expanduser().resolve()
-        if self.state.is_relative_to(ROOT) or self.state == Path.home():
-            raise RuntimeError("Choose a dedicated state directory outside the repository and home root")
+        if tracked_area(self.state) or self.state == Path.home():
+            raise RuntimeError("Choose a dedicated state directory: below local/ or outside the repository")
         self.state.mkdir(mode=0o700, parents=True, exist_ok=True)
         if stat.S_IMODE(self.state.stat().st_mode) != 0o700:
             raise RuntimeError("State directory must have mode 0700")
@@ -77,6 +84,7 @@ class Demo:
                 UPLOAD_DIR=os.path.relpath(self.evidence, BACKEND),
                 CHROMADB_DIR=str(self.state / "chroma"), PADDLE_PDX_CACHE_HOME=str(self.models),
                 PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK="True", VITE_API_BASE_URL="/api/v1",
+                HF_HOME=str(self.models / "huggingface"), HF_HUB_OFFLINE="1",
             )
             if args.origin:
                 self.env["ENVIRONMENT"] = "production"
@@ -150,6 +158,7 @@ class Demo:
             if restore_from:
                 self.pg("pg_restore", *self.libpq(), "--exit-on-error", "-d", "compliance_demo",
                         restore_from / "database.dump")
+                self.relocate_stored_paths()
                 with tarfile.open(restore_from / "evidence.tar") as archive:
                     archive.extractall(self.evidence, filter=lambda member, dest: self.safe_member(member, dest))
                 self.verify_evidence()
@@ -333,6 +342,13 @@ class Demo:
             raise RuntimeError("Backup contains an unsupported evidence entry")
         return tarfile.data_filter(member, destination)
 
+    def relocate_stored_paths(self):
+        """Point stored file paths at this state's evidence folder; a backup keeps the old folder's."""
+        sql = "".join(f"UPDATE {table} SET {column} = :'prefix' || regexp_replace({column}, '^.*/', '');"
+                      for table, column in (("inspection_images", "storage_path"), ("reports", "report_path")))
+        self.pg("psql", *self.libpq(), "-Xq", "-d", "compliance_demo", "-v", "ON_ERROR_STOP=1",
+                "-v", f"prefix={self.env['UPLOAD_DIR']}/", "--single-transaction", input=sql, text=True)
+
     def verify_evidence(self):
         count = self.pg("psql", *self.libpq(), "-XAt", "-d", "compliance_demo",
                         "-c", "SELECT count(*) FROM inspection_images", capture_output=True, text=True)
@@ -350,8 +366,9 @@ class Demo:
     def backup(self, destination):
         self.offline()
         destination = destination.resolve()
-        if destination.is_relative_to(self.state) or destination.is_relative_to(ROOT) or destination.exists():
-            raise RuntimeError("Backup destination must be a new directory outside demo state and repository")
+        if destination.is_relative_to(self.state) or tracked_area(destination) or destination.exists():
+            raise RuntimeError("Backup destination must be a new directory outside demo state, below local/ "
+                               "or outside the repository")
         with tempfile.TemporaryDirectory(prefix=".demo-backup-", dir=destination.parent) as tmp:
             work = Path(tmp)
             self.start_postgres()
@@ -373,7 +390,7 @@ class Demo:
 def main():
     os.umask(0o077)
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--state", type=Path, default=Path("~/.local/share/compliancesahayak-demo"))
+    parser.add_argument("--state", type=Path, default=LOCAL / "demo")
     parser.add_argument("--port", type=int, default=8780)
     parser.add_argument("--pg-bin", type=Path, default=Path("/opt/homebrew/opt/postgresql@14/bin"))
     parser.add_argument("--online-map", action="store_true", help="Enable OpenStreetMap tiles for synthetic locations")

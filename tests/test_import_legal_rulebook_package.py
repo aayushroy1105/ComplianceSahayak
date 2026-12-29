@@ -186,7 +186,7 @@ class ValidationTests(unittest.TestCase):
                     importer.package_members(package, archive)
 
 
-DOWNLOADS = Path.home() / "Downloads"
+DOWNLOADS = Path(__file__).resolve().parents[1] / "local/legal-sources"
 PACKAGE = DOWNLOADS / importer.NAME
 ZIP = DOWNLOADS / f"{importer.NAME}_CLEAN.zip"
 

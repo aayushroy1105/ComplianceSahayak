@@ -505,10 +505,12 @@ def stage(package, archive, output, repository):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    downloads = Path.home() / "Downloads"
-    parser.add_argument("--package", type=Path, default=downloads / NAME)
-    parser.add_argument("--zip", type=Path, default=downloads / f"{NAME}_CLEAN.zip")
-    parser.add_argument("--output", type=Path, default=downloads / "ComplianceSahayak_Legal_Rulebook_Import_Staging")
+    sources = ROOT / "local/legal-sources"
+    parser.add_argument("--package", type=Path, default=sources / NAME)
+    parser.add_argument("--zip", type=Path, default=sources / f"{NAME}_CLEAN.zip")
+    # stage() refuses an output inside the repository, so the default stays outside it.
+    parser.add_argument("--output", type=Path,
+                        default=Path.home() / "Downloads/ComplianceSahayak_Legal_Rulebook_Import_Staging")
     args = parser.parse_args()
     try:
         release_digest, status = stage(args.package, args.zip, args.output, ROOT)
