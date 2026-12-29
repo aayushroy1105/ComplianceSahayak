@@ -13,5 +13,3 @@
 | Reproduce the foil-label OCR regression benchmark | [Real package OCR benchmark](development/REAL_PACKAGE_OCR_ACCEPTANCE.md) |
 
 `architecture/phase8` through `architecture/phase11` retain dated technical evidence, review packets, and inputs used by verification tools. `legal/` also contains source PDFs, provenance registers, and the catalogue read by the provisional demo. Treat those as versioned evidence. Use the guides above for current operating instructions.
-
-The [project README](../README.md) uses the six screenshots in `images/portal/`.
