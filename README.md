@@ -21,34 +21,35 @@ The ruleset is a provisional catalogue (version 5) of page-cited Packaged Commod
 
 ## Measured accuracy
 
-**On packages the extractor was not tuned on, about half of the labelled values are read correctly: 28 of 57.**
+**On packages the extractor was not tuned on, about 6 in 10 labelled values are read correctly: 35 of 57, with the optional vision model installed.** This was the third time the same 8 packages were scored.
 
-| Field | Test set (8 packages): before → now | Development set (17 packages): before → now |
-| --- | --- | --- |
-| Product name | 0 → 0 of 8 | 6 → 7 of 17 |
-| Manufacturer name and address | 0 → 0 of 7 | 0 → 8 of 14 |
-| Net quantity | 6 → 7 of 7 | 13 → 14 of 17 |
-| Maximum retail price | 4 → 4 of 8 | 10 → 15 of 17 |
-| Manufacturing or packing date | 1 → 2 of 8 | 9 → 14 of 17 |
-| Expiry or best before | 2 → 4 of 8 | 8 → 14 of 16 |
-| Consumer care | 7 → 8 of 8 | 13 → 14 of 15 |
-| Country of origin | 2 → 3 of 3 | 6 → 6 of 6 |
-| **Total** | **22 → 28 of 57** | **65 → 92 of 119** |
+| Field | Test set (8 packages), with the model: start → now | Development set (17 packages), without the model: start → now | Development set, with the model: now |
+| --- | --- | --- | --- |
+| Product name | 0 → 2 of 8 | 6 → 7 of 17 | 10 of 17 |
+| Manufacturer name and address | 0 → 2 of 7 | 0 → 8 of 14 | 9 of 14 |
+| Net quantity | 6 → 7 of 7 | 13 → 14 of 17 | 15 of 17 |
+| Maximum retail price | 4 → 5 of 8 | 10 → 15 of 17 | 16 of 17 |
+| Manufacturing or packing date | 1 → 3 of 8 | 9 → 14 of 17 | 14 of 17 |
+| Expiry or best before | 2 → 5 of 8 | 8 → 14 of 16 | 14 of 16 |
+| Consumer care | 7 → 8 of 8 | 13 → 14 of 15 | 14 of 15 |
+| Country of origin | 2 → 3 of 3 | 6 → 6 of 6 | 6 of 6 |
+| **Total** | **22 → 35 of 57** | **65 → 92 of 119** | **98 of 119** |
 
-The test figures come from the run of 28 December 2026. The test set was **not** run again after the changes of 29 December (one price-reading fix, a second OCR look at a reduced copy of each photo, and the optional vision model, which is off unless installed). The development figures include those changes, without the vision model.
+All "now" figures come from runs of 29 December 2026. The vision model is off in a default install. Without it the development set scores 92 of 119; the test set was **not** run that way, so the default install has no current test figure. The last one, 28 of 57, is from older code (28 December, second scoring).
 
-- **The development score is optimistic.** Those 17 packages were used to fix the extractor. The test packages were only scored, twice, with totals only.
+- **The development score is optimistic.** Those 17 packages were used to fix the extractor, and the model prompt, two filters and one OCR setting were chosen on them. The test packages were only scored, three times, with totals only.
+- **The third test figure is not fully independent.** One change (a price-reading fix) was looked for because the price total fell between the first two test runs.
 - The set is small: 25 packages. One wrong or right value moves a test field by more than ten points.
 - The photos are WhatsApp-compressed copies. Camera originals may score differently.
 - One person labelled them. Nobody else checked the labels.
-- The marketer or importer column is left out, because there is no marketer field. Counting it, the figures are 28 of 65 (test) and 93 of 128 (development).
-- Of the 46 values the portal showed for the test packages, 28 were correct, 17 wrong and 1 was for something the package did not have.
+- The marketer or importer column is left out, because there is no marketer field. Counting it, the figures are 35 of 65 (test, third scoring) and 93 of 128 (development, without the model; 99 with it).
+- Of the 50 values the portal showed for the test packages in the third scoring, 35 were correct, 14 wrong and 1 was for something the package did not have.
 - "Correct" for a manufacturer requires the company name, the PIN code and most of the address.
 
 
 ## Known limits
 
-- Product names are the weakest field: the brand or extra words are often chosen.
+- Product names and manufacturers are the weakest fields: 2 of 8 names and 2 of 7 manufacturers were correct on the test set. The brand or extra words are often chosen as the name.
 - Every entry of the ruleset needs a lawyer's review. Which date selects the rules (inspection or manufacture) is one open question.
 - Dot-printed, curved and glossy text is often misread or missed.
 - There is no marketer field. A marketer is not reported separately.
@@ -64,8 +65,8 @@ The test figures come from the run of 28 December 2026. The test set was **not**
 
 A local model (Qwen3-VL-4B, 4-bit, Apache-2.0) can propose values that the extractor missed. **A proposal is used only when the OCR text of the same photo holds its words or digits**, and the field then waits for the officer. Text only the model saw, and every model date, is shown as a suggestion and used by no rule. It is off unless installed.
 
-- On the 17 development packages, a full run raised the total from 89 to 95 of 119 with nothing invented and no field lost. That run was made before the reduced-copy OCR pass. With the pass, the model gives 98 of 119 on saved OCR text and saved model answers; this was not confirmed by a full run. **Both numbers are optimistic**: the prompt and two filters were chosen on those same packages.
-- On a 16 GB Apple M5, with the demo running, it added about 13 seconds per package (21 to 34 seconds on average, 47 at most). The model peaked at 4 GB and ran only while a dossier was being read. Free memory fell to 17% and swap grew by 1.6 GB.
+- On the 17 development packages, a full run with the model scored 98 of 119 against 92 without it, with nothing invented and no field lost. **This is optimistic**: the prompt and two filters were chosen on those same packages.
+- On a 16 GB Apple M5, with the demo running, it added about 11 seconds per development package (29 to 40 seconds on average, 55 at most). The test run averaged 46 seconds (59 at most). The model runs only while a dossier is being read. In an earlier measurement it peaked at 4 GB, free memory fell to 17% and swap grew by 1.6 GB.
 - **On a busy machine the model step is much slower**: 58 seconds was seen for a four-photo package.
 
 To install, on Apple Silicon:
