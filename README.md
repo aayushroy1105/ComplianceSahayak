@@ -49,7 +49,7 @@ All "now" figures come from runs of 29 December 2026. The vision model is off in
 
 ## Known limits
 
-- Product names and manufacturers are the weakest fields: 2 of 8 names and 2 of 7 manufacturers were correct on the test set. The brand or extra words are often chosen as the name.
+- Product names and manufacturers are the weakest fields: 2 of 8 names and 2 of 7 manufacturers were correct on the test set in its third scoring, with the optional vision model installed (a default install has no model). The brand or extra words are often chosen as the name.
 - Every entry of the ruleset needs a lawyer's review. Which date selects the rules (inspection or manufacture) is one open question.
 - Dot-printed, curved and glossy text is often misread or missed.
 - There is no marketer field. A marketer is not reported separately.

@@ -131,7 +131,7 @@ Rule 5 (standard quantities, Second Schedule) was omitted by [779 p.3], and the 
 | above 2500 | 6.0 | 6.0 |
 
 - (4) Panel area, excluding top, bottom, flanges, shoulders and neck: rectangular package, height × width of the display side; cylindrical, 40 per cent of height × circumference; other shapes, 40 per cent of total surface or the area considered the panel. [629 p.11-12]
-- (5) Except the size of numbers and letters for net weight, retail price, expiry or best before date and consumer care details, sub-rules (1) to (4) do not apply where another law also requires the information. [629 p.12]
+- (5) Except the size of numbers and letters for net weight, retail price, expiry, best before or use by date and consumer care details, sub-rules (1) to (4) do not apply where another law also requires the information. [629 p.12]
 
 ## Rule 8: where declarations appear
 

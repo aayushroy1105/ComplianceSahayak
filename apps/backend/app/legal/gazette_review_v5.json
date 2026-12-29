@@ -846,7 +846,7 @@
   "assessment_logic": "evidence_review_only",
   "title": "Height and width of numerals and letters",
   "kind": "checklist",
-  "review_conditions": "The 2.0 mm in the first row follows the corrigendum G.S.R. 1373(E). Medical devices follow the Medical Devices Rules, 2017. Rule 7(5): except the size of numbers and letters for net weight, retail price, expiry or best before date and consumer care, sub-rules (1) to (4) do not apply where another law also requires the information (G.S.R. 629(E), page 12). This matters for food.",
+  "review_conditions": "The 2.0 mm in the first row follows the corrigendum G.S.R. 1373(E). Medical devices follow the Medical Devices Rules, 2017. Rule 7(5): except the size of numbers and letters for net weight, retail price, expiry, best before or use by date and consumer care, sub-rules (1) to (4) do not apply where another law also requires the information (G.S.R. 629(E), page 12). This matters for food.",
   "summary": true
  },
  {
