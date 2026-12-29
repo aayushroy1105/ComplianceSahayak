@@ -127,6 +127,8 @@ Open <http://127.0.0.1:8780>. Sign in with an account from `local/demo/demo-logi
 
 Stop with `demo stop`. Start again later with `demo start`. In a new terminal, run the `demo() { ... }` line again first.
 
+**Map View** shows pins on a plain background by default. To see streets, start with `demo --online-map start`. Add the flag on every start, and use `demo --online-map restart` when you restart. OpenStreetMap then receives the map areas you view, so use it only with test locations. A dossier gets a pin only if the browser shared your location when you created it.
+
 The demo uses ports 8780 to 8784. To use others, add `--port NUMBER` before the command, and use the same number every time.
 
 ### Optional: the vision model
