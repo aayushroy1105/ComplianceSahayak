@@ -87,6 +87,8 @@ You need an Apple Silicon Mac with [Homebrew](https://brew.sh). Installing needs
 
 ```sh
 brew install python@3.14 python@3.11 node postgresql@14
+git clone https://github.com/aayushroy1105/ComplianceSahayak
+cd ComplianceSahayak
 
 "$(brew --prefix python@3.14)/bin/python3.14" -m venv apps/backend/venv
 apps/backend/venv/bin/python -m pip install -r apps/backend/requirements.txt
